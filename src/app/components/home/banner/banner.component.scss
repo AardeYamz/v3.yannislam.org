@@ -31,7 +31,7 @@
                 margin: 0;
                 font-family: $MainFont;
 
-                background: var(--name-gradient);
+                background: var(--yl-color-name-gradient);
                 color: #fff;
                 background-clip: text;
                 -webkit-background-clip: text;
@@ -77,6 +77,16 @@
                 gap: 20px;
             }
         }
+    }
+}
+
+// On desktop the looping YL mark (app-logo-loop) is the banner's artwork and
+// the falling logos (app-floating-logos) belong to the About section: they
+// are fixed to the viewport, and the component shows and runs them only
+// while About is in view. Mobile keeps the banner-only field.
+@media (min-width: 992px) {
+    .banner app-floating-logos {
+        position: fixed;
     }
 }
 

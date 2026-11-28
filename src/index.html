@@ -41,12 +41,12 @@
   <meta property="og:image" content="https://yannislam.org/assets/images/profiles/social-card.jpg">
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://yannislam.org">
-  <meta property="twitter:title" content="Yannis Lam | Software Developer">
-  <meta property="twitter:description"
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://yannislam.org">
+  <meta name="twitter:title" content="Yannis Lam | Software Developer">
+  <meta name="twitter:description"
     content="Portfolio of Yannis Lam, a software developer with a dual degree in Computer Science and Economics from UMass Amherst, specializing in web development and financial technology.">
-  <meta property="twitter:image" content="https://yannislam.org/assets/images/profiles/social-card.jpg">
+  <meta name="twitter:image" content="https://yannislam.org/assets/images/profiles/social-card.jpg">
 
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,7 +60,10 @@
   <link rel="preload" href="assets/fonts/SFMono/SFMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Calibre/Calibre-Regular.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- ThemeService swaps these two hrefs for favicon-black / favicon-white when the mode changes. -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
 
   <meta name="theme-color" content="#131f31">

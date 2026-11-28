@@ -97,6 +97,9 @@
             }
             .workhistory-links {
                 margin-top: 10px;
+                .workhistory-link {
+                    color: inherit;
+                }
                 app-icon {
                     font-size: 22px;
                 }
@@ -105,57 +108,33 @@
     }
 }
 
-// Rows alternate side-to-side; the image column is always first in the DOM so
-// the @for body is written once (see workhistory.component.html). Flipping the
-// row keeps the negative margins on .workhistory-info-* working unchanged.
-.workhistory-container.reverse {
-    flex-direction: row-reverse;
-}
-
+// .img-feature-workhistory-container holds either a single image or, for
+// entries with several, a scroll-snap strip (see #visual in the .html).
+// Visible at any width >= 768px, hidden below that (where
+// .workhistory-info-right/-left's background-image takes over instead --
+// see the max-width: 768px block below).
 .img-feature-workhistory-container {
-    display: none;
-
-    .img-container {
-        width: auto;
+    width: 600px;
+}
+.img-feature-workhistory-container {
+    display: table;
+    height: -webkit-fill-available;
+    .img-feature-workhistory-box {
+        display: table-cell;
+        vertical-align: middle;
+    }
+    .img-feature-workhistory {
+        width: 100%;
     }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1300px) {
     .img-feature-workhistory-container {
         width: 50%;
-        display: table !important;
-        height: -webkit-fill-available;
-        .img-feature-workhistory-box {
-            display: table-cell;
-            vertical-align: middle;
-        }
-        .img-feature-workhistory {
-            width: 100%;
-        }
     }
-}
-
-// Above 1300px this column used to be the fixed-width owl carousel; keep the
-// same 600px now that it renders a plain <img>.
-@media (min-width: 1300px) {
-    .img-feature-workhistory-container {
-        width: 600px;
-        flex-shrink: 0;
-    }
-}
-
-// Only used for entries with more than one image (none in config.json today):
-// a swipeable strip instead of the old autoplaying carousel.
-.img-feature-workhistory-strip {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-
-    .img-container {
-        flex: 0 0 auto;
-        width: 400px;
-        scroll-snap-align: start;
+    .workhistory-info-right,
+    .workhistory-info-left {
+        width: 50%;
     }
 }
 
@@ -168,6 +147,9 @@
 }
 
 @media (max-width: 768px) {
+    .img-feature-workhistory-container {
+        display: none;
+    }
     .workhistory {
         .workhistory-container {
             height: 100% !important;
@@ -201,9 +183,6 @@
                     display: block;
                 }
             }
-            .img-feature-workhistory-container {
-                display: none;
-            }
         }
         .workhistory-info-right,
         .workhistory-info-left {
@@ -229,14 +208,29 @@
     }
 }
 
-.link-inherit {
-    color: inherit;
+// Only used for entries with more than one image (none in config.json today):
+// a swipeable strip instead of the old autoplaying carousel.
+.img-feature-workhistory-strip {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+
+    .img-container {
+        flex: 0 0 auto;
+        width: 400px;
+        scroll-snap-align: start;
+    }
 }
 
 .img-container {
     width: 400px;
     overflow: auto;
     border-radius: $ShapeMedium;
+}
+
+.img-container-auto {
+    width: auto;
 }
 
 

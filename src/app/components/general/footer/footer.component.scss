@@ -1,7 +1,7 @@
 @use "./../../../../variables.scss"  as *;
 
 footer {
-    color: $LightSlate;
+    color: $Secondary;
 
     .footer-left-bar:after,
     .footer-right-bar:after {
@@ -10,7 +10,7 @@ footer {
         width: 1px;
         height: 90px;
         margin: 0 auto;
-        background-color: $LightSlate;
+        background-color: $Secondary;
     }
 
     .footer-left-bar li,
@@ -120,12 +120,12 @@ footer {
             font-family: $CodeFont;
             font-size: 12px;
             letter-spacing: 0.1em;
-            color: $LightSlate;
+            color: $Secondary;
             text-decoration: none;
 
             &:hover,
             &:focus {
-                color: $Orange;
+                color: $Primary;
             }
         }
 
@@ -141,38 +141,34 @@ footer {
 
             app-icon {
                 font-size: 19px;
-                color: $LightSlate;
+                color: $Secondary;
 
                 &:hover,
                 &:focus {
-                    color: $Orange;
+                    color: $Primary;
                 }
             }
         }
     }
 
-    // Desktop-only counterpart to .footer-mobile-contact: hidden/collapsed
-    // by default (the fixed side bars handle contact links at that width),
-    // and grown into view — with the side bars fading out in tandem, see
-    // .footer-sides-collapsed above — once FooterComponent.atBottom flips
-    // true. max-height (rather than just opacity) gives the row an actual
-    // collapse/expand motion instead of a plain crossfade.
+    // Desktop-only counterpart to .footer-mobile-contact: invisible by
+    // default (the fixed side bars handle contact links at that width), and
+    // faded in -- with the side bars fading out in tandem, see
+    // .footer-sides-collapsed above -- once FooterComponent.atBottom flips
+    // true. The row always occupies its space and only fades/slides: growing
+    // it with max-height made the page taller while the visitor was at the
+    // bottom, which pushed the row below the fold (and could flip atBottom
+    // back), so the side bars vanished without the row ever appearing.
     .footer-bottom-contact {
         align-items: center;
         justify-content: center;
-        overflow: hidden;
-        max-height: 0;
-        margin-top: 0;
+        margin-top: 24px;
         opacity: 0;
         transform: translateY(16px);
-        transition: max-height 0.4s cubic-bezier(0.645, 0.045, 0.355, 1),
-            margin-top 0.4s cubic-bezier(0.645, 0.045, 0.355, 1),
-            opacity 0.3s ease,
+        transition: opacity 0.3s ease,
             transform 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
 
         &-visible {
-            max-height: 80px;
-            margin-top: 24px;
             opacity: 1;
             transform: translateY(0);
         }
@@ -193,7 +189,7 @@ footer {
 
             app-icon {
                 font-size: 19px;
-                color: $LightSlate;
+                color: $Secondary;
 
                 &:hover,
                 &:focus {
@@ -221,7 +217,7 @@ footer {
                 font-family: $CodeFont;
                 font-size: 12px;
                 letter-spacing: 0.1em;
-                color: $LightSlate;
+                color: $Secondary;
                 transition: max-width 0.35s cubic-bezier(0.645, 0.045, 0.355, 1),
                     margin-left 0.35s cubic-bezier(0.645, 0.045, 0.355, 1),
                     opacity 0.25s ease;
@@ -252,13 +248,13 @@ footer {
         a {
             // Not $OnSurfaceVariant (the MD3 token this rule used to map
             // to): in light mode it's only 1.64:1 against this block's own
-            // $LightSlate text color, well under the 3:1 a link needs when
+            // $Secondary text color, well under the 3:1 a link needs when
             // (like here) it isn't underlined and relies on color alone to
             // read as a link — flagged by axe's link-in-text-block rule.
-            // $LightSlate matches the surrounding text's own color exactly,
+            // $Secondary matches the surrounding text's own color exactly,
             // which axe doesn't flag; the link still reads as distinct
             // in practice via the hover/focus color change below.
-            color: $LightSlate;
+            color: $Secondary;
             -webkit-transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
             transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
             transition-property: all;
