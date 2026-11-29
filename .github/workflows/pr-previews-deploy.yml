@@ -2,7 +2,7 @@ name: PR previews deploy
 
 # Publishes every open same-repo PR at https://v3.yannislam.org/pr-<number>/ from the builds pr-previews.yml keeps as artifacts,
 # and comments the link on each PR. Each deploy replaces the whole site of the static previews project (VERCEL_PREVIEWS_PROJECT_ID,
-# not connected to Git), so a closed or merged PR drops out on the next one. Shared logic: AardeYamz/workflows preview-deploy.yml.
+# not connected to Git), so a closed or merged PR drops out on the next one. Shared logic: AardeYamz/infra-workflows preview-deploy.yml.
 #
 # Each pr-previews.yml run ends by dispatching this on main; workflow_dispatch takes no inputs, so nothing from a PR reaches it.
 # (Not workflow_run: zizmor flags that trigger.) One group, no cancel-in-progress: a burst of runs ends in one or two deploys.
@@ -22,7 +22,7 @@ jobs:
       contents: read
       actions: read          # lists runs and downloads their artifacts
       pull-requests: write   # comments the preview links
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-deploy.yml@4102c1c640b13f4f943c2138722b303cddb602c4 # v1.4.6
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-deploy.yml@c42de98b8e88101cabae38dfe6d9572f06f88789 # v1.5.0
     with:
       runs-on: ubuntu-26.04
       build-workflow: pr-previews.yml

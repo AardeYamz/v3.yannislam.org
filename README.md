@@ -115,7 +115,7 @@ Match the shape of neighbouring entries: it is typed in `site-config.model.ts`, 
 | Repo | Role |
 |---|---|
 | [yl-theme](https://github.com/AardeYamz/yl-theme) (private) | color tokens, logos and favicons |
-| [workflows](https://github.com/AardeYamz/workflows) | shared CI workflows and diagram linters |
+| [infra-workflows](https://github.com/AardeYamz/infra-workflows) | shared CI workflows and diagram linters |
 | [infra-dns](https://github.com/AardeYamz/infra-dns) (private) | Cloudflare DNS and email routing |
 | [v2.yannislam.org](https://github.com/AardeYamz/v2.yannislam.org) (private) | the earlier Gatsby site |
 

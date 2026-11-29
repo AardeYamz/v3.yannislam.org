@@ -65,6 +65,9 @@
     "vitest": "^5.1.1"
   },
   "overrides": {
+    "http-server": {
+      "html-encoding-sniffer": "^7.0.0"
+    },
     "tmp": "^0.2.6",
     "uuid": "^11.1.1",
     "minimatch": "^3.1.5",
