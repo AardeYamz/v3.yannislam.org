@@ -1,7 +1,7 @@
 name: Merge main into PRs
 
 # After every push to main, merges main into each open PR branch that is behind it, using the shared workflow in
-# AardeYamz/workflows (see its header: conflict comments, skipped fork, Dependabot and workflow-change merges).
+# AardeYamz/infra-workflows (see its header: conflict comments, skipped fork, Dependabot and workflow-change merges).
 # A push made with GITHUB_TOKEN does not trigger pull_request workflows, so the new head would sit with no checks. The
 # exception is workflow_dispatch, which this token may send and which reports its checks on the branch head (and so on
 # the PR), so the template re-runs Build & Test and CI on each branch it updates. The dispatched run skips
@@ -24,6 +24,6 @@ jobs:
       contents: write       # pushes the merge commit to the PR branch
       pull-requests: write  # comments on a PR that conflicts
       actions: write        # dispatches CI on a branch it just updated
-    uses: AardeYamz/workflows/.github/workflows/sync-prs.yml@756b83b3d2dd16a88863d2bb8aaf03a90b72c6b7 # v1.2.7
+    uses: AardeYamz/infra-workflows/.github/workflows/sync-prs.yml@c42de98b8e88101cabae38dfe6d9572f06f88789 # v1.5.0
     with:
       dispatch-workflows: build-test.yml ci.yml
