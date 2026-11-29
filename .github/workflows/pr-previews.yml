@@ -1,7 +1,7 @@
 name: PR previews
 
 # Builds the previews that pr-previews-deploy.yml publishes at https://v3.yannislam.org/pr-<number>/ (e.g. /pr-12/): each open
-# PR once per commit, kept as artifact pr-<n>-<sha>, then dispatches the deploy. Shared logic: AardeYamz/workflows
+# PR once per commit, kept as artifact pr-<n>-<sha>, then dispatches the deploy. Shared logic: AardeYamz/infra-workflows
 # preview-build.yml (see docs/changes/*-shared-preview-workflows.md). Vercel's own per-branch preview URLs stay as they are.
 #
 # pull_request only, on purpose. A push or workflow_dispatch run can write the default branch's Actions cache, and this builds
@@ -25,7 +25,7 @@ jobs:
       contents: read
       pull-requests: read
       actions: write   # lists runs and artifacts; dispatches pr-previews-deploy.yml
-    uses: AardeYamz/workflows/.github/workflows/preview-build.yml@b2ce6116c460e3911d9961f62f167547ee85981d # v1.4.0
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@c42de98b8e88101cabae38dfe6d9572f06f88789 # v1.5.0
     with:
       runs-on: ubuntu-26.04
       node-version: 24
