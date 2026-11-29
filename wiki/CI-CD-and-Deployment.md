@@ -65,7 +65,7 @@ A newer push to the same PR cancels the older run
 | Vercel Git integration | Push to any branch | Production deploy for `main`, preview deploy for other branches |
 
 Workflows marked *shared template* are short callers of the reusable workflows
-in the public [AardeYamz/workflows](https://github.com/AardeYamz/workflows)
+in the public [AardeYamz/infra-workflows](https://github.com/AardeYamz/infra-workflows)
 repo, pinned by SHA: change the logic there, not here.
 
 The Monday jobs are staggered (Dependabot 06:00, CI 06:30, Build & Test
