@@ -1,6 +1,6 @@
 name: CI
 
-# One entry point for the repo's static checks, as jobs of one run, with the shared ci.yml in AardeYamz/workflows:
+# One entry point for the repo's static checks, as jobs of one run, with the shared ci.yml in AardeYamz/infra-workflows:
 # diagram lint (mermaid and D2), actionlint, zizmor and dependency review. CodeQL stays on GitHub's default setup, and
 # the build, unit tests, Lighthouse and e2e stay in build-test.yml (they share a build artifact and a test matrix, which
 # ci.yml's single `test` command cannot express). Check names are `ci / <job>`. No schedule here: build-test.yml holds
