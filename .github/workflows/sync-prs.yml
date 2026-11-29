@@ -24,6 +24,6 @@ jobs:
       contents: write       # pushes the merge commit to the PR branch
       pull-requests: write  # comments on a PR that conflicts
       actions: write        # dispatches CI on a branch it just updated
-    uses: AardeYamz/infra-workflows/.github/workflows/sync-prs.yml@aae96bb74bd0dbbeb8891bb8c15416d517ef370e # v1.5.4
+    uses: AardeYamz/infra-workflows/.github/workflows/sync-prs.yml@a6cccbdaab99715afc9ecb904acd1e82d4a0c052 # v1.5.5
     with:
       dispatch-workflows: build-test.yml ci.yml
