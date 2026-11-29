@@ -1,6 +1,6 @@
 name: Dependabot auto-merge
 
-# Auto-merges the Dependabot PRs that are safe by default, with the shared workflow in AardeYamz/workflows:
+# Auto-merges the Dependabot PRs that are safe by default, with the shared workflow in AardeYamz/infra-workflows:
 #   - any patch or minor version bump, of any dependency
 #   - a major bump of a dev-only dependency (it never ships in the built
 #     bundle - see the "testing" group comment in dependabot.yml)
@@ -39,6 +39,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: AardeYamz/workflows/.github/workflows/dependabot-auto-merge.yml@5fbdab673a12c49f5537e9dcf4d892bde0fe94d0 # v1.4.3
+    uses: AardeYamz/infra-workflows/.github/workflows/dependabot-auto-merge.yml@c42de98b8e88101cabae38dfe6d9572f06f88789 # v1.5.0
     with:
       required-workflow: Build & Test

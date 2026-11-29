@@ -31,7 +31,7 @@ flowchart LR
     app --> build
     ci["GitHub Actions<br/>Build & Test, CI"] --> build
     build --> vercel["Vercel"]
-    dns["personal-dns<br/>Cloudflare"] -. "DNS" .-> vercel
+    dns["infra-dns<br/>Cloudflare"] -. "DNS" .-> vercel
     vercel --> site["yannislam.org"]
     ci --> previews["PR previews<br/>v3.yannislam.org/pr-N/"]
 ```
@@ -117,9 +117,9 @@ Match the shape of neighbouring entries: it is typed in `site-config.model.ts`, 
 | Repo | Role |
 |---|---|
 | [yl-theme](https://github.com/AardeYamz/yl-theme) (private) | color tokens, logos and favicons |
-| [workflows](https://github.com/AardeYamz/workflows) | shared CI workflows and diagram linters |
-| [personal-dns](https://github.com/AardeYamz/personal-dns) (private) | Cloudflare DNS and email routing |
-| [yannislam.org](https://github.com/AardeYamz/yannislam.org) (private) | the earlier Gatsby site |
+| [infra-workflows](https://github.com/AardeYamz/infra-workflows) | shared CI workflows and diagram linters |
+| [infra-dns](https://github.com/AardeYamz/infra-dns) (private) | Cloudflare DNS and email routing |
+| [v2.yannislam.org](https://github.com/AardeYamz/v2.yannislam.org) (private) | the earlier Gatsby site |
 
 ## Getting started
 
