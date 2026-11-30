@@ -27,6 +27,8 @@ flowchart TB
     Home --> Banner & About & Education & Work["WorkHistory x2"]
     Banner --> Floating["FloatingLogos"] & LogoLoop & Typewriter
 
+    Projects --> Links["ProjectLinks x2"]
+
     Config[("config.json")] --> SiteConfig["SiteConfigService"]
     SiteConfig --> Header & Footer & Home & Banner & About & Education & Projects & AardeYamz
 
@@ -58,6 +60,7 @@ flowchart TB
 | `ContactComponent` | Home section (not mounted) | Not in `HomeComponent`'s template; its copy is still in `config.json` and covered by its unit test |
 | `WorkHistoryComponent` (x2) | Home section | One instance for work, one for volunteering |
 | `ProjectsComponent`, `ProjectsHighschoolComponent` | Pages (lazy) | `/projects` and `/projects/highschool` |
+| `ProjectLinksComponent` (x2) | Page section | Link cards with hover previews on `/projects`: active projects and previous versions |
 | `AardeYamzComponent` + `NamecardComponent` | Page (lazy) | `/aardeyamz` |
 | `SiteConfigService` | Service | The only reader of `config.json` / `config.zh.json` (whichever `LanguageService` selects), typed by `site-config.model.ts` |
 | `LanguageService` | Service | `en` / `zh` as a signal, saved in `localStorage`; a `zh.*` hostname, then a Chinese browser language or time zone, default to Chinese; everyone else gets English. The header button opens a dropdown of flags |

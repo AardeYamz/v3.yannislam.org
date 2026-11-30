@@ -165,4 +165,22 @@ describe('LinkPreviewService', () => {
 
         expect(frame().src).toBe('about:blank');
     });
+
+    it('shows a supplied screenshot instead of attempting an iframe', () => {
+        vi.useFakeTimers();
+        service.show(host, { icon: 'fa-github', title: 'Voya', url: UNBLOCKED_URL, image: 'assets/images/previews/a.jpg' });
+        vi.advanceTimersByTime(HOVER_INTENT_MS);
+
+        expect(card()?.classList.contains('link-preview-card--image')).toBe(true);
+        expect(card()?.querySelector('img')?.getAttribute('src')).toBe('assets/images/previews/a.jpg');
+        expect(card()?.querySelector('iframe')?.getAttribute('src')).toBe('about:blank');
+    });
+
+    it('drops the screenshot for a following trigger without one', () => {
+        service.show(host, { icon: 'fa-github', title: 'A', url: UNBLOCKED_URL, image: 'assets/images/previews/a.jpg' });
+        service.show(host, { icon: 'fa-github', title: 'B', url: 'https://github.com/AardeYamz' });
+
+        expect(card()?.classList.contains('link-preview-card--image')).toBe(false);
+        expect(card()?.querySelector('img')?.hasAttribute('src')).toBe(false);
+    });
 });
