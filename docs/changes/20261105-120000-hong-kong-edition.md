@@ -28,3 +28,7 @@ Simplified Chinese. Builds on the Chinese edition.
 ## Going live
 
 Add `hk.yannislam.org` to the Vercel project and a DNS record (not done here).
+
+## Follow-up: project link cards
+
+After merging `main` (#299), `config.hk.json` has the translated `projects.active` and `projects.previousVersions` sections, and its college and high school projects are renumbered 5.2 and 5.3. The preview screenshots are shared with the English edition.

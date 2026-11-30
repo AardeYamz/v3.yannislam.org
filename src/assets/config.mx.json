@@ -693,9 +693,38 @@
     "sectionId": "projects",
     "navNumber": "05.",
     "headingText": "¿Qué he construido?",
+    "active": {
+      "sectionId": "projects-active",
+      "navNumber": "5.1.",
+      "headingText": "Proyectos activos",
+      "list": [
+        {
+          "title": "Dodge Updater",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/oneplus-dodge-updater",
+          "image": "assets/images/previews/dodge-updater.jpg",
+          "description": "Mantiene un OnePlus 13 con la compilación nocturna más reciente de LineageOS, desde un script de PowerShell o desde Dodge Toolbox, una aplicación para Windows hecha con Rust y Tauri."
+        },
+        {
+          "title": "Infra Workflows",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/infra-workflows",
+          "image": "assets/images/previews/infra-workflows.jpg",
+          "description": "Flujos de trabajo reutilizables de GitHub Actions y linters de diagramas Mermaid y D2 compartidos entre mis repositorios."
+        },
+        {
+          "title": "Portafolio v3",
+          "badge": "Este sitio web",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/v3.yannislam.org",
+          "image": "assets/images/previews/portfolio-v3.jpg",
+          "description": "Lo estás viendo. Un portafolio en Angular, prerenderizado como HTML estático y servido por Vercel; el enlace abre su código fuente."
+        }
+      ]
+    },
     "college": {
       "sectionId": "projects-college",
-      "navNumber": "5.1.",
+      "navNumber": "5.2.",
       "headingText": "Proyectos universitarios",
       "list": [
         {
@@ -769,7 +798,7 @@
     },
     "highschool": {
       "sectionId": "projects-highschool",
-      "navNumber": "5.2.",
+      "navNumber": "5.3.",
       "headingText": "Proyectos de preparatoria",
       "list": [
         {
@@ -811,6 +840,27 @@
           "description": [
             "Examiné las fallas institucionales y los defectos legales que desencadenaron los juicios de brujas de Salem. Colaboré con Lily Tang, Matthew Pugsley, Amanda Ramos y Caitlin Leach en la investigación y exhibición de los hallazgos, y obtuvimos el primer lugar en el concurso regional de la costa sur y una mención honorífica a nivel estatal."
           ]
+        }
+      ]
+    },
+    "previousVersions": {
+      "sectionId": "projects-previous-versions",
+      "navNumber": "5.4.",
+      "headingText": "Versiones anteriores de este sitio",
+      "list": [
+        {
+          "title": "Portafolio v2",
+          "icon": "fa-up-right-from-square",
+          "link": "https://v2.yannislam.org",
+          "image": "assets/images/previews/portfolio-v2.jpg",
+          "description": "La segunda versión de este sitio, creada con Gatsby y React."
+        },
+        {
+          "title": "Portafolio v1",
+          "icon": "fa-up-right-from-square",
+          "link": "https://v1.yannislam.org",
+          "image": "assets/images/previews/portfolio-v1.jpg",
+          "description": "Mi primer sitio web personal, un sitio estático creado con HTML y Bootstrap."
         }
       ]
     }

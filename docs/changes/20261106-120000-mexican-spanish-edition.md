@@ -23,3 +23,7 @@ Traditional Chinese. Stacked on the Hong Kong edition.
 ## Going live
 
 Add `mx.yannislam.org` to the Vercel project and a DNS record (not done here).
+
+## Follow-up: project link cards
+
+After merging `main` (#299), `config.mx.json` has the translated `projects.active` and `projects.previousVersions` sections, and its college and high school projects are renumbered 5.2 and 5.3. The preview screenshots are shared with the English edition.

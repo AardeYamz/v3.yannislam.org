@@ -693,9 +693,38 @@
     "sectionId": "projects",
     "navNumber": "05.",
     "headingText": "Wat heb ik gebouwd?",
+    "active": {
+      "sectionId": "projects-active",
+      "navNumber": "5.1.",
+      "headingText": "Actieve projecten",
+      "list": [
+        {
+          "title": "Dodge Updater",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/oneplus-dodge-updater",
+          "image": "assets/images/previews/dodge-updater.jpg",
+          "description": "Houdt een OnePlus 13 op de nieuwste nightly van LineageOS, met een PowerShell-script of met Dodge Toolbox, een Windows-app gebouwd met Rust en Tauri."
+        },
+        {
+          "title": "Infra Workflows",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/infra-workflows",
+          "image": "assets/images/previews/infra-workflows.jpg",
+          "description": "Herbruikbare GitHub Actions-workflows en linters voor Mermaid- en D2-diagrammen, gedeeld door mijn repository's."
+        },
+        {
+          "title": "Portfolio v3",
+          "badge": "Deze website",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/v3.yannislam.org",
+          "image": "assets/images/previews/portfolio-v3.jpg",
+          "description": "Je kijkt ernaar. Een portfolio in Angular, vooraf gerenderd tot statische HTML en geserveerd door Vercel; de link opent de broncode."
+        }
+      ]
+    },
     "college": {
       "sectionId": "projects-college",
-      "navNumber": "5.1.",
+      "navNumber": "5.2.",
       "headingText": "Projecten tijdens mijn studie",
       "list": [
         {
@@ -769,7 +798,7 @@
     },
     "highschool": {
       "sectionId": "projects-highschool",
-      "navNumber": "5.2.",
+      "navNumber": "5.3.",
       "headingText": "Projecten op de middelbare school",
       "list": [
         {
@@ -811,6 +840,27 @@
           "description": [
             "Onderzocht het institutionele falen en de juridische gebreken die tot de heksenprocessen van Salem leidden. Deed samen met Lily Tang, Matthew Pugsley, Amanda Ramos en Caitlin Leach onderzoek en toonde de bevindingen, goed voor de eerste prijs bij de South Shore Regional-competitie en een eervolle vermelding op staatsniveau."
           ]
+        }
+      ]
+    },
+    "previousVersions": {
+      "sectionId": "projects-previous-versions",
+      "navNumber": "5.4.",
+      "headingText": "Eerdere versies van deze site",
+      "list": [
+        {
+          "title": "Portfolio v2",
+          "icon": "fa-up-right-from-square",
+          "link": "https://v2.yannislam.org",
+          "image": "assets/images/previews/portfolio-v2.jpg",
+          "description": "De tweede versie van deze site, gebouwd met Gatsby en React."
+        },
+        {
+          "title": "Portfolio v1",
+          "icon": "fa-up-right-from-square",
+          "link": "https://v1.yannislam.org",
+          "image": "assets/images/previews/portfolio-v1.jpg",
+          "description": "Mijn eerste persoonlijke website, een statische site gebouwd met HTML en Bootstrap."
         }
       ]
     }
