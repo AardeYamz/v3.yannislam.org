@@ -38,9 +38,9 @@ jobs:
   # pull_request runs, so it dispatches build-test.yml and ci.yml on each branch it updates. To run it by hand,
   # dispatch this workflow on main.
   sync:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/test/sync-base'
     concurrency:
-      group: sync-prs
+      group: sync-prs-test
       cancel-in-progress: false
     permissions:
       contents: write       # pushes the merge commit to the PR branch
@@ -48,4 +48,5 @@ jobs:
       actions: write        # dispatches workflows on the updated branches
     uses: AardeYamz/infra-workflows/.github/workflows/sync-prs.yml@a677b2aa1eca2d3e6614da1f7d0e647c6b0b3fc6 # v1.5.9
     with:
+      base: test/sync-base
       dispatch-workflows: build-test.yml ci.yml
