@@ -719,7 +719,8 @@
           "icon": "fa-github",
           "link": "https://github.com/AardeYamz/v3.yannislam.org",
           "image": "assets/images/previews/portfolio-v3.jpg",
-          "description": "You are looking at it. An Angular portfolio, prerendered to static HTML and served by Vercel; the link opens its source."
+          "live": { "url": "https://www.yannislam.org", "label": "yannislam.org" },
+          "description": "You are looking at it. An Angular portfolio, prerendered to static HTML and served by Vercel; the card opens its source."
         }
       ]
     },
