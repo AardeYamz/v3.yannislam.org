@@ -157,6 +157,10 @@ export interface ProjectLink {
   description: string;
   link: string;
   icon: string;
+  // Screenshot of the destination, shown in the hover preview.
+  image: string;
+  // Short label on the card, e.g. marking this website's own entry.
+  badge?: string;
 }
 
 export interface ProjectLinkSection {

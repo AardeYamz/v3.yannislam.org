@@ -84,9 +84,27 @@ test.describe('project link cards', () => {
     });
   }
 
-  test('hovering a card shows its preview', async ({ page }) => {
-    const [project] = active.list;
-    await page.locator(`#${active.sectionId} a.project-link-card`).first().hover();
-    await expect(page.locator('.link-preview-card--visible')).toContainText(project.title);
+  test('hovering each card previews a screenshot that loads', async ({ page }) => {
+    for (const section of [active, previousVersions]) {
+      for (const [index, project] of section.list.entries()) {
+        const card = page.locator(`#${section.sectionId} a.project-link-card`).nth(index);
+        const preview = page.locator('.link-preview-card--visible');
+        // Any scroll hides the preview, including the late event from hover()
+        // scrolling the card into view, so leave and hover again until it holds.
+        await expect(async () => {
+          await page.mouse.move(0, 0);
+          await card.hover();
+          await expect(preview).toContainText(project.title, { timeout: 1000 });
+        }).toPass();
+
+        const image = preview.locator('img');
+        await expect(image).toHaveAttribute('src', project.image);
+        await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  test('marks the entry for this website', async ({ page }) => {
+    await expect(page.locator('.project-link-badge')).toHaveText(['This website']);
   });
 });

@@ -12,9 +12,6 @@ Date: 2026-11-30 04:53:07
   **5.4 Previous Versions** (the v2 and v1 sites).
 - Content is in `config.json` under `projects.active` and
   `projects.previousVersions`.
-- The report-only CSP's `frame-src` allows `v1` and `v2.yannislam.org`, whose
-  hover cards show a live preview. GitHub refuses framing, so those cards show
-  the icon, title and domain only.
 
 The v1 and v2 cards link to the live sites only: their repositories are private.
 
@@ -23,3 +20,19 @@ The v1 and v2 cards link to the live sites only: their repositories are private.
 `npm test -- --no-watch`, `npm run test:scripts`, `npm run build` and
 `npm run test:e2e` (Chromium and mobile) pass; screenshots checked in light,
 dark and mobile layouts.
+
+## Fixed: hover previews showed no picture
+
+GitHub refuses framing, and the live iframe for v1 and v2 did not appear on the
+deployed preview (most likely because a load faster than `MIN_REAL_LOAD_MS`
+counts as blocked).
+Each card now has a bundled screenshot (`projects.*.list[].image`, in
+`src/assets/images/previews/`), which `LinkPreviewService` shows instead of
+trying an iframe. The CSP `frame-src` is back to `'none'`.
+
+The screenshots are 1120x700 pages captured with Playwright at
+`deviceScaleFactor: 0.5` (560x350 JPEG), dark color scheme, on 2026-11-30:
+the two GitHub repository pages, yannislam.org for the v3 card, and the live v1
+and v2 sites. They do not refresh by themselves.
+
+The v3 card also carries a "This website" badge.

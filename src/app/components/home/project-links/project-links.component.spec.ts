@@ -8,8 +8,8 @@ const section: ProjectLinkSection = {
     navNumber: '5.1.',
     headingText: 'Active Projects',
     list: [
-        { title: 'One', description: 'First', link: 'https://github.com/example/one', icon: 'fa-github' },
-        { title: 'Two', description: 'Second', link: 'https://www.example.com', icon: 'fa-up-right-from-square' }
+        { title: 'One', description: 'First', link: 'https://github.com/example/one', icon: 'fa-github', image: 'one.jpg', badge: 'This website' },
+        { title: 'Two', description: 'Second', link: 'https://www.example.com', icon: 'fa-up-right-from-square', image: 'two.jpg' }
     ]
 };
 
@@ -44,12 +44,19 @@ describe('ProjectLinksComponent', () => {
         expect(cards[1].textContent).toContain('example.com');
     });
 
+    it('labels only the entries with a badge', async () => {
+        const host = await render();
+        const badges = host.querySelectorAll('.project-link-badge');
+        expect(badges.length).toBe(1);
+        expect(badges[0].textContent).toContain('This website');
+    });
+
     it('shows and hides the hover preview', async () => {
         const host = await render();
         const card = host.querySelector<HTMLAnchorElement>('a.project-link-card')!;
         card.dispatchEvent(new Event('mouseenter'));
         expect(preview.show).toHaveBeenCalledWith(card, {
-            icon: 'fa-github', title: 'One', url: 'https://github.com/example/one'
+            icon: 'fa-github', title: 'One', url: 'https://github.com/example/one', image: 'one.jpg'
         });
         card.dispatchEvent(new Event('mouseleave'));
         expect(preview.hide).toHaveBeenCalled();
