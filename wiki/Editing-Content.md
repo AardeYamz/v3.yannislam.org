@@ -11,6 +11,7 @@ Nearly everything on the page comes from `src/assets/config.json`. Its shape is 
 | `about.experiences` | `work` and `volunteering`, each a `list` of `organization`, `title`, `timeframe`, `description[]`, `skills[]` (optional `logoKey`, `link`, `about`, `tab`); `education`, a plain array of entries of the same shape; a flat `skills` summary |
 | `banner` | `greeting`, `name`, `blurb`, and the `typeSection` strings the typewriter cycles through |
 | `footer` | Repo link, "built with" credit, `designCredits` |
+| `projects.active`, `projects.previousVersions` | Link cards on `/projects`, each a `list` of `{ title, description, link, icon, image, badge? }` (`icon` is a key in the icon registry; `image` is the hover preview, a 560x350 screenshot in `src/assets/images/previews/`) |
 | `projects.college`, `projects.highschool` | Each a `list` of `{ imgs[], title, timeframe, description[], link? }` |
 | `ui` | Interface text the templates use, grouped by component (`header`, `banner`, `about`, …): labels, buttons, headings, ARIA text. No user-visible text goes in a template |
 | `siteTitle`, `heading`, `subHeading`, `manifest*` | `<title>` and PWA manifest fields |
