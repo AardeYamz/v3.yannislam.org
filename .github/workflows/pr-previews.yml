@@ -5,7 +5,7 @@ name: PR previews
 # preview-build.yml (see docs/changes/*-shared-preview-workflows.md). Vercel's own per-branch preview URLs stay as they are.
 #
 # pull_request only, on purpose. A push or workflow_dispatch run can write the default branch's Actions cache, and this builds
-# other people's PR code (CodeQL: actions/cache-poisoning). When sync-prs.yml merges main into the PR branches, each push starts
+# other people's PR code (CodeQL: actions/cache-poisoning). When ci.yml's sync job merges main into the PR branches, each push starts
 # a run here that GitHub holds as "action_required" until someone approves it; until then the PR's preview stays at its
 # previous build. VERCEL is unset in the build, so inject-env.js writes the inert GA placeholder.
 on:
@@ -25,7 +25,7 @@ jobs:
       contents: read
       pull-requests: read
       actions: write   # lists runs and artifacts; dispatches pr-previews-deploy.yml
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@c42de98b8e88101cabae38dfe6d9572f06f88789 # v1.5.0
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@a677b2aa1eca2d3e6614da1f7d0e647c6b0b3fc6 # v1.5.9
     with:
       runs-on: ubuntu-26.04
       node-version: 24
