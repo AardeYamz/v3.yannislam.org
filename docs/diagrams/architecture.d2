@@ -113,7 +113,7 @@ ci: "GitHub Actions" {
   dependabot: "Dependabot\n+ auto-merge" {class: job}
 }
 
-sync: "Merge main into PRs\nhourly, from a private repo\n(label no-sync opts out)" {class: ext}
+sync: "Merge main into PRs\na few times a day, from a private repo\n(label no-sync opts out)" {class: ext}
 sync -> ci: "updates PRs, checks start"
 
 ci.bt -> build.ng: runs
