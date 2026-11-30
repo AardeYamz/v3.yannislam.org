@@ -2,7 +2,7 @@ name: PR previews deploy
 
 # Publishes every open same-repo PR at https://v3.yannislam.org/pr-<number>/ from the builds pr-previews.yml keeps as artifacts,
 # and comments the link on each PR. Each deploy replaces the whole site of the static previews project (VERCEL_PREVIEWS_PROJECT_ID,
-# not connected to Git), so a closed or merged PR drops out on the next one. Shared logic: AardeYamz/infra-workflows preview-deploy-vercel.yml.
+# not connected to Git), so a closed or merged PR drops out on the next one. Shared logic: AardeYamz/infra-workflows preview-deploy.yml.
 #
 # Each pr-previews.yml run ends by dispatching this on main; workflow_dispatch takes no inputs, so nothing from a PR reaches it.
 # (Not workflow_run: zizmor flags that trigger.) One group, no cancel-in-progress: a burst of runs ends in one or two deploys.
@@ -22,10 +22,11 @@ jobs:
       contents: read
       actions: read          # lists runs and downloads their artifacts
       pull-requests: write   # comments the preview links
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-deploy-vercel.yml@02e69257179f21cd47ed2a5a1414a937da2ec0bd # infra-workflows#56, repin at release
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-deploy.yml@43f02fe2db209f479e33b14f61e6d02ee8cbf892 # infra-workflows#56, repin at release
     with:
       runs-on: ubuntu-26.04
       build-workflow: pr-previews.yml
+      provider: vercel
       node-version: 24
       preview-url: https://v3.yannisl.am/pr-{n}/
       vercel-org-id: ${{ vars.VERCEL_ORG_ID }}
