@@ -711,6 +711,7 @@
           "icon": "fa-github",
           "link": "https://github.com/AardeYamz/lam-yan-lik",
           "image": "assets/images/previews/lam-yan-lik.jpg",
+          "live": { "url": "https://xn--tfr143asrf.yannislam.org", "label": "林恩力.yannislam.org" },
           "description": "My Chinese name, 林恩力, written stroke by stroke in 2D and 3D. A React and three.js site on Cloudflare Workers."
         },
         {
