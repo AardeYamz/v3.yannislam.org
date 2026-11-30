@@ -40,7 +40,7 @@ The full picture is in [`docs/diagrams/architecture.svg`](docs/diagrams/architec
 
 - **App:** standalone components, signals, zoneless, `@angular/ssr` prerendering. Routes: `/`, `/projects`, `/projects/highschool`, `/aardeyamz`; keep `app.routes.ts` and `app.routes.server.ts` in step. Components read content only through `SiteConfigService`.
 - **Build hooks:** before start, build, watch, test and e2e, `generate-resume-manifest.js` links the newest dated resume PDF and `fetch-theme.js` downloads the theme files pinned in `theme.json` from `theme.yannislam.org`. After build, `inject-env.js` fills in `GOOGLE_ANALYTICS_ID` (required on Vercel; `ALLOW_MISSING_ANALYTICS=1` lets a fork skip it).
-- **Deploy:** Vercel builds `main` for production and every branch as a preview (`vercel.json` sets the security headers); each production deploy is tagged and released. `vercel-build-warnings.yml` needs `VERCEL_TOKEN`.
+- **Deploy:** Vercel builds `main` for production and every branch as a preview (`vercel.json` sets the security headers); each production deploy is tagged and released. `vercel-build-warnings.yml` and `pr-previews-deploy.yml` need `VERCEL_TOKEN`. `main` is merged into open PRs a few times a day (label `no-sync` opts out); every workflow and key is in [CI/CD and Deployment](wiki/CI-CD-and-Deployment.md).
 - **Dependencies:** weekly Dependabot bumps with auto-merge for patch, minor and dev majors; Aikido triages advisories. Angular majors are upgraded by hand with `ng update`.
 
 ## Code structure
@@ -64,7 +64,8 @@ src/
 │   ├── components/
 │   │   ├── general/          # header, footer, loading-screen
 │   │   ├── home/             # banner (+ typewriter), floating-logos, logo-loop, about,
-│   │   │                     # education, workhistory, contact, projects, projects-highschool
+│   │   │                     # education, workhistory, contact, projects, projects-highschool,
+│   │   │                     # project-links
 │   │   └── other/aardeyamz/  # /aardeyamz page (+ namecard)
 │   ├── directives/           # aos, fade-stagger, link-preview, logo-fallback
 │   ├── icons/                # Inline SVG icon registry + <app-icon>
@@ -106,7 +107,7 @@ Nearly all page content is in [`src/assets/config.json`](src/assets/config.json)
 | `about` | Name, email, contact links, name-meaning cards and `experiences` (work, volunteering, education, skills) |
 | `logos`, `logoAbout` | Logos and organization blurbs, matched by `logoKey` |
 | `banner`, `footer` | Hero text and typewriter strings; footer links and credits |
-| `projects` | College and high school projects |
+| `projects` | Active projects, college and high school projects, previous versions of the site |
 | `ui` | Interface text (none goes in templates) |
 | `siteTitle`, `heading`, `subHeading`, `manifest*` | Page title and PWA manifest fields |
 
