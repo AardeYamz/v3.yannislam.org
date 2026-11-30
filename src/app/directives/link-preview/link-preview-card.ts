@@ -1,10 +1,13 @@
 // Data needed to render a hover-preview card: an icon-registry key (e.g.
 // "fa-linkedin-in", see src/app/icons/icon-registry.ts), the label to show,
-// and the page it links to.
+// the page it links to and optionally a screenshot of that page.
 export interface LinkPreviewData {
   icon: string;
   title: string;
   url: string;
+  // A bundled screenshot of the page. When set it is the preview, and no live
+  // iframe is attempted.
+  image?: string;
 }
 
 // Only ever shown for real web pages - mailto:/tel:/etc. links have no

@@ -30,7 +30,7 @@ flowchart TB
     Merge --> Vercel["Vercel build + deploy"]
     Vercel --> Edge["Vercel Edge"]
     Vercel -->|"deployment_status"| Release["Release: tag + notes"]
-    Merge --> Sync["Merge main into PRs"]
+    Merge --> Sync["Merge main into PRs<br/>(a few times a day, from a private repo)"]
 ```
 
 ## Build & Test jobs (`build-test.yml`)
@@ -51,7 +51,7 @@ A newer push to the same PR cancels the older run
 | Workflow | Trigger | What it does |
 |---|---|---|
 | [Build & Test](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/build-test.yml) | PR to `main`/`master`/`develop`; push to `main`; Mondays 07:00 UTC; manual | The jobs above |
-| [CI](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/ci.yml) | PR; push to `main`; Mondays 06:30 UTC; manual | One run of the shared `ci.yml`: diagram lint (mermaid and D2), actionlint, zizmor and dependency review (shared template). Checks are named `ci / <job>`. On `main`, its `sync` job (shared template) merges `main` into each open PR that is behind and re-runs Build & Test and CI there; it comments once on conflicts, and skips fork and Dependabot PRs and merges that would change `.github/workflows/` |
+| [CI](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/ci.yml) | PR; push to `main`; Mondays 06:30 UTC; manual | One run of the shared `ci.yml`: diagram lint (mermaid and D2), actionlint, zizmor and dependency review (shared template). Checks are named `ci / <job>`. `main` is merged into open PRs a few times a day from a private repo, not from here |
 | [Release](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/release.yml) | Vercel `deployment_status` | On a successful Production deploy of `main`, tags `vYYYYMMDD-HHMMSS` and creates a release for that commit |
 | [PR previews](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/pr-previews.yml) | PR open/sync/reopen/close | Builds the PR (and any open PR nobody has built yet) with `--base-href /pr-N/`, kept as artifact `pr-N-<sha>` for reuse (shared template) |
 | [PR previews deploy](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/pr-previews-deploy.yml) | Dispatched by PR previews; manual | Publishes every open same-repo PR's newest build together at `v3.yannislam.org/pr-N/` (separate static Vercel project), one deploy at a time, and comments the link (shared template) |
@@ -62,6 +62,17 @@ A newer push to the same PR cancels the older run
 | [Dependabot](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/dependabot.yml) | Mondays 06:00 UTC | Weekly `npm` and `github-actions` updates |
 | CodeQL | Push, PR | GitHub default setup (no workflow file) |
 | Vercel Git integration | Push to any branch | Production deploy for `main`, preview deploy for other branches |
+
+## Keys and keeping PRs current
+
+| Key | Used by |
+|---|---|
+| Secret `VERCEL_TOKEN`; variables `VERCEL_ORG_ID`, `VERCEL_PREVIEWS_PROJECT_ID` | PR previews deploy |
+| Secret `VERCEL_TOKEN` | Vercel build warnings |
+| `GITHUB_TOKEN` (made per run) | everything else |
+
+Vercel's Git integration needs no key here. `main` is merged into every open PR a few times a day, from a private repo with a
+one-hour GitHub App token; add the `no-sync` label to opt a PR out. Fork and Dependabot PRs are skipped.
 
 Workflows marked *shared template* are short callers of the reusable workflows
 in the public [AardeYamz/infra-workflows](https://github.com/AardeYamz/infra-workflows)
