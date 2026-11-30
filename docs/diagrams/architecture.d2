@@ -109,10 +109,12 @@ ci: "GitHub Actions" {
   bt: "Build & Test\nunit-tests, build,\nlighthouse, e2e,\ndependency-review" {class: job}
   sec: "Security (zizmor)" {class: job}
   previews: "PR previews\nprs.yannislam.org/pr-N/" {class: job}
-  sync: "Merge main into PRs" {class: job}
   release: "Release\ntag + notes" {class: job}
   dependabot: "Dependabot\n+ auto-merge" {class: job}
 }
+
+sync: "Merge main into PRs\nhourly, from a private repo\n(label no-sync opts out)" {class: ext}
+sync -> ci: "updates PRs, checks start"
 
 ci.bt -> build.ng: runs
 

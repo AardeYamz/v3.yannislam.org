@@ -23,7 +23,7 @@ The expensive case is a merge to `main`:
 
 1. Vercel builds production (`v3-yannislam-org`). Needed.
 2. The PR's `closed` event runs `pr-previews.yml`: N−1 builds, one `v3-prs` deploy.
-3. [`sync-prs.yml`](../../.github/workflows/sync-prs.yml) merges `main` into the N−1 other branches. Each push starts:
+3. `sync-prs.yml` (removed 2026-11-30: a private repo now does this hourly, see the [wiki](../../wiki/CI-CD-and-Deployment.md)) merges `main` into the N−1 other branches. Each push starts:
    - a Vercel Git preview build in `v3-yannislam-org` (N−1 builds), and
    - a `pr-previews.yml` run (shown as `action_required` until approved; the 2026-11-23 03:54 burst had ten), each of
      which builds all N−1 PRs and deploys `v3-prs` again.
@@ -123,7 +123,9 @@ Verify on the first run: in the deployment's details, the build step should be a
 from the generated `vercel.json` (`X-Robots-Tag`, `Cache-Control`) must still be served
 (`curl -sI https://v3.yannislam.org/pr-<n>/`).
 
-## 3. Optional, and a behaviour change: the `sync-prs.yml` fan-out on Vercel
+## 3. Optional, and a behaviour change: the sync fan-out on Vercel
+
+> Since 2026-11-30 the merges are hourly rather than after every merge, so they are batched.
 
 After Steps 1 to 3 the largest remaining cost is the N−1 Vercel Git preview builds of the `Merge main into <branch>`
 commits after every merge. They rebuild branches whose only new content is what `main` just shipped. They could be
