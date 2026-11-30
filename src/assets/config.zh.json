@@ -693,9 +693,38 @@
     "sectionId": "projects",
     "navNumber": "05.",
     "headingText": "我做过什么？",
+    "active": {
+      "sectionId": "projects-active",
+      "navNumber": "5.1.",
+      "headingText": "进行中的项目",
+      "list": [
+        {
+          "title": "Dodge Updater",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/oneplus-dodge-updater",
+          "image": "assets/images/previews/dodge-updater.jpg",
+          "description": "让 OnePlus 13 始终运行最新的 LineageOS 每夜构建版，可以通过 PowerShell 脚本完成，也可以使用 Dodge Toolbox（一款用 Rust 和 Tauri 构建的 Windows 应用）。"
+        },
+        {
+          "title": "Infra Workflows",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/infra-workflows",
+          "image": "assets/images/previews/infra-workflows.jpg",
+          "description": "供我的各个代码仓库共用的可复用 GitHub Actions 工作流，以及 Mermaid 和 D2 图表检查工具。"
+        },
+        {
+          "title": "作品集 v3",
+          "badge": "本网站",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/v3.yannislam.org",
+          "image": "assets/images/previews/portfolio-v3.jpg",
+          "description": "您正在浏览的就是它。一个用 Angular 构建的作品集网站，预渲染为静态 HTML，由 Vercel 提供服务；链接指向它的源代码。"
+        }
+      ]
+    },
     "college": {
       "sectionId": "projects-college",
-      "navNumber": "5.1.",
+      "navNumber": "5.2.",
       "headingText": "大学项目",
       "list": [
         {
@@ -769,7 +798,7 @@
     },
     "highschool": {
       "sectionId": "projects-highschool",
-      "navNumber": "5.2.",
+      "navNumber": "5.3.",
       "headingText": "高中项目",
       "list": [
         {
@@ -811,6 +840,27 @@
           "description": [
             "探究导致塞勒姆审巫案的制度失灵与法律缺陷。与 Lily Tang、Matthew Pugsley、Amanda Ramos 和 Caitlin Leach 合作研究并展示成果，在南岸地区比赛中获得第一名，并在州级比赛中获得荣誉提名。"
           ]
+        }
+      ]
+    },
+    "previousVersions": {
+      "sectionId": "projects-previous-versions",
+      "navNumber": "5.4.",
+      "headingText": "本站的历史版本",
+      "list": [
+        {
+          "title": "作品集 v2",
+          "icon": "fa-up-right-from-square",
+          "link": "https://v2.yannislam.org",
+          "image": "assets/images/previews/portfolio-v2.jpg",
+          "description": "本站的第二版，使用 Gatsby 和 React 构建。"
+        },
+        {
+          "title": "作品集 v1",
+          "icon": "fa-up-right-from-square",
+          "link": "https://v1.yannislam.org",
+          "image": "assets/images/previews/portfolio-v1.jpg",
+          "description": "我的第一个个人网站，一个用 HTML 和 Bootstrap 构建的静态网站。"
         }
       ]
     }

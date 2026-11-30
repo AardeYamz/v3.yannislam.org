@@ -1,7 +1,7 @@
 # v3.yannislam.org architecture overview.
 # Source of truth for docs/diagrams/architecture.svg; re-render after editing, with the d2 CLI:
 #   d2 --layout elk docs/diagrams/architecture.d2 docs/diagrams/architecture.svg
-# (or D2.js, @terrastruct/d2, which AardeYamz/workflows' d2-lint already installs). CI lints this file (diagram-lint),
+# (or D2.js, @terrastruct/d2, which AardeYamz/infra-workflows' d2-lint already installs). CI lints this file (diagram-lint),
 # but does not check that the SVG is up to date: commit both together.
 # Keep in step with the Architecture section of README.md and wiki/Architecture.md and
 # wiki/CI-CD-and-Deployment.md.
@@ -109,10 +109,12 @@ ci: "GitHub Actions" {
   bt: "Build & Test\nunit-tests, build,\nlighthouse, e2e,\ndependency-review" {class: job}
   sec: "Security (zizmor)" {class: job}
   previews: "PR previews\nprs.yannislam.org/pr-N/" {class: job}
-  sync: "Merge main into PRs" {class: job}
   release: "Release\ntag + notes" {class: job}
   dependabot: "Dependabot\n+ auto-merge" {class: job}
 }
+
+sync: "Merge main into PRs\na few times a day, from a private repo\n(label no-sync opts out)" {class: ext}
+sync -> ci: "updates PRs, checks start"
 
 ci.bt -> build.ng: runs
 

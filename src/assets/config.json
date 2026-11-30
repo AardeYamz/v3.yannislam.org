@@ -693,9 +693,38 @@
     "sectionId": "projects",
     "navNumber": "05.",
     "headingText": "What have I built?",
+    "active": {
+      "sectionId": "projects-active",
+      "navNumber": "5.1.",
+      "headingText": "Active Projects",
+      "list": [
+        {
+          "title": "Dodge Updater",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/oneplus-dodge-updater",
+          "image": "assets/images/previews/dodge-updater.jpg",
+          "description": "Keeps a OnePlus 13 on the latest LineageOS nightly, from a PowerShell script or Dodge Toolbox, a Windows app built with Rust and Tauri."
+        },
+        {
+          "title": "Infra Workflows",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/infra-workflows",
+          "image": "assets/images/previews/infra-workflows.jpg",
+          "description": "Reusable GitHub Actions workflows and Mermaid and D2 diagram linters shared across my repositories."
+        },
+        {
+          "title": "Portfolio v3",
+          "badge": "This website",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/v3.yannislam.org",
+          "image": "assets/images/previews/portfolio-v3.jpg",
+          "description": "You are looking at it. An Angular portfolio, prerendered to static HTML and served by Vercel; the link opens its source."
+        }
+      ]
+    },
     "college": {
       "sectionId": "projects-college",
-      "navNumber": "5.1.",
+      "navNumber": "5.2.",
       "headingText": "College Projects",
       "list": [
         {
@@ -769,7 +798,7 @@
     },
     "highschool": {
       "sectionId": "projects-highschool",
-      "navNumber": "5.2.",
+      "navNumber": "5.3.",
       "headingText": "High School Projects",
       "list": [
         {
@@ -811,6 +840,27 @@
           "description": [
             "Examined the institutional failures and legal flaws that precipitated the Salem Witch Trials. Collaborated with Lily Tang, Matthew Pugsley, Amanda Ramos, and Caitlin Leach to research and exhibit findings, earning 1st place at South Shore Regional competition and Honorable Mention at state level."
           ]
+        }
+      ]
+    },
+    "previousVersions": {
+      "sectionId": "projects-previous-versions",
+      "navNumber": "5.4.",
+      "headingText": "Previous Versions of This Site",
+      "list": [
+        {
+          "title": "Portfolio v2",
+          "icon": "fa-up-right-from-square",
+          "link": "https://v2.yannislam.org",
+          "image": "assets/images/previews/portfolio-v2.jpg",
+          "description": "The second version of this site, built with Gatsby and React."
+        },
+        {
+          "title": "Portfolio v1",
+          "icon": "fa-up-right-from-square",
+          "link": "https://v1.yannislam.org",
+          "image": "assets/images/previews/portfolio-v1.jpg",
+          "description": "My first personal website, a static site built with HTML and Bootstrap."
         }
       ]
     }

@@ -1,0 +1,27 @@
+<section class="section project-links" [id]="section().sectionId">
+  <div class="container">
+    <div class="section-box project-links-box" data-aos="fade-up" data-aos-duration="1000">
+      <h3 class="section-title project-links-title">
+        <span class='n-section-title'>{{section().navNumber}}</span>{{section().headingText}}
+      </h3>
+      <ul class="project-links-grid">
+        @for (project of section().list; track project.link) {
+          <li>
+            <a class="project-link-card" [href]="project.link" target="_blank" rel="noopener noreferrer"
+              [appLinkPreview]="{ icon: project.icon, title: project.title, url: project.link, image: project.image }">
+              <div class="project-link-top">
+                <app-icon class="project-link-icon" [name]="project.icon" aria-hidden="true"></app-icon>
+                @if (project.badge) {
+                  <span class="project-link-badge">{{project.badge}}</span>
+                }
+              </div>
+              <h4 class="project-link-title">{{project.title}}</h4>
+              <p class="project-link-description">{{project.description}}</p>
+              <span class="project-link-domain">{{domain(project.link)}}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
