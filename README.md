@@ -64,7 +64,8 @@ src/
 │   ├── components/
 │   │   ├── general/          # header, footer, loading-screen
 │   │   ├── home/             # banner (+ typewriter), floating-logos, logo-loop, about,
-│   │   │                     # education, workhistory, contact, projects, projects-highschool
+│   │   │                     # education, workhistory, contact, projects, projects-highschool,
+│   │   │                     # project-links
 │   │   └── other/aardeyamz/  # /aardeyamz page (+ namecard)
 │   ├── directives/           # aos, fade-stagger, link-preview, logo-fallback
 │   ├── icons/                # Inline SVG icon registry + <app-icon>
@@ -106,7 +107,7 @@ Nearly all page content is in [`src/assets/config.json`](src/assets/config.json)
 | `about` | Name, email, contact links, name-meaning cards and `experiences` (work, volunteering, education, skills) |
 | `logos`, `logoAbout` | Logos and organization blurbs, matched by `logoKey` |
 | `banner`, `footer` | Hero text and typewriter strings; footer links and credits |
-| `projects` | College and high school projects |
+| `projects` | Active projects, college and high school projects, previous versions of the site |
 | `ui` | Interface text (none goes in templates) |
 | `siteTitle`, `heading`, `subHeading`, `manifest*` | Page title and PWA manifest fields |
 
