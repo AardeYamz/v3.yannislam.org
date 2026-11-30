@@ -10,6 +10,7 @@
             </div>
         </div>
     </section>
+    <app-project-links [section]="projects.active"></app-project-links>
     <app-workhistory
       [subsection]="true"
       [experienceList]="projects.college.list"
@@ -26,4 +27,5 @@
             </div>
         </div>
     </section>
+    <app-project-links [section]="projects.previousVersions"></app-project-links>
 </main>
