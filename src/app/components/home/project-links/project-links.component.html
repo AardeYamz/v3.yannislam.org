@@ -6,20 +6,15 @@
       </h3>
       <ul class="project-links-grid">
         @for (project of section().list; track project.link) {
-          <li class="project-link-item" [class.project-link-item--live]="project.live">
+          <li class="project-link-item">
             <a class="project-link-card" [href]="project.link" target="_blank" rel="noopener noreferrer"
               [appLinkPreview]="{ icon: project.icon, title: project.title, url: project.link, image: project.image }">
-              <div class="project-link-top">
-                <app-icon class="project-link-icon" [name]="project.icon" aria-hidden="true"></app-icon>
-                @if (project.badge) {
-                  <span class="project-link-badge">{{project.badge}}</span>
-                }
-              </div>
+              <app-icon class="project-link-icon" [name]="project.icon" aria-hidden="true"></app-icon>
               <h4 class="project-link-title">{{project.title}}</h4>
               <p class="project-link-description">{{project.description}}</p>
               <span class="project-link-domain">{{domain(project.link)}}</span>
             </a>
-            <!-- A sibling of the card, drawn inside it: links cannot be nested. -->
+            <!-- A sibling of the card, drawn in its top right corner: links cannot be nested. -->
             @if (project.live; as live) {
               <a class="project-link-live" [href]="live.url" target="_blank" rel="noopener noreferrer">
                 {{live.label}}

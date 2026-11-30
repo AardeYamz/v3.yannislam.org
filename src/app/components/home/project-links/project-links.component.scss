@@ -85,17 +85,13 @@
         outline: 2px solid $Primary;
         outline-offset: 2px;
     }
-
-    // Room under the domain for the live link.
-    .project-link-item--live & {
-        padding-bottom: 75px;
-    }
 }
 
 .project-link-live {
     position: absolute;
-    bottom: 25px;
-    left: 25px;
+    // The card's padding: level with the icon.
+    top: 25px;
+    right: 25px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -117,24 +113,10 @@
     }
 }
 
-.project-link-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
-
 .project-link-icon {
+    align-self: flex-start;
+    margin-bottom: 20px;
     font-size: 28px;
-    color: $Primary;
-}
-
-.project-link-badge {
-    padding: 4px 12px;
-    border: 1px solid $Primary;
-    border-radius: $ShapeFull;
-    font-family: $CodeFont;
-    font-size: 13px;
     color: $Primary;
 }
 

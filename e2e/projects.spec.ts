@@ -118,8 +118,4 @@ test.describe('project link cards', () => {
       await link.click({ trial: true });
     }
   });
-
-  test('marks the entry for this website', async ({ page }) => {
-    await expect(page.locator('.project-link-badge')).toHaveText(['This website']);
-  });
 });
