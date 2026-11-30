@@ -26,9 +26,26 @@ jobs:
       pull-requests: read     # lists a PR's changed files
       security-events: write  # zizmor uploads SARIF to code scanning
       actions: read
-    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@613be52f291529222aba37a6d67a9975581751a6 # v1.5.8
+    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@a677b2aa1eca2d3e6614da1f7d0e647c6b0b3fc6 # v1.5.9
     with:
       d2: true
       dependency-review: true
       dependency-review-severity: high
       runs-on: ubuntu-26.04  # public repo: GitHub-hosted runner
+
+  # After a push to main, merges main into each open PR branch that is behind (the shared sync-prs.yml: comments on a PR
+  # that conflicts; skips fork and Dependabot PRs, and merges that would change .github/workflows). Its push starts no
+  # pull_request runs, so it dispatches build-test.yml and ci.yml on each branch it updates. To run it by hand,
+  # dispatch this workflow on main.
+  sync:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    concurrency:
+      group: sync-prs
+      cancel-in-progress: false
+    permissions:
+      contents: write       # pushes the merge commit to the PR branch
+      pull-requests: write  # comments on a PR that conflicts
+      actions: write        # dispatches workflows on the updated branches
+    uses: AardeYamz/infra-workflows/.github/workflows/sync-prs.yml@a677b2aa1eca2d3e6614da1f7d0e647c6b0b3fc6 # v1.5.9
+    with:
+      dispatch-workflows: build-test.yml ci.yml
