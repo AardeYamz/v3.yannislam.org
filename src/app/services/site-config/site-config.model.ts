@@ -161,6 +161,9 @@ export interface ProjectLink {
   image: string;
   // Short label on the card, e.g. marking this website's own entry.
   badge?: string;
+  // The running site, as a second link on the card beside `link` (the source).
+  // `label` is shown as is, so a non-ASCII domain reads as typed, not as punycode.
+  live?: { url: string; label: string };
 }
 
 export interface ProjectLinkSection {
