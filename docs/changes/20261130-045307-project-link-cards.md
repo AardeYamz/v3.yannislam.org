@@ -9,7 +9,8 @@ Date: 2026-11-30 04:53:07
   domain), each lifting on hover and showing the shared link-preview card.
 - `/projects` now reads: **5.1 Active Projects** (public repositories being
   worked on), **5.2 College Projects**, the high school link (**5.3**), then
-  **5.4 Previous Versions** (the v2 and v1 sites).
+  **5.4 Previous Versions of This Site** (the v2 and v1
+  sites).
 - Content is in `config.json` under `projects.active` and
   `projects.previousVersions`.
 

@@ -23,6 +23,16 @@
     &:after {
         width: 150px;
     }
+
+    // .section-title never wraps, and "Previous Versions of This Site" is wider
+    // than a small phone: wrap it there and drop the rule beside it.
+    @media (max-width: 400px) {
+        white-space: normal;
+
+        &:after {
+            display: none;
+        }
+    }
 }
 
 .project-links-grid {
