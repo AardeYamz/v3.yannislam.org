@@ -707,6 +707,13 @@
           "description": "Reusable GitHub Actions workflows and Mermaid and D2 diagram linters shared across my repositories."
         },
         {
+          "title": "Lam Yan Lik",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/lam-yan-lik",
+          "image": "assets/images/previews/lam-yan-lik.jpg",
+          "description": "My Chinese name, 林恩力, written stroke by stroke in 2D and 3D. A React and three.js site on Cloudflare Workers."
+        },
+        {
           "title": "Portfolio v3",
           "badge": "This website",
           "icon": "fa-github",
