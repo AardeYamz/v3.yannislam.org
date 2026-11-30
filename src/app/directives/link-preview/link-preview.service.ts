@@ -5,6 +5,7 @@ import { svgMarkup } from 'src/app/icons/icon-registry';
 
 const VISIBLE_CLASS = 'link-preview-card--visible';
 const IFRAME_CLASS = 'link-preview-card--iframe';
+const IMAGE_CLASS = 'link-preview-card--image';
 const VIEWPORT_MARGIN = 8;
 const HOST_GAP = 10;
 
@@ -59,6 +60,7 @@ export class LinkPreviewService {
   private titleEl!: HTMLElement;
   private domainEl!: HTMLElement;
   private frameEl!: HTMLIFrameElement;
+  private imageEl!: HTMLImageElement;
   private lastHost: HTMLElement | null = null;
   private attemptToken = 0;
   private hoverIntentTimer: ReturnType<typeof setTimeout> | undefined;
@@ -90,8 +92,27 @@ export class LinkPreviewService {
     // good fallback - then try to upgrade to a live preview once (if) the
     // iframe proves it actually rendered something.
     card.classList.remove(IFRAME_CLASS);
+    // The image has a fixed size (link-preview.scss), so the card can be
+    // positioned before it has loaded.
+    card.classList.toggle(IMAGE_CLASS, !!data.image);
+    if (data.image) {
+      this.imageEl.src = data.image;
+    } else {
+      this.imageEl.removeAttribute('src');
+    }
     this.position(card, host);
     card.classList.add(VISIBLE_CLASS);
+
+    // Drop any attempt still pending for the previous trigger: mouseover
+    // bubbles from every child of a link, so show() can run several times per
+    // hover, and only one iframe load should start.
+    clearTimeout(this.hoverIntentTimer);
+    clearTimeout(this.iframeTimeoutTimer);
+
+    if (data.image) {
+      this.attemptToken++;
+      return;
+    }
 
     if (blocksFraming(data.url)) {
       // Known to send X-Frame-Options/CSP headers that refuse to be framed -
@@ -100,10 +121,6 @@ export class LinkPreviewService {
       return;
     }
 
-    // mouseover bubbles from every child of a link, so show() can run several
-    // times per hover; cancel the pending attempt so only one iframe load starts.
-    clearTimeout(this.hoverIntentTimer);
-    clearTimeout(this.iframeTimeoutTimer);
     this.hoverIntentTimer = setTimeout(() => this.attemptIframe(data.url), HOVER_INTENT_MS);
   }
 
@@ -205,7 +222,11 @@ export class LinkPreviewService {
     this.frameEl.src = 'about:blank';
     frameWrap.appendChild(this.frameEl);
 
-    card.append(frameWrap, caption);
+    this.imageEl = document.createElement('img');
+    this.imageEl.className = 'link-preview-card__image';
+    this.imageEl.alt = '';
+
+    card.append(frameWrap, this.imageEl, caption);
     document.body.appendChild(card);
 
     // The card's own position goes stale the moment the page scrolls (it's

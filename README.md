@@ -1,16 +1,16 @@
 # Yannis Lam Portfolio Website v.3
 
-[![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)](https://angular.dev)
+[![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node](https://img.shields.io/badge/Node-24%20%7C%2026-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Build & Test](https://github.com/AardeYamz/v3.yannislam.org/actions/workflows/build-test.yml/badge.svg)](https://github.com/AardeYamz/v3.yannislam.org/actions/workflows/build-test.yml)
 [![CI](https://github.com/AardeYamz/v3.yannislam.org/actions/workflows/ci.yml/badge.svg)](https://github.com/AardeYamz/v3.yannislam.org/actions/workflows/ci.yml)
-[![Dependabot](https://img.shields.io/badge/dependencies-Dependabot-025E8C?logo=dependabot&logoColor=white)](.github/dependabot.yml)
-[![Playwright](https://img.shields.io/badge/E2E-Playwright%201.65-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev)
+[![Dependabot](https://img.shields.io/badge/dependencies-Dependabot-025E8C?logo=dependabot&logoColor=white)](https://github.com/dependabot)
+[![Playwright](https://img.shields.io/badge/E2E-Playwright%201.65-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
 [![DNS & Email by Cloudflare](https://img.shields.io/badge/DNS%20%26%20Email-Cloudflare-F38020?logo=cloudflare&logoColor=white)](https://www.cloudflare.com/)
-[![Google Analytics](https://img.shields.io/badge/Analytics-Google%20Analytics-E37400?logo=googleanalytics&logoColor=white)](https://analytics.google.com/)
+[![Google Analytics](https://img.shields.io/badge/Analytics-Google%20Analytics-E37400?logo=googleanalytics&logoColor=white)](https://marketingplatform.google.com/about/analytics/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-yellow.svg)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Content-CC%20BY%204.0-lightgrey.svg)](LICENSE-CONTENT)
 
@@ -31,7 +31,7 @@ flowchart LR
     app --> build
     ci["GitHub Actions<br/>Build & Test, CI"] --> build
     build --> vercel["Vercel"]
-    dns["personal-dns<br/>Cloudflare"] -. "DNS" .-> vercel
+    dns["infra-dns<br/>Cloudflare"] -. "DNS" .-> vercel
     vercel --> site["yannislam.org"]
     ci --> previews["PR previews<br/>v3.yannislam.org/pr-N/"]
 ```
@@ -40,7 +40,7 @@ The full picture is in [`docs/diagrams/architecture.svg`](docs/diagrams/architec
 
 - **App:** standalone components, signals, zoneless, `@angular/ssr` prerendering. Routes: `/`, `/projects`, `/projects/highschool`, `/aardeyamz`; keep `app.routes.ts` and `app.routes.server.ts` in step. Components read content only through `SiteConfigService`.
 - **Build hooks:** before start, build, watch, test and e2e, `generate-resume-manifest.js` links the newest dated resume PDF and `fetch-theme.js` downloads the theme files pinned in `theme.json` from `theme.yannislam.org`. After build, `inject-env.js` fills in `GOOGLE_ANALYTICS_ID` (required on Vercel; `ALLOW_MISSING_ANALYTICS=1` lets a fork skip it).
-- **Deploy:** Vercel builds `main` for production and every branch as a preview (`vercel.json` sets the security headers); each production deploy is tagged and released. `vercel-build-warnings.yml` needs `VERCEL_TOKEN`.
+- **Deploy:** Vercel builds `main` for production and every branch as a preview (`vercel.json` sets the security headers); each production deploy is tagged and released. `vercel-build-warnings.yml` and `pr-previews-deploy.yml` need `VERCEL_TOKEN`. `main` is merged into open PRs a few times a day (label `no-sync` opts out); every workflow and key is in [CI/CD and Deployment](wiki/CI-CD-and-Deployment.md).
 - **Dependencies:** weekly Dependabot bumps with auto-merge for patch, minor and dev majors; Aikido triages advisories. Angular majors are upgraded by hand with `ng update`.
 
 ## Code structure
@@ -64,7 +64,8 @@ src/
 │   ├── components/
 │   │   ├── general/          # header, footer, loading-screen
 │   │   ├── home/             # banner (+ typewriter), floating-logos, logo-loop, about,
-│   │   │                     # education, workhistory, contact, projects, projects-highschool
+│   │   │                     # education, workhistory, contact, projects, projects-highschool,
+│   │   │                     # project-links
 │   │   └── other/aardeyamz/  # /aardeyamz page (+ namecard)
 │   ├── directives/           # aos, fade-stagger, link-preview, logo-fallback
 │   ├── icons/                # Inline SVG icon registry + <app-icon>
@@ -109,7 +110,7 @@ Nearly all page content is in [`src/assets/config.json`](src/assets/config.json)
 | `about` | Name, email, contact links, name-meaning cards and `experiences` (work, volunteering, education, skills) |
 | `logos`, `logoAbout` | Logos and organization blurbs, matched by `logoKey` |
 | `banner`, `footer` | Hero text and typewriter strings; footer links and credits |
-| `projects` | College and high school projects |
+| `projects` | Active projects, college and high school projects, previous versions of the site |
 | `ui` | Interface text (none goes in templates) |
 | `siteTitle`, `heading`, `subHeading`, `manifest*` | Page title and PWA manifest fields |
 
@@ -128,9 +129,9 @@ Match the shape of neighbouring entries: it is typed in `site-config.model.ts`, 
 | Repo | Role |
 |---|---|
 | [yl-theme](https://github.com/AardeYamz/yl-theme) (private) | color tokens, logos and favicons |
-| [workflows](https://github.com/AardeYamz/workflows) | shared CI workflows and diagram linters |
-| [personal-dns](https://github.com/AardeYamz/personal-dns) (private) | Cloudflare DNS and email routing |
-| [yannislam.org](https://github.com/AardeYamz/yannislam.org) (private) | the earlier Gatsby site |
+| [infra-workflows](https://github.com/AardeYamz/infra-workflows) | shared CI workflows and diagram linters |
+| [infra-dns](https://github.com/AardeYamz/infra-dns) (private) | Cloudflare DNS and email routing |
+| [v2.yannislam.org](https://github.com/AardeYamz/v2.yannislam.org) (private) | the earlier Gatsby site |
 
 ## Getting started
 

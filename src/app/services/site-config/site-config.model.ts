@@ -150,12 +150,34 @@ export interface ProjectSection {
   list: Project[];
 }
 
+// An external link card: an active public project, or an earlier version of
+// this site. `icon` is a key in icons/icon-registry.ts.
+export interface ProjectLink {
+  title: string;
+  description: string;
+  link: string;
+  icon: string;
+  // Screenshot of the destination, shown in the hover preview.
+  image: string;
+  // Short label on the card, e.g. marking this website's own entry.
+  badge?: string;
+}
+
+export interface ProjectLinkSection {
+  sectionId: string;
+  navNumber: string;
+  headingText: string;
+  list: ProjectLink[];
+}
+
 export interface ProjectsConfig {
   sectionId: string;
   navNumber: string;
   headingText: string;
+  active: ProjectLinkSection;
   college: ProjectSection;
   highschool: ProjectSection;
+  previousVersions: ProjectLinkSection;
 }
 
 export interface UiStrings {

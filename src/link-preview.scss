@@ -8,10 +8,11 @@ $frame-height: 175px;
 // the trigger's own rect - see the service), so it lives outside any
 // component's view and needs global, not scoped, styles.
 //
-// Two visual states: the icon/title/domain "caption" card, shown
-// immediately on hover, and (if the target page proves it actually
-// rendered inside an iframe rather than being blocked - see the service's
-// attemptIframe()) the same card with a live scaled-down preview above it.
+// Three visual states: the icon/title/domain "caption" card, shown
+// immediately on hover; the same card with a bundled screenshot above it,
+// when the trigger supplies one; and otherwise, if the target page proves it
+// actually rendered inside an iframe rather than being blocked (see the
+// service's attemptIframe()), with a live scaled-down preview above it.
 .link-preview-card {
     position: fixed;
     top: 0;
@@ -95,14 +96,28 @@ $frame-height: 175px;
         transform-origin: top left;
     }
 
-    &--iframe {
+    // Hidden unless the trigger supplies a screenshot - see &--image below.
+    &__image {
+        display: none;
         width: $frame-width;
+        height: $frame-height;
+        object-fit: cover;
+        object-position: top;
+        background-color: $SurfaceContainerHigh;
+    }
 
-        .link-preview-card__frame-wrap {
-            display: block;
-        }
+    &--iframe .link-preview-card__frame-wrap,
+    &--image .link-preview-card__image {
+        display: block;
+    }
 
-        // The caption becomes a compact footer under the live preview
+    &--iframe,
+    &--image {
+        width: $frame-width;
+        // The 1px border would otherwise squeeze the preview by 2px.
+        box-sizing: content-box;
+
+        // The caption becomes a compact footer under the preview
         // instead of the card's only content.
         .link-preview-card__caption {
             padding: 8px 10px;
