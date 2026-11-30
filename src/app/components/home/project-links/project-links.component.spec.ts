@@ -8,7 +8,7 @@ const section: ProjectLinkSection = {
     navNumber: '5.1.',
     headingText: 'Active Projects',
     list: [
-        { title: 'One', description: 'First', link: 'https://github.com/example/one', icon: 'fa-github', image: 'one.jpg', badge: 'This website', live: { url: 'https://live.example.com', label: 'live.example.com' } },
+        { title: 'One', description: 'First', link: 'https://github.com/example/one', icon: 'fa-github', image: 'one.jpg', live: { url: 'https://live.example.com', label: 'live.example.com' } },
         { title: 'Two', description: 'Second', link: 'https://www.example.com', icon: 'fa-up-right-from-square', image: 'two.jpg' }
     ]
 };
@@ -42,13 +42,6 @@ describe('ProjectLinksComponent', () => {
         expect(cards[0].getAttribute('rel')).toContain('noopener');
         expect(cards[0].textContent).toContain('First');
         expect(cards[1].textContent).toContain('example.com');
-    });
-
-    it('labels only the entries with a badge', async () => {
-        const host = await render();
-        const badges = host.querySelectorAll('.project-link-badge');
-        expect(badges.length).toBe(1);
-        expect(badges[0].textContent).toContain('This website');
     });
 
     it('adds a second link only to the entries with a live site', async () => {

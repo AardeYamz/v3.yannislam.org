@@ -12,3 +12,9 @@ Date: 2026-11-30 22:51:02
 - The live link is a sibling of the card's anchor, positioned inside the card
   (links cannot be nested). The hover lift moved from the card to its list item
   so both move together.
+
+## Changed: the live link replaces the badge (2026-11-30 23:29:51)
+
+The live link moved to the card's top right corner, where the "This website" badge was, and shows the full host name
+(`www.yannislam.org`). The `badge` field, which only that entry used, is gone. The description still says which card is
+this website.
