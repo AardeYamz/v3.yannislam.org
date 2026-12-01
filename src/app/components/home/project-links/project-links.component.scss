@@ -44,6 +44,25 @@
     list-style: none;
 }
 
+// The item, not the card, lifts, so the live link on top of the card moves with it.
+.project-link-item {
+    position: relative;
+    transition: transform 0.25s $MotionEasingStandard;
+
+    &:hover,
+    &:has(:focus-visible) {
+        transform: translateY(-6px);
+
+        .project-link-card {
+            box-shadow: $Elevation2;
+        }
+
+        .project-link-title {
+            color: $Primary;
+        }
+    }
+}
+
 // M3 elevated card, as the work-history description boxes are, lifting on
 // hover and keyboard focus.
 .project-link-card {
@@ -55,17 +74,11 @@
     color: $OnSurfaceVariant;
     border-radius: $ShapeMedium;
     box-shadow: $Elevation1;
-    transition: box-shadow 0.25s $MotionEasingStandard, transform 0.25s $MotionEasingStandard;
+    transition: box-shadow 0.25s $MotionEasingStandard;
 
     &:hover,
     &:focus-visible {
         color: $OnSurfaceVariant;
-        box-shadow: $Elevation2;
-        transform: translateY(-6px);
-
-        .project-link-title {
-            color: $Primary;
-        }
     }
 
     &:focus-visible {
@@ -74,24 +87,36 @@
     }
 }
 
-.project-link-top {
-    display: flex;
+.project-link-live {
+    position: absolute;
+    // The card's padding: level with the icon.
+    top: 25px;
+    right: 25px;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
-
-.project-link-icon {
-    font-size: 28px;
-    color: $Primary;
-}
-
-.project-link-badge {
+    gap: 8px;
     padding: 4px 12px;
     border: 1px solid $Primary;
     border-radius: $ShapeFull;
     font-family: $CodeFont;
     font-size: 13px;
+    color: $Primary;
+
+    &:hover {
+        color: $Primary;
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $Primary;
+        outline-offset: 2px;
+    }
+}
+
+.project-link-icon {
+    align-self: flex-start;
+    margin-bottom: 20px;
+    font-size: 28px;
     color: $Primary;
 }
 
@@ -115,9 +140,13 @@
 @media (prefers-reduced-motion: reduce) {
     .project-link-card {
         transition: none;
+    }
+
+    .project-link-item {
+        transition: none;
 
         &:hover,
-        &:focus-visible {
+        &:has(:focus-visible) {
             transform: none;
         }
     }
