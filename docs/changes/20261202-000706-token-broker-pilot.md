@@ -30,3 +30,10 @@ that a preview deploy has the App as actor and is followed by a Retry failed run
 
 Drop the `dispatch` and `rerun` jobs and the `dispatch: false` and `rerun: false` inputs, or unset `BROKER_URL` (both
 jobs then use `GITHUB_TOKEN`).
+
+## Added: PR sync on push (2026-12-02)
+
+`sync.yml` (infra-workflows `sync-prs-broker.yml`, v1.7.0) merges `main` into every open, behind PR right after each
+push to `main`, as the App, with the broker's `sync` grant (Contents, Workflows and Pull requests write on this repo,
+from that workflow on `main` only). infra-sites' hourly sync stays as the backstop, and without a broker token the job
+does nothing.
