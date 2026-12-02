@@ -57,11 +57,11 @@ A newer push to the same PR cancels the older run
 | [PR previews deploy](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/pr-previews-deploy.yml) | Dispatched by PR previews; manual | Publishes every open same-repo PR's newest build together at `v3.yannislam.org/pr-N/` (separate static Vercel project), one deploy at a time, and comments the link (shared template) |
 | [Dependabot auto-merge](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/dependabot-auto-merge.yml) | `pull_request_target` | Waits for checks, then merges Dependabot patch/minor bumps and dev-only majors; production majors wait for review (shared template) |
 | [Retry failed runs](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/retry.yml) | Build & Test, CI, PR previews, PR previews deploy or Vercel build warnings finishing with a failure | Re-runs the failed jobs (up to 3 attempts, with backoff) only if one was lost with its runner (shutdown, lost contact); a real failure is left alone (shared template) |
-| [Vercel build warnings](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/vercel-build-warnings.yml) | Vercel `deployment_status` | Fetches a preview deploy's Vercel build log and keeps its warning/error lines in a sticky PR comment (needs `VERCEL_TOKEN`) |
+| [Vercel build warnings](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/vercel-build-warnings.yml) | Vercel `deployment_status` | Fetches a non-production deploy's Vercel build log and keeps its warning/error lines in a sticky PR comment (needs `VERCEL_TOKEN`) |
 | [Wiki sync](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/wiki-sync.yml) | Push to `main` touching `wiki/`; manual | Mirrors `wiki/` into the GitHub wiki |
 | [Dependabot](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/dependabot.yml) | Mondays 06:00 UTC | Weekly `npm` and `github-actions` updates |
 | CodeQL | Push, PR | GitHub default setup (no workflow file) |
-| Vercel Git integration | Push to any branch | Production deploy for `main`, preview deploy for other branches |
+| Vercel Git integration | Push to `main` | Production deploy for `main`; other branches are not built (`git.deploymentEnabled` in `vercel.json`), to stay under the Hobby cap of 100 deploys a day. PR previews come from `pr-previews-deploy.yml` |
 
 ## Keys and keeping PRs current
 
