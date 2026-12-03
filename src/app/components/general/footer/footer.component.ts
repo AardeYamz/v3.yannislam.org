@@ -52,8 +52,15 @@ export class FooterComponent {
         // "Add a New Social Link" section) -- non-null assertion rather
         // than an optional type that every consumer would then need to
         // guard against for a contact that's never actually missing.
-        this.email = this.socials.find((item) => item.name === "Email")!;
-        this.mobileSocials = this.socials.filter((item) => item.name !== "Email");
+        //
+        // Selected by protocol, not by the display name "Email": the name is
+        // content (the UI strings are translated), while `mailto:` is what
+        // actually makes an entry the email contact. Looking for the literal
+        // name would silently make this undefined the moment that entry is
+        // renamed or translated.
+        const isEmail = (contact: Contact) => contact.url.startsWith('mailto:');
+        this.email = this.socials.find(isEmail)!;
+        this.mobileSocials = this.socials.filter((contact) => !isEmail(contact));
         this.footer = this.configService.footer;
     }
 }
