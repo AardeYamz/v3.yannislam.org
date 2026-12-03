@@ -22,7 +22,7 @@ jobs:
       contents: read
       actions: read          # lists runs and downloads their artifacts
       pull-requests: write   # comments the preview links
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-deploy.yml@8c27e13b4854d2fcad6eb7f52bf1d0f5084b2f5d # v1.9.0
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-deploy.yml@8e189b3aff51d3bf6f94a8b99857bcd69c7fe212 # v1.9.3
     with:
       runs-on: ubuntu-26.04
       build-workflow: pr-previews.yml
