@@ -128,6 +128,16 @@ Match the shape of neighbouring entries: it is typed in `site-config.model.ts`, 
 | [infra-dns](https://github.com/AardeYamz/infra-dns) | Cloudflare DNS and email routing |
 | [v2.yannislam.org](https://github.com/AardeYamz/v2.yannislam.org) | the earlier Gatsby site |
 
+## Contact
+
+| | |
+|---|---|
+| Email | [email@yannislam.org](mailto:email@yannislam.org) |
+| LinkedIn | [/in/yannis-lam](https://linkedin.com/in/yannis-lam/) |
+| GitHub | [@AardeYamz](https://github.com/AardeYamz) |
+
+Bugs and ideas for this site: [open an issue](https://github.com/AardeYamz/v3.yannislam.org/issues). Security reports: see [SECURITY.md](SECURITY.md).
+
 ## Getting started
 
 You need Node.js 24 or 26 (CI runs both).
