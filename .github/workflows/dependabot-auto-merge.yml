@@ -13,20 +13,11 @@ name: Dependabot auto-merge
 # on itself); a failing check fails this job and leaves the PR open for a
 # human.
 #
-# `pull_request_target` (not `pull_request`) is required so the job gets a
-# write-scoped token even though Dependabot PRs come from a bot with
-# restricted permissions - GitHub gives `pull_request`-triggered Dependabot
-# runs a read-only token and no secrets access, regardless of the workflow's
-# own `permissions:` block. This is GitHub's own documented pattern for
-# Dependabot auto-merge (dependabot/fetch-metadata only supports
-# pull_request/pull_request_target - it can't be driven from a workflow_run,
-# the usual pull_request_target-avoiding alternative). It's safe here
-# because the job never checks out or executes anything from the PR head -
-# it only reads PR metadata via the API and calls `gh pr merge`, so there's
-# no untrusted code or templated PR content in play for zizmor's blanket
-# "almost always insecure" rule to actually apply to.
-on: # zizmor: ignore[dangerous-triggers]
-  pull_request_target:
+# `pull_request`, not `pull_request_target`: GitHub blocks the latter in public repos since 2026-12-02 (the run ends in
+# startup_failure). The `permissions:` block on the job gives a Dependabot run a write token; only that job has it, and it
+# never checks out or runs anything from the PR.
+on:
+  pull_request:
     branches:
       - main
 
@@ -39,6 +30,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: AardeYamz/infra-workflows/.github/workflows/dependabot-auto-merge.yml@eebd5d0ad00dfb2d96e628f3d84308b52c60b1aa # v1.8.0
+    uses: AardeYamz/infra-workflows/.github/workflows/dependabot-auto-merge.yml@a071d45e44ab74b0e50d4b80d1c138cd1c647eb9 # v1.10.1
     with:
       required-workflow: Build & Test

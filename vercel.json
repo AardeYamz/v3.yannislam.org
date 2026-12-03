@@ -3,6 +3,9 @@
   "installCommand": "export npm_config_cache=\"$npm_config_cache_dir\"; unset npm_config_cache_dir; npm ci",
   "buildCommand": "export npm_config_cache=\"$npm_config_cache_dir\"; unset npm_config_cache_dir; npm run build",
   "outputDirectory": "dist/v3.yannislam.org/browser",
+  "git": {
+    "deploymentEnabled": { "main": true, "*": false }
+  },
   "headers": [
     {
       "source": "/(.*)",
