@@ -124,11 +124,9 @@ Match the shape of neighbouring entries: it is typed in `site-config.model.ts`, 
 
 ## Contact
 
-| | |
-|---|---|
-| Email | [email@yannislam.org](mailto:email@yannislam.org) |
-| LinkedIn | [/in/yannis-lam](https://linkedin.com/in/yannis-lam/) |
-| GitHub | [@AardeYamz](https://github.com/AardeYamz) |
+- **Email:** [email@yannislam.org](mailto:email@yannislam.org)
+- **LinkedIn:** [/in/yannis-lam](https://linkedin.com/in/yannis-lam/)
+- **GitHub:** [@AardeYamz](https://github.com/AardeYamz)
 
 Bugs and ideas for this site: [open an issue](https://github.com/AardeYamz/v3.yannislam.org/issues). Security reports: see [SECURITY.md](SECURITY.md).
 
