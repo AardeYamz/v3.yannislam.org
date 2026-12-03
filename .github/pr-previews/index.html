@@ -33,6 +33,7 @@
       rowData: rows,
       domLayout: rows.length > 10 ? 'normal' : 'autoHeight',
       defaultColDef: { sortable: true, filter: true, resizable: true },
+      suppressDragLeaveHidesColumns: true,
       overlayNoRowsTemplate: 'No open pull requests.',
       initialState: { sort: { sortModel: [{ colId: 'number', sort: 'desc' }] } },
       columnDefs: [
