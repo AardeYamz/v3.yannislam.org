@@ -8,10 +8,15 @@ name: Dependabot auto-merge
 #
 # main has no branch protection / required status checks, so `gh pr merge
 # --auto` would merge on sight, even into a failing build. Instead the job
-# waits for the PR's own checks (Build & Test, Security, ...) to finish and
-# only merges if they all pass (its own check is excluded, or it would wait
-# on itself); a failing check fails this job and leaves the PR open for a
-# human.
+# waits for the PR's own checks to finish and only merges if they all pass
+# (its own check is excluded, or it would wait on itself); a failing check
+# fails this job and leaves the PR open for a human.
+#
+# Only `Build & Test` is waited on. zizmor, actionlint, the diagram lints and
+# dependency review report as `ci / <job>` checks of ci.yml and are NOT part of
+# the gate, so a bump dependency review would reject can still auto-merge - a
+# gap tracked as SEC-2 in docs/reviews/github-workflows-audit-2026-12-01.md.
+# Do not read this comment as coverage it does not have.
 #
 # `pull_request`, not `pull_request_target`: GitHub blocks the latter in public repos since 2026-12-02 (the run ends in
 # startup_failure). The `permissions:` block on the job gives a Dependabot run a write token; only that job has it, and it

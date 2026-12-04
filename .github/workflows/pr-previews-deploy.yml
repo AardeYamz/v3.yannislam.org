@@ -40,20 +40,8 @@ jobs:
         theme=$(jq -r .version theme.json)
         sed "s|{{THEME}}|$theme|g" .github/pr-previews/index.html > site/index.html
         cp .github/pr-previews/grid.js site/grid.js
-        # Previews are for review, not for search engines or caches. Each PR's own vercel.json is not used (only this one applies).
-        cat > site/vercel.json <<'JSON'
-        {
-          "$schema": "https://openapi.vercel.sh/vercel.json",
-          "cleanUrls": true,
-          "headers": [
-            { "source": "/(.*)", "headers": [
-              { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-              { "key": "Referrer-Policy", "value": "no-referrer" },
-              { "key": "X-Content-Type-Options", "value": "nosniff" },
-              { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-            ] }
-          ]
-        }
-        JSON
+        # Previews are for review, not for search engines or caches. Each PR's own vercel.json is not used (only this one
+        # applies): .github/pr-previews/vercel.json, beside the index template and prs.jq.
+        cp .github/pr-previews/vercel.json site/vercel.json
     secrets:
       deploy-token: ${{ secrets.VERCEL_TOKEN }}
