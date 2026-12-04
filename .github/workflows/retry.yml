@@ -3,6 +3,9 @@ name: Retry failed runs
 # Re-runs the failed jobs of a listed workflow when a job was lost with its self-hosted runner (Docker restart, reboot,
 # lost contact), up to 3 attempts with backoff. A real failure is not re-run. Shared logic: AardeYamz/infra-workflows retry-failed.yml.
 # workflow_run runs the default branch's copy of this file and only calls `gh run rerun`; no PR code is checked out.
+# Pilot of the token broker (AardeYamz/infra-token-broker): `retry` only decides, and `rerun` re-runs with a one-hour App token
+# from the broker (repo variable BROKER_URL), so a re-run's failure starts this workflow again. Without a token from the broker
+# it uses GITHUB_TOKEN, as before. To leave the pilot, drop `rerun` and `rerun: false`.
 on: # zizmor: ignore[dangerous-triggers]
   workflow_run:
     workflows: ["Build & Test", "CI", "PR previews deploy", "PR previews", "Vercel build warnings"]
@@ -14,6 +17,17 @@ jobs:
   retry:
     permissions:
       actions: write   # re-runs the failed jobs
-    uses: AardeYamz/infra-workflows/.github/workflows/retry-failed.yml@89d412ce5ee737921603d8faee7488c982f7b606 # v1.5.15
+    uses: AardeYamz/infra-workflows/.github/workflows/retry-failed.yml@172ddfeea3cd2bc3c1ca54df128e6afdac083a86 # v1.10.3
     with:
       max-attempts: 3
+      rerun: false   # the rerun job does it
+
+  rerun:
+    needs: retry
+    if: needs.retry.outputs.rerun == 'true'
+    permissions:
+      actions: write    # re-runs the failed jobs, when the broker gives no token
+      id-token: write   # proves to the broker which repo and workflow this is
+    uses: AardeYamz/infra-workflows/.github/workflows/retry-broker.yml@172ddfeea3cd2bc3c1ca54df128e6afdac083a86 # v1.10.3
+    with:
+      broker-url: ${{ vars.BROKER_URL }}
