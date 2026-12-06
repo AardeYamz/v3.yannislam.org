@@ -22,7 +22,7 @@ jobs:
       contents: read
       actions: read          # lists runs and downloads their artifacts
       pull-requests: write   # comments the preview links
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-deploy.yml@fe5c798c4efd86854922ec8bb2e1b795c9b48753 # v1.11.2
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-deploy.yml@64f82437f6936f832c0f340f07ed52f5a5f846b3 # v1.15.1
     with:
       runs-on: ubuntu-26.04
       build-workflow: pr-previews.yml
@@ -40,20 +40,8 @@ jobs:
         theme=$(jq -r .version theme.json)
         sed "s|{{THEME}}|$theme|g" .github/pr-previews/index.html > site/index.html
         cp .github/pr-previews/grid.js site/grid.js
-        # Previews are for review, not for search engines or caches. Each PR's own vercel.json is not used (only this one applies).
-        cat > site/vercel.json <<'JSON'
-        {
-          "$schema": "https://openapi.vercel.sh/vercel.json",
-          "cleanUrls": true,
-          "headers": [
-            { "source": "/(.*)", "headers": [
-              { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-              { "key": "Referrer-Policy", "value": "no-referrer" },
-              { "key": "X-Content-Type-Options", "value": "nosniff" },
-              { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-            ] }
-          ]
-        }
-        JSON
+        # Previews are for review, not for search engines or caches. Each PR's own vercel.json is not used (only this one
+        # applies): .github/pr-previews/vercel.json, beside the index template and prs.jq.
+        cp .github/pr-previews/vercel.json site/vercel.json
     secrets:
       deploy-token: ${{ secrets.VERCEL_TOKEN }}
