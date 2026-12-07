@@ -41,7 +41,13 @@ jobs:
           # Releases are created with --target "$SHA", so target_commitish
           # holds the commit; unlike comparing tag ref objects, this also
           # works for annotated tags.
-          existing=$(gh api --paginate "repos/$REPO/releases" --jq "[.[] | select(.target_commitish == \"$SHA\")] | length" | awk '{n+=$1} END {print n+0}')
+          #
+          # One page of 100, not --paginate: a release exists per production
+          # deployment, so paging through all of them would make this check
+          # grow with every deploy. Only the newest 100 matter here - missing
+          # a 101-releases-old commit at worst creates a second tag on a
+          # commit that was already tagged.
+          existing=$(gh api "repos/$REPO/releases?per_page=100" --jq "[.[] | select(.target_commitish == \"$SHA\")] | length")
           echo "skip=$([ "$existing" -gt 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       # Tag is vCCYYMMDD-HHMMSS in UTC at release time. --target pins the tag

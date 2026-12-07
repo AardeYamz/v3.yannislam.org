@@ -63,6 +63,7 @@ test.describe('home sections', () => {
       if (!isMobile) {
         // Each entry renders a single logo/photo thumbnail (a scroll-snap
         // strip instead, when an entry has more than one image).
+        await entry.scrollIntoViewIfNeeded();
         await expect(entry.locator('.img-feature-workhistory-container img.img-feature-workhistory')).toBeVisible();
       }
     }
