@@ -7,17 +7,12 @@ site is, how to build, test and deploy it) and [`CLAUDE.md`](../CLAUDE.md)
 | Folder | Holds | Naming |
 |---|---|---|
 | [`changes/`](changes/) | Write-ups of work already done: what changed, why, and how it was verified. Read the ones for an area before changing it. | `YYYYMMDD-HHMMSS-kebab-case-title.md` with a matching `Date:` header (rules in `CLAUDE.md`) |
-| [`todo/`](todo/) | Plans for work not yet built, or only partly built. [`todo/README.md`](todo/README.md) orders them and gives each one's status. | Free-form kebab-case |
-| [`reviews/`](reviews/) | Point-in-time reviews: measured reviews of specific PRs, and audits. They record what was true when written; follow-up work goes in `todo/`. | `pr-<number>-<slug>.md` for a PR, `<topic>-YYYY-MM-DD.md` for an audit |
+| [`reviews/`](reviews/) | Point-in-time reviews: measured reviews of specific PRs, and audits. They record what was true when written; follow-up work is tracked as GitHub issues. | `pr-<number>-<slug>.md` for a PR, `<topic>-YYYY-MM-DD.md` for an audit |
 
 ## Reviews
 
 - [`pr-16-material-design-3-review.md`](reviews/pr-16-material-design-3-review.md): PR #16, Material Design 3 tokens
 - [`pr-24-ssr-prerendering-review.md`](reviews/pr-24-ssr-prerendering-review.md): PR #24, SSR prerendering
-- [`audit-findings-2026-11-09.md`](reviews/audit-findings-2026-11-09.md): whole-repo audit work list (findings, not fixes), 2026-11-09
-- [`github-workflows-audit-2026-12-01.md`](reviews/github-workflows-audit-2026-12-01.md): security, performance and code quality of `.github/workflows/`, 2026-12-01
-- [`app-audit-2026-12-03.md`](reviews/app-audit-2026-12-03.md): whole-application audit — security, performance and code quality of `src/`, `scripts/`, `e2e/` and the root configs, plus the status of everything reported earlier, 2026-12-03
-- [`security-audit-2026-10-26.md`](reviews/security-audit-2026-10-26.md): whole-repo security review. Findings 1 (CSP, now report-only) and 7 (GA ID fail-closed) have been acted on; the 2026-10-28 follow-up is in [`todo/security-review.md`](todo/security-review.md)
 
 ## Change write-ups by area
 

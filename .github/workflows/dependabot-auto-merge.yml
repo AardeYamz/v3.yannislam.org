@@ -15,7 +15,7 @@ name: Dependabot auto-merge
 # Only `Build & Test` is waited on. zizmor, actionlint, the diagram lints and
 # dependency review report as `ci / <job>` checks of ci.yml and are NOT part of
 # the gate, so a bump dependency review would reject can still auto-merge - a
-# gap tracked as SEC-2 in docs/reviews/github-workflows-audit-2026-12-01.md.
+# gap tracked as SEC-2 in https://github.com/AardeYamz/v3.yannislam.org/issues/366.
 # Do not read this comment as coverage it does not have.
 #
 # `pull_request`, not `pull_request_target`: GitHub blocks the latter in public repos since 2026-12-02 (the run ends in
