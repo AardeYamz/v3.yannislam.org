@@ -15,7 +15,7 @@ name: Dependabot auto-merge
 # Only `Build & Test` is waited on. zizmor, actionlint, the diagram lints and
 # dependency review report as `ci / <job>` checks of ci.yml and are NOT part of
 # the gate, so a bump dependency review would reject can still auto-merge - a
-# gap tracked as SEC-2 in docs/reviews/github-workflows-audit-2026-12-01.md.
+# gap tracked as SEC-2 in https://github.com/AardeYamz/v3.yannislam.org/issues/366.
 # Do not read this comment as coverage it does not have.
 #
 # `pull_request`, not `pull_request_target`: GitHub blocks the latter in public repos since 2026-12-02 (the run ends in
@@ -35,6 +35,6 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: AardeYamz/infra-workflows/.github/workflows/dependabot-auto-merge.yml@b707d12722cde395b10a0c0f1e43fc9a2eaef573 # v1.16.2
+    uses: AardeYamz/infra-workflows/.github/workflows/dependabot-auto-merge.yml@fb4cb15dd6c3415166f61077c2be4612a57f7c06 # v1.16.4
     with:
       required-workflow: Build & Test
