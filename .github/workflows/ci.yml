@@ -26,7 +26,7 @@ jobs:
       pull-requests: read     # lists a PR's changed files
       security-events: write  # zizmor uploads SARIF to code scanning
       actions: read
-    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@b707d12722cde395b10a0c0f1e43fc9a2eaef573 # v1.16.2
+    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@fb4cb15dd6c3415166f61077c2be4612a57f7c06 # v1.16.4
     with:
       d2: true
       dependency-review: true
