@@ -267,7 +267,7 @@ jobs:
   # Scope: this catches regressions in what the repo controls — bundle size,
   # render-blocking resources, accessibility, SEO, layout stability. It is
   # explicitly NOT a proxy for production field data; see the header comment
-  # in lighthouserc.js and docs/todo/desktop-performance.md.
+  # in lighthouserc.js and https://github.com/AardeYamz/v3.yannislam.org/issues/369.
   lighthouse:
     needs: build
     runs-on: ubuntu-26.04
@@ -280,7 +280,7 @@ jobs:
       fail-fast: false
       matrix:
         # Both, deliberately. Desktop matches the field metric currently
-        # tracked in docs/todo/desktop-performance.md; mobile applies
+        # tracked in https://github.com/AardeYamz/v3.yannislam.org/issues/369; mobile applies
         # Lighthouse's default slow-4G + 4x-CPU throttling and is the only
         # one of the two that reproduces the real layout shift.
         preset: [mobile, desktop]
