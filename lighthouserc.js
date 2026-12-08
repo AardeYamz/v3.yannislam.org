@@ -13,7 +13,7 @@
  * That means it is a *regression detector for things this repo controls* —
  * bundle size, render-blocking resources, accessibility, SEO, layout
  * stability under throttling. It is NOT a substitute for the field data in
- * docs/todo/desktop-performance.md. TTFB in particular reads ~0ms here and
+ * https://github.com/AardeYamz/v3.yannislam.org/issues/369. TTFB in particular reads ~0ms here and
  * 1.68s in production; no localhost run will ever reproduce that.
  *
  * The `mobile` preset is the sensitive one and the reason both presets run:
