@@ -324,7 +324,7 @@ jobs:
         with:
           name: lighthouse-report-${{ matrix.preset }}
           path: lhci-report/
-          retention-days: 7
+          retention-days: 3
 
   e2e:
     needs: build
@@ -418,4 +418,4 @@ jobs:
             playwright-report/
             test-results/
             blob-report/
-          retention-days: 7
+          retention-days: 3
