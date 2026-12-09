@@ -58,11 +58,16 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: 'npm'
 
+      # The key carries the Node version: without it the two matrix legs write
+      # one key at the same moment and one post-job save fails to reserve it
+      # ("Unable to reserve cache"), the same collision the Playwright cache
+      # had. The shared restore-keys prefix still lets either leg reuse the
+      # other's entry.
       - name: Cache Angular build artifacts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .angular/cache
-          key: ${{ runner.os }}-angular-${{ hashFiles('package-lock.json') }}
+          key: ${{ runner.os }}-angular-${{ matrix.node-version }}-${{ hashFiles('package-lock.json') }}
           restore-keys: |
             ${{ runner.os }}-angular-
 
@@ -75,14 +80,39 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # The Angular unit-test builder runs Vitest in Playwright's Chromium.
+      # The Angular unit-test builder runs Vitest in Playwright's Chromium, so
+      # this job needs the browser too. Same shape as the e2e job below: keyed
+      # on the Playwright version, guarded on the cache hit, and with the Node
+      # version in the key so the two legs never race for one reservation.
+      - name: Resolve Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}-chromium-unit-${{ matrix.node-version }}
+
       - name: Install Chromium for unit tests
+        if: steps.pw-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
+
+      # On a cache hit the binaries are restored but the apt packages
+      # (`--with-deps`) are not persisted by actions/cache; this is the cheap
+      # half of the install.
+      - name: Install system dependencies
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        run: npx playwright install-deps chromium
 
       - name: Run tests with coverage
         run: npm test -- --no-watch --coverage
 
+      # Plain `node --test` files with no Node-version branch: the second leg
+      # would run an identical suite, so only the primary one reports.
       - name: Run build script tests
+        if: matrix.node-version == '24.x'
         run: npm run test:scripts
 
       # Both matrix legs produce identical coverage; uploading from both
@@ -136,14 +166,20 @@ jobs:
         shell: bash
         run: npm run build 2>&1 | tee build.log
 
-      # Strip colour codes, keep only warning/error lines, and cap the size
-      # (a PR comment tops out at 65,536 characters).
+      # Strip colour codes, keep only warning/error lines, redact anything that
+      # looks like a credential, drop backticks (the comment fences these lines,
+      # and a line containing a fence would escape it), and cap the size (a PR
+      # comment tops out at 65,536 characters). These lines are PR-controlled
+      # build output, so the redaction matches the one in
+      # vercel-build-warnings.yml.
       - name: Collect build warnings
         if: always() && github.event_name == 'pull_request'
         shell: bash
         run: |
           sed 's/\x1b\[[0-9;]*m//g' build.log \
             | grep -E 'WARNING|ERROR|npm warn' \
+            | sed -E 's/((token|secret|key|password)[a-z_-]*[=:])[^[:space:]]+/\1[redacted]/Ig' \
+            | sed 's/`//g' \
             | head -c 60000 > build-warnings.txt || true
 
       - name: Upload build warnings
@@ -210,9 +246,9 @@ jobs:
             if [ -s build-warnings.txt ]; then
               echo "Build \`$BUILD_RESULT\` at \`${SHA:0:7}\`. Lines from \`npm run build\` matching \`WARNING\`, \`ERROR\` or \`npm warn\`:"
               echo
-              echo '```'
+              echo '~~~'
               cat build-warnings.txt
-              echo '```'
+              echo '~~~'
             else
               echo "Build \`$BUILD_RESULT\` at \`${SHA:0:7}\`: no warnings or errors."
             fi
@@ -231,7 +267,7 @@ jobs:
   # Scope: this catches regressions in what the repo controls — bundle size,
   # render-blocking resources, accessibility, SEO, layout stability. It is
   # explicitly NOT a proxy for production field data; see the header comment
-  # in lighthouserc.js and docs/todo/desktop-performance.md.
+  # in lighthouserc.js and https://github.com/AardeYamz/v3.yannislam.org/issues/369.
   lighthouse:
     needs: build
     runs-on: ubuntu-26.04
@@ -244,7 +280,7 @@ jobs:
       fail-fast: false
       matrix:
         # Both, deliberately. Desktop matches the field metric currently
-        # tracked in docs/todo/desktop-performance.md; mobile applies
+        # tracked in https://github.com/AardeYamz/v3.yannislam.org/issues/369; mobile applies
         # Lighthouse's default slow-4G + 4x-CPU throttling and is the only
         # one of the two that reproduces the real layout shift.
         preset: [mobile, desktop]
