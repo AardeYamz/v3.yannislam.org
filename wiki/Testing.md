@@ -36,7 +36,7 @@ Locally Playwright starts (or reuses) `ng serve`. In CI it serves the `build` jo
 | `theme` | The `default → light → dark` cycle, persistence, `prefers-color-scheme` |
 | `projects`, `resume`, `footer-and-links`, `responsive`, `assets` | Project pages, résumé download, footer and external links (`@external`, weekly only), mobile layout, asset loading |
 
-When adding a spec, never `waitForTimeout()` past the loading screen: use `gotoAndSettle()` from `e2e/fixtures.ts`, which waits for the header nav, blocks analytics requests and isolates the service worker.
+When adding a spec, never `waitForTimeout()` past the loading screen: use `gotoAndSettle()` from `e2e/fixtures.ts`, which waits for the header nav, blocks analytics requests, stubs off-site images and isolates the service worker.
 
 ## Performance (Lighthouse CI)
 
