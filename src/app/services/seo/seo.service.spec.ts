@@ -7,16 +7,26 @@ import { SeoService } from './seo.service';
 
 describe('SeoService', () => {
   let link: HTMLLinkElement;
+  let twitterUrl: HTMLMetaElement;
 
   beforeEach(() => {
     link = document.createElement('link');
     link.rel = 'canonical';
     link.href = 'https://yannislam.org';
     document.head.appendChild(link);
+    // index.html's shape: the Twitter tags are name-based, and the service has
+    // to update that element rather than append a second, ignored one.
+    twitterUrl = document.createElement('meta');
+    twitterUrl.setAttribute('name', 'twitter:url');
+    twitterUrl.setAttribute('content', 'https://yannislam.org');
+    document.head.appendChild(twitterUrl);
     TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
   });
 
-  afterEach(() => link.remove());
+  afterEach(() => {
+    link.remove();
+    twitterUrl.remove();
+  });
 
   it('maps router URLs to canonical URLs', () => {
     expect(SeoService.canonicalFor('/')).toBe('https://yannislam.org');
@@ -32,6 +42,9 @@ describe('SeoService', () => {
     expect(link.getAttribute('href')).toBe('https://yannislam.org/projects');
     const meta = TestBed.inject(Meta);
     expect(meta.getTag("property='og:url'")?.content).toBe('https://yannislam.org/projects');
-    expect(meta.getTag("property='twitter:url'")?.content).toBe('https://yannislam.org/projects');
+    expect(meta.getTag("name='twitter:url'")?.content).toBe('https://yannislam.org/projects');
+    // Exactly one twitter:url, and it is the name-based element index.html has.
+    expect(document.querySelectorAll("meta[name='twitter:url']").length).toBe(1);
+    expect(document.querySelectorAll("meta[property='twitter:url']").length).toBe(0);
   });
 });

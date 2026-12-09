@@ -713,12 +713,20 @@
           "description": "Reusable GitHub Actions workflows and Mermaid and D2 diagram linters shared across my repositories."
         },
         {
+          "title": "Lam Yan Lik",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/lam-yan-lik",
+          "image": "assets/images/previews/lam-yan-lik.jpg",
+          "live": { "url": "https://xn--tfr143asrf.yannislam.org", "label": "林恩力.yannislam.org" },
+          "description": "My Chinese name, 林恩力, written stroke by stroke in 2D and 3D. A React and three.js site on Cloudflare Workers."
+        },
+        {
           "title": "Portfolio v3",
-          "badge": "This website",
           "icon": "fa-github",
           "link": "https://github.com/AardeYamz/v3.yannislam.org",
           "image": "assets/images/previews/portfolio-v3.jpg",
-          "description": "You are looking at it. An Angular portfolio, prerendered to static HTML and served by Vercel; the link opens its source."
+          "live": { "url": "https://yannislam.org", "label": "yannislam.org" },
+          "description": "You are looking at it. An Angular portfolio, prerendered to static HTML and served by Vercel; the card opens its source."
         }
       ]
     },

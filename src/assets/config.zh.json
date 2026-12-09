@@ -713,11 +713,25 @@
           "description": "供我的各个代码仓库共用的可复用 GitHub Actions 工作流，以及 Mermaid 和 D2 图表检查工具。"
         },
         {
+          "title": "Lam Yan Lik",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/lam-yan-lik",
+          "image": "assets/images/previews/lam-yan-lik.jpg",
+          "live": {
+            "url": "https://xn--tfr143asrf.yannislam.org",
+            "label": "林恩力.yannislam.org"
+          },
+          "description": "我的中文名字「林恩力」，以二维和三维的方式一笔一画书写。这是一个用 React 和 three.js 构建、部署在 Cloudflare Workers 上的网站。"
+        },
+        {
           "title": "作品集 v3",
-          "badge": "本网站",
           "icon": "fa-github",
           "link": "https://github.com/AardeYamz/v3.yannislam.org",
           "image": "assets/images/previews/portfolio-v3.jpg",
+          "live": {
+            "url": "https://yannislam.org",
+            "label": "yannislam.org"
+          },
           "description": "您正在浏览的就是它。一个用 Angular 构建的作品集网站，预渲染为静态 HTML，由 Vercel 提供服务；链接指向它的源代码。"
         }
       ]
