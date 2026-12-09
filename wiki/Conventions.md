@@ -32,6 +32,5 @@ See [Architecture](Architecture#build-hooks). **Never reintroduce a real Google 
 ## Documentation
 
 - `docs/changes/`: add a write-up for any substantial change. Name it `YYYYMMDD-HHMMSS-kebab-case-title.md` and start it with a matching `Date: YYYY-MM-DD HH:MM:SS` header.
-- `docs/todo/`: update `docs/todo/README.md` when a plan's status changes.
 - `docs/reviews/`: `pr-<number>-<slug>.md` for a PR, `<topic>-YYYY-MM-DD.md` for an audit.
 - When a change affects commands, architecture or conventions, update `README.md` and `CLAUDE.md` in the same PR.

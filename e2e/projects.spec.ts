@@ -104,7 +104,18 @@ test.describe('project link cards', () => {
     }
   });
 
-  test('marks the entry for this website', async ({ page }) => {
-    await expect(page.locator('.project-link-badge')).toHaveText(['This website']);
+  test('links to the live site of each entry that has one', async ({ page }) => {
+    for (const [index, project] of active.list.entries()) {
+      const link = page.locator(`#${active.sectionId} li`).nth(index).locator('a.project-link-live');
+      if (!('live' in project) || !project.live) {
+        await expect(link).toHaveCount(0);
+        continue;
+      }
+      await expect(link).toHaveAttribute('href', project.live.url);
+      await expect(link).toHaveAttribute('rel', /noopener/);
+      await expect(link).toHaveText(project.live.label);
+      // On top of the card, not hidden behind it.
+      await link.click({ trial: true });
+    }
   });
 });

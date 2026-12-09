@@ -159,8 +159,9 @@ export interface ProjectLink {
   icon: string;
   // Screenshot of the destination, shown in the hover preview.
   image: string;
-  // Short label on the card, e.g. marking this website's own entry.
-  badge?: string;
+  // The running site, as a second link in the card's top right corner; `link` is the source.
+  // `label` is shown as is, so a non-ASCII domain reads as typed, not as punycode.
+  live?: { url: string; label: string };
 }
 
 export interface ProjectLinkSection {

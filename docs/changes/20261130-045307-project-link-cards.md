@@ -37,3 +37,9 @@ the two GitHub repository pages, yannislam.org for the v3 card, and the live v1
 and v2 sites. They do not refresh by themselves.
 
 The v3 card also carries a "This website" badge.
+
+## Added: Lam Yan Lik (2026-11-30 20:45:42)
+
+[lam-yan-lik](https://github.com/AardeYamz/lam-yan-lik) is going public, so it has a card in 5.1 Active Projects, with a
+screenshot of the live site taken the same way as the others. Merge only after the repository is public: until then the
+card links to a 404.

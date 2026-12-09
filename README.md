@@ -40,7 +40,7 @@ The full picture is in [`docs/diagrams/architecture.svg`](docs/diagrams/architec
 
 - **App:** standalone components, signals, zoneless, `@angular/ssr` prerendering. Routes: `/`, `/projects`, `/projects/highschool`, `/aardeyamz`; keep `app.routes.ts` and `app.routes.server.ts` in step. Components read content only through `SiteConfigService`.
 - **Build hooks:** before start, build, watch, test and e2e, `generate-resume-manifest.js` links the newest dated resume PDF and `fetch-theme.js` downloads the theme files pinned in `theme.json` from `theme.yannislam.org`. After build, `inject-env.js` fills in `GOOGLE_ANALYTICS_ID` (required on Vercel; `ALLOW_MISSING_ANALYTICS=1` lets a fork skip it).
-- **Deploy:** Vercel builds `main` for production and every branch as a preview (`vercel.json` sets the security headers); each production deploy is tagged and released. `vercel-build-warnings.yml` and `pr-previews-deploy.yml` need `VERCEL_TOKEN`. `main` is merged into open PRs a few times a day (label `no-sync` opts out); every workflow and key is in [CI/CD and Deployment](wiki/CI-CD-and-Deployment.md).
+- **Deploy:** Vercel builds only `main` (production; `vercel.json` sets the security headers and turns off Vercel's own branch builds, to stay under the Hobby cap of 100 deploys a day); PRs are previewed by `pr-previews-deploy.yml` at `v3.yannisl.am/pr-<n>/`; each production deploy is tagged and released. `vercel-build-warnings.yml` and `pr-previews-deploy.yml` need `VERCEL_TOKEN`. `main` is merged into open PRs a few times a day (label `no-sync` opts out); every workflow and key is in [CI/CD and Deployment](wiki/CI-CD-and-Deployment.md).
 - **Dependencies:** weekly Dependabot bumps with auto-merge for patch, minor and dev majors; Aikido triages advisories. Angular majors are upgraded by hand with `ng update`.
 
 ## Code structure
@@ -129,10 +129,18 @@ Match the shape of neighbouring entries: it is typed in `site-config.model.ts`, 
 
 | Repo | Role |
 |---|---|
-| [yl-theme](https://github.com/AardeYamz/yl-theme) (private) | color tokens, logos and favicons |
+| [yl-theme](https://github.com/AardeYamz/yl-theme) | color tokens, logos and favicons |
 | [infra-workflows](https://github.com/AardeYamz/infra-workflows) | shared CI workflows and diagram linters |
-| [infra-dns](https://github.com/AardeYamz/infra-dns) (private) | Cloudflare DNS and email routing |
-| [v2.yannislam.org](https://github.com/AardeYamz/v2.yannislam.org) (private) | the earlier Gatsby site |
+| [infra-dns](https://github.com/AardeYamz/infra-dns) | Cloudflare DNS and email routing |
+| [v2.yannislam.org](https://github.com/AardeYamz/v2.yannislam.org) | the earlier Gatsby site |
+
+## Contact
+
+- **Email:** [email@yannislam.org](mailto:email@yannislam.org)
+- **LinkedIn:** [/in/yannis-lam](https://linkedin.com/in/yannis-lam/)
+- **GitHub:** [@AardeYamz](https://github.com/AardeYamz)
+
+Bugs and ideas for this site: [open an issue](https://github.com/AardeYamz/v3.yannislam.org/issues). Security reports: see [SECURITY.md](SECURITY.md).
 
 ## Getting started
 

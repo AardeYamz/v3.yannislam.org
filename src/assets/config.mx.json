@@ -713,11 +713,25 @@
           "description": "Flujos de trabajo reutilizables de GitHub Actions y linters de diagramas Mermaid y D2 compartidos entre mis repositorios."
         },
         {
+          "title": "Lam Yan Lik",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/lam-yan-lik",
+          "image": "assets/images/previews/lam-yan-lik.jpg",
+          "live": {
+            "url": "https://xn--tfr143asrf.yannislam.org",
+            "label": "林恩力.yannislam.org"
+          },
+          "description": "Mi nombre en chino, 林恩力, escrito trazo por trazo en 2D y 3D. Un sitio hecho con React y three.js en Cloudflare Workers."
+        },
+        {
           "title": "Portafolio v3",
-          "badge": "Este sitio web",
           "icon": "fa-github",
           "link": "https://github.com/AardeYamz/v3.yannislam.org",
           "image": "assets/images/previews/portfolio-v3.jpg",
+          "live": {
+            "url": "https://yannislam.org",
+            "label": "yannislam.org"
+          },
           "description": "Lo estás viendo. Un portafolio en Angular, prerenderizado como HTML estático y servido por Vercel; el enlace abre su código fuente."
         }
       ]

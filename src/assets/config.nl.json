@@ -713,11 +713,25 @@
           "description": "Herbruikbare GitHub Actions-workflows en linters voor Mermaid- en D2-diagrammen, gedeeld door mijn repository's."
         },
         {
+          "title": "Lam Yan Lik",
+          "icon": "fa-github",
+          "link": "https://github.com/AardeYamz/lam-yan-lik",
+          "image": "assets/images/previews/lam-yan-lik.jpg",
+          "live": {
+            "url": "https://xn--tfr143asrf.yannislam.org",
+            "label": "林恩力.yannislam.org"
+          },
+          "description": "Mijn Chinese naam, 林恩力, streep voor streep geschreven in 2D en 3D. Een site met React en three.js op Cloudflare Workers."
+        },
+        {
           "title": "Portfolio v3",
-          "badge": "Deze website",
           "icon": "fa-github",
           "link": "https://github.com/AardeYamz/v3.yannislam.org",
           "image": "assets/images/previews/portfolio-v3.jpg",
+          "live": {
+            "url": "https://yannislam.org",
+            "label": "yannislam.org"
+          },
           "description": "Je kijkt ernaar. Een portfolio in Angular, vooraf gerenderd tot statische HTML en geserveerd door Vercel; de link opent de broncode."
         }
       ]
