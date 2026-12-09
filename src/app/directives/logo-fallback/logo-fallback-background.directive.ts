@@ -64,9 +64,10 @@ export class LogoFallbackBackgroundDirective implements OnChanges {
   }
 
   private setBackground(url: string): void {
-    // The generated SVG data URI contains raw '<', '>' and "'" characters,
-    // which make an unquoted url(...) invalid CSS (silently dropped by the
-    // browser) - quote it, escaping the quote character itself just in case.
+    // Still quoted even though buildFallbackLogoDataUri() percent-encodes its
+    // SVG now: a url(...) token with any of ()'"\\ in it is fragile, and the
+    // fallback URL can also be the config's own value here, not just a data
+    // URI. The two escapes keep the quoted form intact whatever arrives.
     const safeUrl = url.replace(/\\/g, '%5C').replace(/"/g, '%22');
     this.el.nativeElement.style.backgroundImage = `url("${safeUrl}")`;
   }
