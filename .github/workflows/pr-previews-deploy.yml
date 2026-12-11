@@ -1,6 +1,6 @@
 name: PR previews deploy
 
-# Publishes every open same-repo PR at https://v3.yannislam.org/pr-<number>/ from the builds pr-previews.yml keeps as artifacts,
+# Publishes every open same-repo PR at https://v3.yannisl.am/pull/<number>/ (listed at /pulls/) from the builds pr-previews.yml keeps as artifacts,
 # and comments the link on each PR. Each deploy replaces the whole site of the static previews project (VERCEL_PREVIEWS_PROJECT_ID,
 # not connected to Git), so a closed or merged PR drops out on the next one. Shared logic: AardeYamz/infra-workflows preview-deploy.yml.
 #
@@ -28,15 +28,16 @@ jobs:
       build-workflow: pr-previews.yml
       provider: vercel
       node-version: 24
-      preview-url: https://v3.yannisl.am/pr-{n}/
+      pr-path: pull/{n}
+      preview-url: https://v3.yannisl.am/pull/{n}/
       vercel-org-id: ${{ vars.VERCEL_ORG_ID }}
       vercel-project-id: ${{ vars.VERCEL_PREVIEWS_PROJECT_ID }}
-      # A table of every live preview at the root, so the bare host is not a 404 (shared preview-index, themed at the version
+      # A table of every live preview at /pulls/ (vercel.json sends the bare host there) (shared preview-index, themed at the version
       # this repo pins in theme.json).
-      index-path: .
+      index-path: pulls
       index-title: PR previews
       # Previews are for review, not for search engines or caches. Each PR's own vercel.json is not used (only this one
-      # applies): .github/pr-previews/vercel.json.
+      # applies): .github/pr-previews/vercel.json, which also redirects / and the old /pr-<number>/ links.
       stage-command: cp .github/pr-previews/vercel.json site/vercel.json
     secrets:
       deploy-token: ${{ secrets.VERCEL_TOKEN }}
