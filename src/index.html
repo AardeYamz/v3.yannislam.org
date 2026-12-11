@@ -11,16 +11,16 @@
        the rest of page load instead of starting only once the script parses. -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
-  <!-- The analytics ID below is substituted at build time by scripts/inject-env.js
-       or, off Vercel, replaced with the inert G-XXXXXXXXXX. `npm start` builds
-       tmp/index.dev.html, which already carries that inert ID (scripts/dev-index.js). -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=%GOOGLE_ANALYTICS_ID%"></script>
+  <!-- The ID below is inert: scripts/inject-env.js swaps it for the
+       deployment's measurement ID after `ng build`. Off Vercel, and under
+       `ng serve`, it stays as written, so nothing is reported. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
 
-    gtag('config', '%GOOGLE_ANALYTICS_ID%');
+    gtag('config', 'G-XXXXXXXXXX');
   </script>
 
   <!-- Primary Meta Tags -->

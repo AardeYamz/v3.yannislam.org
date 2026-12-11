@@ -113,20 +113,17 @@ with Cloudflare in front for DNS and email.
   and `test`. It writes the newest `src/assets/resume/<name> YYYYMMDD.pdf` to
   `src/assets/resume-manifest.json`. The manifest is tracked in git: commit it
   together with a new resume PDF.
-- `scripts/inject-env.js` runs after `build` and replaces
-  `%GOOGLE_ANALYTICS_ID%` in every built HTML file. On Vercel (`VERCEL=1`) a
-  missing or malformed ID fails the build, because previews and production
-  are both public. Elsewhere it writes the inert `G-XXXXXXXXXX` and warns.
-  `ALLOW_MISSING_ANALYTICS=1` lets a fork opt out. **Never reintroduce a real
-  measurement ID as a fallback.**
-- `scripts/dev-index.js` runs before `start`, `watch`, `test` and
-  `test:e2e`. It writes `tmp/index.dev.html`: `src/index.html` with
-  `%GOOGLE_ANALYTICS_ID%` already replaced by the inert `G-XXXXXXXXXX`, because
-  `ng serve` serves the index as written and nothing has substituted the
-  placeholder at that point. The `development` configuration in `angular.json`
-  builds that file instead of `src/index.html`; production keeps the
-  placeholder and `postbuild` substitutes it. The file is git-ignored and
-  written by the pre-hooks, so run `npm start`, not bare `ng serve`.
+- `scripts/inject-env.js` runs after `build` and swaps the inert
+  `G-XXXXXXXXXX` that `src/index.html` carries for the deployment's GA4
+  measurement ID, in every built HTML file. On Vercel (`VERCEL=1`) a missing or
+  malformed ID fails the build, because previews and production are both
+  public. Elsewhere it leaves the inert ID in place and warns.
+  `ALLOW_MISSING_ANALYTICS=1` lets a fork opt out. **Never put a real
+  measurement ID in `src/index.html`, or use one as a fallback.**
+- Nothing else substitutes the ID: `ng serve` serves `src/index.html` as
+  written, inert ID included, so the dev server loads gtag against a property
+  that does not exist and reports nothing. There is no second index file to
+  generate, so bare `ng serve` works as well as `npm start`.
 
 ### Security headers
 

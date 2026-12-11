@@ -85,8 +85,7 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true,
-              "namedChunks": true,
-              "index": "tmp/index.dev.html"
+              "namedChunks": true
             }
           },
           "defaultConfiguration": "production"

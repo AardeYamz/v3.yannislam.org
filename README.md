@@ -57,8 +57,7 @@ e2e/                          # Playwright specs + fixtures.ts
 scripts/
 ├── fetch-theme.js                # pre-hook: yl-theme files at the theme.json pin -> src/generated/
 ├── generate-resume-manifest.js   # pre-hook: newest dated resume PDF -> resume-manifest.json
-├── dev-index.js                  # pre-hook: tmp/index.dev.html with the inert GA ID
-├── inject-env.js                 # postbuild: GA measurement ID into index.html
+├── inject-env.js                 # postbuild: real GA ID over the inert placeholder
 └── *.test.js                     # node --test (npm run test:scripts)
 src/
 ├── app/
@@ -86,7 +85,7 @@ src/
 ├── variables.scss            # SCSS aliases ($Primary, $Surface…) for the theme tokens
 ├── bootstrap-custom.scss     # Bootstrap overrides
 ├── fonts.scss                # @font-face (Calibre, SF Mono)
-├── index.html                # gtag bootstrap, %GOOGLE_ANALYTICS_ID% placeholder
+├── index.html                # gtag bootstrap, inert G-XXXXXXXXXX analytics ID
 ├── main.ts / main.server.ts
 └── server.ts                 # Express entry for `outputMode: server` (not used by Vercel)
 wiki/                         # GitHub wiki pages (published from here)

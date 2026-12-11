@@ -1,22 +1,26 @@
-// Substitutes %VAR% placeholders in every built *.html file with values from
-// process.env, so secrets/IDs configured in Vercel's dashboard never need to
-// be committed to src/index.html. Runs as a postbuild step (see package.json).
+// Replaces the inert analytics placeholder in every built *.html file with the
+// deployment's GA4 measurement ID, taken from process.env so the ID never has
+// to be committed. Runs as a postbuild step (see package.json).
+//
+// src/index.html carries the inert G-XXXXXXXXXX itself, both in the gtag.js
+// URL and in the gtag('config', ...) call. Nothing else shows that file to a
+// browser unbuilt: `ng serve` serves it as written, and a local `ng build`
+// only runs this script, which leaves the inert value in place when there is
+// no ID to swap in. So the dev server and a local build behave the same way
+// and report to no property, while a deployment gets the real ID.
 //
 // Fails closed on deployments: a Vercel build that can't resolve
-// GOOGLE_ANALYTICS_ID exits non-zero instead of quietly shipping a default.
-// There is deliberately no "real" fallback ID any more — the old one was this
-// site's own measurement ID, so a fork or a project with the variable missing
-// silently reported its visitors into someone else's analytics. Every other
-// build (a local `npm run build`, this repo's CI compile check) still
-// succeeds, substituting an inert placeholder that matches no property.
+// GOOGLE_ANALYTICS_ID exits non-zero instead of quietly shipping the inert
+// placeholder. There is deliberately no real fallback ID — the old one was
+// this site's own measurement ID, so a fork or a project with the variable
+// missing silently reported its visitors into someone else's analytics.
 //
 // Every route is prerendered (app.routes.server.ts), so the build writes one
 // HTML file per route under DIST_DIR (index.html, index.csr.html,
 // projects/index.html, projects/highschool/index.html, aardeyamz/index.html,
 // ...) plus whatever the server output adds. All of them come from the same
-// src/index.html template and carry the same %GOOGLE_ANALYTICS_ID%
-// placeholder, so a direct load of any non-root route needs this walk to
-// have GA actually wired up rather than shipping the literal placeholder.
+// src/index.html template and carry the same placeholder, so a direct load of
+// any non-root route needs this walk to have GA actually wired up.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -33,16 +37,16 @@ const IS_DEPLOY_BUILD = process.env.VERCEL === '1';
 // would fail every time for want of an env var it never intended to set.
 const ALLOW_MISSING_ANALYTICS = process.env.ALLOW_MISSING_ANALYTICS === '1';
 
-// Not a real GA4 property. gtag.js still loads and initialises, but against an
-// ID that matches no property, so no hits are collected anywhere.
+// Not a real GA4 property, and the value src/index.html ships. gtag.js still
+// loads and initialises, but against an ID that matches no property, so no
+// hits are collected anywhere.
 const GA_PLACEHOLDER = 'G-XXXXXXXXXX';
 
-// name: the %PLACEHOLDER% in the HTML, env: process.env var to read,
-// pattern: what a usable value must look like, hint: shown when it doesn't,
-// placeholder: substituted when the env var is unset or invalid.
+// env: process.env var to read, pattern: what a usable value must look like,
+// hint: shown when it doesn't, placeholder: the inert value in src/index.html
+// that a usable value replaces (and that stays when the var is unset).
 const REPLACEMENTS = [
   {
-    name: 'GOOGLE_ANALYTICS_ID',
     env: 'GOOGLE_ANALYTICS_ID',
     pattern: /^G-[A-Z0-9]+$/,
     hint: 'a GA4 measurement ID looks like G-ABC123XYZ',
@@ -87,6 +91,16 @@ function resolveValue({ env, pattern, hint, placeholder }) {
   return { value: raw, problem: null };
 }
 
+// Swaps each placeholder for its resolved value in one string. A build with no
+// usable ID resolves to the placeholder itself, so that pass changes nothing
+// and the inert ID stays exactly as src/index.html wrote it.
+function substituteHtml(html, resolved) {
+  return resolved.reduce(
+    (out, { placeholder, value }) => out.split(placeholder).join(value),
+    html,
+  );
+}
+
 function findHtmlFiles(dir) {
   const results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -128,8 +142,8 @@ function main() {
         console.error(`[inject-env] ${env}: ${problem}`);
       } else {
         console.warn(
-          `[inject-env] ${env}: ${problem}; substituting the inert placeholder ` +
-            `"${placeholder}" — nothing will be reported to any analytics property.`,
+          `[inject-env] ${env}: ${problem}; leaving the inert placeholder ` +
+            `"${placeholder}" in place — nothing will be reported to any analytics property.`,
         );
       }
     }
@@ -146,11 +160,8 @@ function main() {
   }
 
   for (const filePath of htmlFiles) {
-    let html = fs.readFileSync(filePath, 'utf8');
-    for (const { name, value } of resolved) {
-      html = html.split(`%${name}%`).join(value);
-    }
-    fs.writeFileSync(filePath, html);
+    const html = fs.readFileSync(filePath, 'utf8');
+    fs.writeFileSync(filePath, substituteHtml(html, resolved));
   }
 
   console.log(`[inject-env] Injected environment values into ${htmlFiles.length} HTML file(s)`);
@@ -160,4 +171,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { resolveValue, REPLACEMENTS, GA_PLACEHOLDER };
+module.exports = { resolveValue, substituteHtml, REPLACEMENTS, GA_PLACEHOLDER };
