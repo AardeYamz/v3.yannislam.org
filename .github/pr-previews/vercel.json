@@ -4,7 +4,10 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/", "destination": "/pulls/", "permanent": false },
-    { "source": "/pr-:n(\\d+)/:path*", "destination": "/pull/:n/:path*", "permanent": false }
+    { "source": "/pr-:n(\\d+)", "destination": "/pull/:n/", "permanent": false },
+    { "source": "/pr-:n(\\d+)/", "destination": "/pull/:n/", "permanent": false },
+    { "source": "/pr-:n(\\d+)/:path+/", "destination": "/pull/:n/:path+/", "permanent": false },
+    { "source": "/pr-:n(\\d+)/:path+", "destination": "/pull/:n/:path+", "permanent": false }
   ],
   "headers": [
     {
