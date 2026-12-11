@@ -5,6 +5,7 @@
 # but does not check that the SVG is up to date: commit both together.
 # Keep in step with the Architecture section of README.md and wiki/Architecture.md and
 # wiki/CI-CD-and-Deployment.md.
+# Boxes hold short names; put details in the key table at the bottom, under the box's letter.
 
 vars: {
   d2-config: {
@@ -24,20 +25,20 @@ classes: {
 
 yl-theme: "yl-theme (separate repo)" {
   class: ext
-  release: "Timestamped release\nyl-tokens.css, logos,\nlogo-geometry.json, favicons" {class: store}
-  host: "theme.yannislam.org\n(Vercel project)"
+  release: "Theme release [A]" {class: store}
+  host: "theme.yannislam.org [B]"
   release -> host
 }
 
-build: "Build pipeline (npm pre*/post* hooks)" {
-  pin: "theme.json\nversion + SHA-256" {class: store}
+build: "Build pipeline [C]" {
+  pin: "theme.json [D]" {class: store}
   fetch: "scripts/fetch-theme.js"
-  generated: "src/generated/\n(git-ignored)" {class: store}
+  generated: "src/generated [E]" {class: store}
   resume: "scripts/generate-resume-manifest.js"
   manifest: "resume-manifest.json" {class: store}
-  ng: "ng build\nprerender every route\n(@angular/ssr)"
-  inject: "scripts/inject-env.js\n%GOOGLE_ANALYTICS_ID%"
-  dist: "dist/v3.yannislam.org/browser\nstatic HTML" {class: store}
+  ng: "ng build [F]"
+  inject: "inject-env [G]"
+  dist: "dist [H]" {class: store}
 
   pin -> fetch
   fetch -> generated: verify, then write
@@ -49,7 +50,7 @@ build: "Build pipeline (npm pre*/post* hooks)" {
 
 yl-theme.host -> build.fetch: download pinned version
 
-app: "Angular 22 app (standalone, signals, zoneless)" {
+app: "Angular 22 app [I]" {
   main: "main.ts + app.config.ts"
   root: AppComponent
 
@@ -60,17 +61,17 @@ app: "Angular 22 app (standalone, signals, zoneless)" {
     footer: Footer
   }
 
-  pages: "Routes (app.routes.ts = app.routes.server.ts)" {
+  pages: "Routes [J]" {
     home: "'' Home (eager)"
-    projects: "projects, projects/highschool (lazy)"
+    projects: "projects routes [K]"
     aardeyamz: "aardeyamz (lazy)"
   }
 
   sections: "Home sections" {
-    banner: "Banner\nTypewriter, FloatingLogos, LogoLoop"
+    banner: "Banner [L]"
     about: About
     education: Education
-    work: "WorkHistory x2\n(work, volunteering)"
+    work: "WorkHistory x2 [M]"
     contact: Contact
   }
 
@@ -81,7 +82,7 @@ app: "Angular 22 app (standalone, signals, zoneless)" {
     resumesvc: ResumeService {class: svc}
   }
 
-  configjson: "config.json\n(all page copy)" {class: store}
+  configjson: "config.json [N]" {class: store}
 
   main -> root
   root -> shell.loading
@@ -106,22 +107,22 @@ build.manifest -> app.services.resumesvc {style.stroke-dash: 3}
 build.ng <- app: compiles {style.stroke-dash: 3}
 
 ci: "GitHub Actions" {
-  bt: "Build & Test\nunit-tests, build,\nlighthouse, e2e,\ndependency-review" {class: job}
+  bt: "Build & Test [O]" {class: job}
   sec: "Security (zizmor)" {class: job}
-  previews: "PR previews\nv3.yannislam.org/pr-N/" {class: job}
-  release: "Release\ntag + notes" {class: job}
-  dependabot: "Dependabot\n+ auto-merge" {class: job}
+  previews: "PR previews [P]" {class: job}
+  release: "Release [Q]" {class: job}
+  dependabot: "Dependabot [R]" {class: job}
 }
 
-sync: "Merge main into PRs\na few times a day, from a private repo\n(label no-sync opts out)" {class: ext}
+sync: "PR sync [S]" {class: ext}
 sync -> ci: "updates PRs, checks start"
 
 ci.bt -> build.ng: runs
 
 hosting: "Delivery" {
-  vercel: "Vercel\nbuild + deploy\n(vercel.json headers, CSP)"
+  vercel: "Vercel [T]"
   edge: Vercel Edge
-  cf: "Cloudflare DNS\nyannislam.org"
+  cf: "Cloudflare DNS [U]"
   mail: "Cloudflare Email Routing" {class: ext}
   vercel -> edge
   cf -> edge: proxied A/CNAME
@@ -137,3 +138,21 @@ hosting.edge -> visitor: serves site
 
 ga: "Google Analytics (gtag)" {class: ext}
 app.services.analytics -> ga: custom events
+
+key: |||md
+  | Key | Detail | Key | Detail |
+  | --- | --- | --- | --- |
+  | **A** | Timestamped release: `yl-tokens.css`, logos,<br/>`logo-geometry.json`, favicons | **L** | Banner: `Typewriter`, `FloatingLogos`, `LogoLoop` |
+  | **B** | `theme.yannislam.org` (Vercel project) | **M** | `WorkHistory` x2 (work, volunteering) |
+  | **C** | npm `pre*`/`post*` hooks | **N** | `config.json` (all page copy) |
+  | **D** | `theme.json`, version + SHA-256 | **O** | `unit-tests`, `build`, `lighthouse`, `e2e`,<br/>`dependency-review` |
+  | **E** | `src/generated/` (git-ignored) | **P** | `v3.yannislam.org/pr-N/` |
+  | **F** | prerender every route (`@angular/ssr`) | **Q** | tag + notes |
+  | **G** | `scripts/inject-env.js`, `%GOOGLE_ANALYTICS_ID%` | **R** | + auto-merge |
+  | **H** | `dist/v3.yannislam.org/browser`, static HTML | **S** | Merge main into PRs a few times a day, from a private repo<br/>(label `no-sync` opts out) |
+  | **I** | Angular 22: standalone, signals, zoneless | **T** | build + deploy (`vercel.json` headers, CSP) |
+  | **J** | `app.routes.ts` = `app.routes.server.ts` | **U** | `yannislam.org` |
+  | **K** | `projects`, `projects/highschool` (lazy) |  |  |
+
+  Blue: service. Yellow: stored file. Grey dashed: outside this repo. Green: CI job.
+||| {near: bottom-center}
