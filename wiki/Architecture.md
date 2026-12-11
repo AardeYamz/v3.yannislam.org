@@ -107,4 +107,6 @@ See [Code structure](https://github.com/AardeYamz/v3.yannislam.org/blob/main/REA
   `%GOOGLE_ANALYTICS_ID%` in the built `index.html`. On Vercel (`VERCEL=1`) a
   missing or malformed ID fails the build; elsewhere it writes the inert
   placeholder `G-XXXXXXXXXX` and warns. `ALLOW_MISSING_ANALYTICS=1` lets a fork
-  build on Vercel without an ID.
+  build on Vercel without an ID. Under `npm start` there is no substitution:
+  the dev server requests `gtag.js?id=%GOOGLE_ANALYTICS_ID%`, which loads gtag
+  without a property and collects nothing.

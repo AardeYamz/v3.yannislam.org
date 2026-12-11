@@ -119,6 +119,12 @@ with Cloudflare in front for DNS and email.
   are both public. Elsewhere it writes the inert `G-XXXXXXXXXX` and warns.
   `ALLOW_MISSING_ANALYTICS=1` lets a fork opt out. **Never reintroduce a real
   measurement ID as a fallback.**
+- Under `npm start` nothing substitutes the placeholder: `ng serve` serves
+  `src/index.html` as written, so the dev server requests
+  `googletagmanager.com/gtag/js?id=%GOOGLE_ANALYTICS_ID%` and gtag.js loads
+  without a property to report to. That request is expected in dev and
+  collects nothing; only the `postbuild` step (and so every Vercel build)
+  substitutes a real ID.
 
 ### Security headers
 
@@ -126,6 +132,15 @@ with Cloudflare in front for DNS and email.
 `Content-Security-Policy-Report-Only`. A new third-party script, frame, image
 host or connection must be added to that policy.
 
+### Caching
+
+`vercel.json` serves `/assets/(fonts|images|resume)/*` as
+`public, max-age=31536000, immutable`, so a changed file under an existing
+name is not picked up for a year. Fonts, images and resume PDFs are therefore
+only ever added under a new name: a new resume is
+`<name> YYYYMMDD.pdf`, which `generate-resume-manifest.js` picks up, so the
+download URL changes with the file. Never overwrite a committed resume PDF in
+place — give it a new date.
 ## Documentation
 
 Docs live under `docs/`; [`docs/README.md`](docs/README.md) indexes them.

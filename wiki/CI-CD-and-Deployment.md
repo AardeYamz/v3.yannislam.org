@@ -127,3 +127,7 @@ with `ng update`.
 ## Security headers
 
 `vercel.json` sets the response headers, including a `Content-Security-Policy-Report-Only`. A new third-party script, frame, image host or connection must be added to that policy.
+
+## Caching
+
+`vercel.json` serves `/assets/(fonts|images|resume)/*` as `public, max-age=31536000, immutable`, so a changed file under an existing name is not picked up for a year. Fonts, images and resume PDFs are therefore only ever added under a new name: a new resume is `<name> YYYYMMDD.pdf`, which `scripts/generate-resume-manifest.js` picks up, so the download URL changes with the file. Never overwrite a committed resume PDF in place.
