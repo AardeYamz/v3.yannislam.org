@@ -16,20 +16,26 @@ after the visitor saw a placeholder.
 
 ## Change
 
-- **`scripts/fetch-logos.js`** (new) downloads every logo pinned in
-  `logos.json`, checks its SHA-256, and writes it to git-ignored
+- **`scripts/fetch-logos.js`** (new) downloads every logo in its `SOURCES`
+  map, checks the SHA-256 pinned in `logos.json`, and writes it to git-ignored
   `src/generated/org-logos/`. It runs from the `prestart`, `prebuild`,
   `prewatch`, `pretest` and `pretest:e2e` hooks, next to `fetch-theme.js`, so
   a local build and a CI or Vercel build all fetch the logos themselves and
   none of them is committed. `node scripts/fetch-logos.js --bump` downloads
   every logo again and rewrites `logos.json` with the new hashes.
-- **`logos.json`** (new) pins one `url`, `file` and `sha256` per `logoKey`.
-  A logo that changed at the source fails the build instead of swapping the
-  picture silently; re-pinning is then a deliberate commit to `logos.json`.
-  `file` carries the real format because a source does not always serve the
-  format its URL names: Squarespace answers a `.png` URL with WebP, so those
-  three files are `craigs-doors.webp`, `fbc-amherst.webp` and
-  `arise-youth.webp`.
+- **`logos.json`** (new) pins one `sha256` per `logoKey`. A logo that changed
+  at the source fails the build instead of swapping the picture silently;
+  re-pinning is then a deliberate commit to `logos.json`.
+- **`SOURCES` in `scripts/fetch-logos.js`** holds the one URL and file name
+  per `logoKey`. The URL is a literal in the code: the first version of this
+  change read the URL from `logos.json`, and CodeQL failed the PR with
+  `js/request-forgery` ("the URL of this request depends on a user-provided
+  value") because file content reached `fetch()`. A literal cannot be
+  redirected to a host of someone else's choosing, so the pin now holds only
+  hashes, and the code holds only literals. `file` carries the real format
+  because a source does not always serve the format its URL names: Squarespace
+  answers a `.png` URL with WebP, so those three files are `craigs-doors.webp`,
+  `fbc-amherst.webp` and `arise-youth.webp`.
 - **`src/assets/config.json`** — the eleven `logos[*].src` values are now
   `assets/images/org-logos/<file>`. `cbcgb` keeps its `data:,` value, which
   forces the generated placeholder.

@@ -117,6 +117,8 @@ with Cloudflare in front for DNS and email.
   e2e, next to `fetch-theme.js`. It downloads the organization logos that the
   `logos` map in `config.json` shows from the sites that publish them, checks
   each SHA-256 against `logos.json`, and writes them to git-ignored
+  (the source URLs are literals in that script's `SOURCES` map, never a value
+  read from a file, so nothing outside the code decides what is requested)
   `src/generated/org-logos/`, which `angular.json` serves at
   `assets/images/org-logos/`. Nothing is hotlinked, so the page opens no
   connection to a school or company CDN for an image. A logo that changed at
