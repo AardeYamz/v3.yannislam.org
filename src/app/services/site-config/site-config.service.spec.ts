@@ -61,7 +61,7 @@ describe('SiteConfigService', () => {
     });
 
     it('exposes the shared logos map keyed by logoKey', () => {
-        expect(service.logos['voya']?.src).toContain('voya.com');
+        expect(service.logos['voya']?.src).toContain('assets/images/org-logos/');
         expect(service.logos['voya']?.alt).toBeTruthy();
     });
 

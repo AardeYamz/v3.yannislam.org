@@ -113,6 +113,16 @@ with Cloudflare in front for DNS and email.
   and `test`. It writes the newest `src/assets/resume/<name> YYYYMMDD.pdf` to
   `src/assets/resume-manifest.json`. The manifest is tracked in git: commit it
   together with a new resume PDF.
+- `scripts/fetch-logos.js` runs before `start`, `build`, `watch`, `test` and
+  e2e, next to `fetch-theme.js`. It downloads the organization logos that the
+  `logos` map in `config.json` shows from the sites that publish them, checks
+  each SHA-256 against `logos.json`, and writes them to git-ignored
+  `src/generated/org-logos/`, which `angular.json` serves at
+  `assets/images/org-logos/`. Nothing is hotlinked, so the page opens no
+  connection to a school or company CDN for an image. A logo that changed at
+  the source fails the build instead of swapping silently: run
+  `node scripts/fetch-logos.js --bump` to pin the new bytes and commit
+  `logos.json`.
 - `scripts/inject-env.js` runs after `build` and replaces
   `%GOOGLE_ANALYTICS_ID%` in every built HTML file. On Vercel (`VERCEL=1`) a
   missing or malformed ID fails the build, because previews and production

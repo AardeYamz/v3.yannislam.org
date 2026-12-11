@@ -5,7 +5,7 @@ Nearly everything on the page comes from `src/assets/config.json`. Its shape is 
 | Key | What it holds |
 |---|---|
 | `siteMenu` | Nav items: `navTitle`, `siteLocation` (route or `/#anchor`), optional `navNumber` / `navContent` / `scrollSection` |
-| `logos` | Map of `{ src, alt }`, referenced by `logoKey` from work, education and volunteering entries. With no `logoKey` or an empty `src`, a placeholder logo is drawn from the organization's name |
+| `logos` | Map of `{ src, alt }`, referenced by `logoKey` from work, education and volunteering entries. `src` is a path under `assets/images/org-logos/`, which `scripts/fetch-logos.js` fills from the URL pinned for that key in `logos.json`. With no `logoKey` or an empty `src`, a placeholder logo is drawn from the organization's name |
 | `logoAbout` | Map of `logoKey` to an "about" blurb, shared by every entry with that `logoKey` that has no `about` of its own (e.g. the three Voya roles) |
 | `about` | `first` / `last` name, `email`, the `contact` list (each with an `icon` key such as `fa-linkedin` from the icon registry, and a `link`), and the `aardeyamz` name-meaning cards |
 | `about.experiences` | `work` and `volunteering`, each a `list` of `organization`, `title`, `timeframe`, `description[]`, `skills[]` (optional `logoKey`, `link`, `about`, `tab`); `education`, a plain array of entries of the same shape; a flat `skills` summary |
