@@ -33,14 +33,14 @@ flowchart LR
     build --> vercel["Vercel"]
     dns["infra-dns<br/>Cloudflare"] -. "DNS" .-> vercel
     vercel --> site["yannislam.org"]
-    ci --> previews["PR previews<br/>v3.yannislam.org/pr-N/"]
+    ci --> previews["PR previews<br/>v3.yannisl.am/pull/N/"]
 ```
 
 The full picture is in [`docs/diagrams/architecture.svg`](docs/diagrams/architecture.svg) (source: [`architecture.d2`](docs/diagrams/architecture.d2)).
 
 - **App:** standalone components, signals, zoneless, `@angular/ssr` prerendering. Routes: `/`, `/projects`, `/projects/highschool`, `/aardeyamz`; keep `app.routes.ts` and `app.routes.server.ts` in step. Components read content only through `SiteConfigService`.
 - **Build hooks:** before start, build, watch, test and e2e, `fetch-theme.js` downloads the theme files pinned in `theme.json` from `theme.yannislam.org`. After build, `inject-env.js` fills in `GOOGLE_ANALYTICS_ID` (required on Vercel; `ALLOW_MISSING_ANALYTICS=1` lets a fork skip it).
-- **Deploy:** Vercel builds only `main` (production; `vercel.json` sets the security headers and turns off Vercel's own branch builds, to stay under the Hobby cap of 100 deploys a day); PRs are previewed by `pr-previews-deploy.yml` at `v3.yannisl.am/pr-<n>/`; each production deploy is tagged and released. `vercel-build-warnings.yml` and `pr-previews-deploy.yml` need `VERCEL_TOKEN`. `main` is merged into open PRs a few times a day (label `no-sync` opts out); every workflow and key is in [CI/CD and Deployment](wiki/CI-CD-and-Deployment.md).
+- **Deploy:** Vercel builds only `main` (production; `vercel.json` sets the security headers and turns off Vercel's own branch builds, to stay under the Hobby cap of 100 deploys a day); PRs are previewed by `pr-previews-deploy.yml` at `v3.yannisl.am/pull/<n>/` (listed at `/pulls/`); each production deploy is tagged and released. `vercel-build-warnings.yml` and `pr-previews-deploy.yml` need `VERCEL_TOKEN`. `main` is merged into open PRs a few times a day (label `no-sync` opts out); every workflow and key is in [CI/CD and Deployment](wiki/CI-CD-and-Deployment.md).
 - **Dependencies:** weekly Dependabot bumps with auto-merge for patch, minor and dev majors; Aikido triages advisories. Angular majors are upgraded by hand with `ng update`.
 
 ## Code structure
