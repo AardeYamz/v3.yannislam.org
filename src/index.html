@@ -11,7 +11,9 @@
        the rest of page load instead of starting only once the script parses. -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
-  <!-- %GOOGLE_ANALYTICS_ID% is substituted at build time by scripts/inject-env.js -->
+  <!-- The analytics ID below is substituted at build time by scripts/inject-env.js
+       or, off Vercel, replaced with the inert G-XXXXXXXXXX. `npm start` builds
+       tmp/index.dev.html, which already carries that inert ID (scripts/dev-index.js). -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=%GOOGLE_ANALYTICS_ID%"></script>
   <script>
     window.dataLayer = window.dataLayer || [];

@@ -107,6 +107,10 @@ See [Code structure](https://github.com/AardeYamz/v3.yannislam.org/blob/main/REA
   `%GOOGLE_ANALYTICS_ID%` in the built `index.html`. On Vercel (`VERCEL=1`) a
   missing or malformed ID fails the build; elsewhere it writes the inert
   placeholder `G-XXXXXXXXXX` and warns. `ALLOW_MISSING_ANALYTICS=1` lets a fork
-  build on Vercel without an ID. Under `npm start` there is no substitution:
-  the dev server requests `gtag.js?id=%GOOGLE_ANALYTICS_ID%`, which loads gtag
-  without a property and collects nothing.
+  build on Vercel without an ID.
+- **`scripts/dev-index.js`** runs before `start`, `watch`, `test` and
+  `test:e2e`. It writes `tmp/index.dev.html` (git-ignored): `src/index.html`
+  with `%GOOGLE_ANALYTICS_ID%` replaced by the inert `G-XXXXXXXXXX`, because
+  `ng serve` serves the index as written. The `development` configuration in
+  `angular.json` builds that file; production keeps the placeholder for
+  `postbuild`. Run `npm start`, not bare `ng serve`, so the file exists.

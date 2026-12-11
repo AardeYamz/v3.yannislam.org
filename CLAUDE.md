@@ -119,12 +119,14 @@ with Cloudflare in front for DNS and email.
   are both public. Elsewhere it writes the inert `G-XXXXXXXXXX` and warns.
   `ALLOW_MISSING_ANALYTICS=1` lets a fork opt out. **Never reintroduce a real
   measurement ID as a fallback.**
-- Under `npm start` nothing substitutes the placeholder: `ng serve` serves
-  `src/index.html` as written, so the dev server requests
-  `googletagmanager.com/gtag/js?id=%GOOGLE_ANALYTICS_ID%` and gtag.js loads
-  without a property to report to. That request is expected in dev and
-  collects nothing; only the `postbuild` step (and so every Vercel build)
-  substitutes a real ID.
+- `scripts/dev-index.js` runs before `start`, `watch`, `test` and
+  `test:e2e`. It writes `tmp/index.dev.html`: `src/index.html` with
+  `%GOOGLE_ANALYTICS_ID%` already replaced by the inert `G-XXXXXXXXXX`, because
+  `ng serve` serves the index as written and nothing has substituted the
+  placeholder at that point. The `development` configuration in `angular.json`
+  builds that file instead of `src/index.html`; production keeps the
+  placeholder and `postbuild` substitutes it. The file is git-ignored and
+  written by the pre-hooks, so run `npm start`, not bare `ng serve`.
 
 ### Security headers
 
