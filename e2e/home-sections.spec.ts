@@ -62,9 +62,13 @@ test.describe('home sections', () => {
       // static thumbnail is visible there, by design.
       if (!isMobile) {
         // Each entry renders a single logo/photo thumbnail (a scroll-snap
-        // strip instead, when an entry has more than one image).
-        await entry.scrollIntoViewIfNeeded();
-        await expect(entry.locator('.img-feature-workhistory-container img.img-feature-workhistory')).toBeVisible();
+        // strip instead, when an entry has more than one image). It is
+        // loading="lazy": Firefox only fetches it near the viewport (Chromium
+        // starts far earlier), and until then it has no size and reads as
+        // hidden, so scroll to it first, as a visitor would.
+        const thumb = entry.locator('.img-feature-workhistory-container img.img-feature-workhistory');
+        await thumb.scrollIntoViewIfNeeded();
+        await expect(thumb).toBeVisible();
       }
     }
   });

@@ -1,6 +1,6 @@
 name: PR previews
 
-# Builds the previews that pr-previews-deploy.yml publishes at https://v3.yannislam.org/pr-<number>/ (e.g. /pr-12/): each open
+# Builds the previews that pr-previews-deploy.yml publishes at https://v3.yannisl.am/pull/<number>/ (e.g. /pull/12/): each open
 # PR once per commit, kept as artifact pr-<n>-<sha>, then dispatches the deploy. Shared logic: AardeYamz/infra-workflows
 # preview-build.yml (see docs/changes/*-shared-preview-workflows.md). Vercel's own per-branch preview URLs stay as they are.
 # Pilot of the token broker (AardeYamz/infra-token-broker): the `dispatch` job, which runs no PR code, starts the deploy with a
@@ -28,12 +28,12 @@ jobs:
       contents: read
       pull-requests: read
       actions: write   # lists runs and artifacts; dispatches pr-previews-deploy.yml
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@7d92abca45c378975df81a60aaa93d6f783f74d8 # v1.20.0
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@b2b298b59582d4bd6e9986a5d5f49b6ddd552eb8 # v1.21.3
     with:
       runs-on: ubuntu-26.04
       node-version: 24
       install: npm ci --no-audit --no-fund --prefer-offline
-      build: npm run build -- --base-href "/pr-{n}/"
+      build: npm run build -- --base-href "/pull/{n}/"
       output: dist/v3.yannislam.org/browser
       deploy-workflow: pr-previews-deploy.yml
       dispatch: false   # the dispatch job does it
@@ -45,7 +45,7 @@ jobs:
       contents: read    # checks that the deploy workflow is on main
       actions: write    # dispatches it, when the broker gives no token
       id-token: write   # proves to the broker which repo and workflow this is
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-dispatch-broker.yml@7d92abca45c378975df81a60aaa93d6f783f74d8 # v1.20.0
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-dispatch-broker.yml@b2b298b59582d4bd6e9986a5d5f49b6ddd552eb8 # v1.21.3
     with:
       runs-on: ubuntu-26.04
       deploy-workflow: pr-previews-deploy.yml
