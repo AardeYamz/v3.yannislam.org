@@ -1,8 +1,8 @@
 {
   "name": "yannislam.org",
   "short_name": "YL",
-  "theme_color": "#ff8b00",
-  "background_color": "#ff8b00",
+  "theme_color": "#131f31",
+  "background_color": "#131f31",
   "display": "standalone",
   "scope": "/",
   "start_url": "/",
