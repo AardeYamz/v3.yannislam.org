@@ -103,6 +103,14 @@ See [Code structure](https://github.com/AardeYamz/v3.yannislam.org/blob/main/REA
   (`yl-tokens.css`, the logos, `logo-geometry.json`, the favicons) from
   `theme.yannislam.org`, checks each SHA-256, and writes them to git-ignored
   `src/generated/`.
+- **`scripts/fetch-logos.js`** runs before the same commands. It downloads the
+  organization logos from the sites that publish them (one literal URL and file
+  name per `logoKey` in `SOURCES` in the script), checks each SHA-256 pinned in
+  `logos.json`, and writes them to git-ignored
+  `src/generated/org-logos/`, which `angular.json` serves at
+  `assets/images/org-logos/`. No logo is hotlinked, and a logo that changed at
+  the source fails the build until `node scripts/fetch-logos.js --bump` re-pins
+  it.
 - **`scripts/inject-env.js`** runs after `build` and replaces
   `%GOOGLE_ANALYTICS_ID%` in the built `index.html`. On Vercel (`VERCEL=1`) a
   missing or malformed ID fails the build; elsewhere it writes the inert
