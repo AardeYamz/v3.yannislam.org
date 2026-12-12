@@ -18,11 +18,12 @@ const referencedImages = new Set<string>([
   ...imagesIn(config.projects.highschool.list),
 ]);
 
-// Hotlinked third-party org logos are deliberate — LogoFallbackDirective
-// exists to render a generated SVG when one of them 404s, so their
-// availability is not this repo's regression surface. `data:` URIs
-// (config.json uses `data:,` to force that fallback) never hit the network.
-const localImages = [...referencedImages].filter((src) => !/^(https?:|data:)/.test(src));
+// Every organization logo is downloaded into the build by
+// scripts/fetch-logos.js (pinned in logos.json), so config.json holds local
+// paths and the check below covers them. `data:` URIs (config.json uses
+// `data:,` to force the LogoFallbackDirective placeholder) never hit the
+// network.
+const localImages = [...referencedImages].filter((src) => !src.startsWith('data:'));
 
 // The header swaps between these three by theme (ThemeService.logoVariant).
 const logoVariants = ['clearcolor', 'black', 'white'];
