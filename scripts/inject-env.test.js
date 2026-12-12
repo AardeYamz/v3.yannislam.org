@@ -1,9 +1,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { resolveValue, REPLACEMENTS, GA_PLACEHOLDER } = require('./inject-env.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const { resolveValue, substituteHtml, REPLACEMENTS, GA_PLACEHOLDER } = require('./inject-env.js');
 
-const ga = REPLACEMENTS.find((r) => r.name === 'GOOGLE_ANALYTICS_ID');
+const ga = REPLACEMENTS.find((r) => r.env === 'GOOGLE_ANALYTICS_ID');
 const VARS = ['GOOGLE_ANALYTICS_ID', 'GOOGLE_ANALYTICS'];
+const SRC_INDEX = path.join(__dirname, '..', 'src', 'index.html');
 
 function withEnv(env, fn) {
   const saved = Object.fromEntries(VARS.map((k) => [k, process.env[k]]));
@@ -15,6 +18,11 @@ function withEnv(env, fn) {
     VARS.forEach((k) => delete process.env[k]);
     for (const [k, v] of Object.entries(saved)) if (v !== undefined) process.env[k] = v;
   }
+}
+
+// What main() does to one file, for a given environment.
+function build(html, env = {}) {
+  return withEnv(env, () => substituteHtml(html, [{ ...ga, ...resolveValue(ga) }]));
 }
 
 test('placeholder is inert, never a real-looking ID', () => {
@@ -50,3 +58,44 @@ for (const bad of ['UA-12345-1', 'g-abc123', 'G-abc123', 'G-', 'G-AB C', 'G-ABC1
     assert.match(r.problem, /not a valid value/);
   });
 }
+
+test('swaps every placeholder for the real ID', () => {
+  const html = `<script src="gtag/js?id=${GA_PLACEHOLDER}"></script><script>gtag('config', '${GA_PLACEHOLDER}');</script>`;
+
+  const out = build(html, { GOOGLE_ANALYTICS_ID: 'G-ABC123' });
+
+  assert.equal(out, `<script src="gtag/js?id=G-ABC123"></script><script>gtag('config', 'G-ABC123');</script>`);
+  assert.equal(out.includes(GA_PLACEHOLDER), false);
+});
+
+test('a build with no ID leaves the inert placeholder untouched', () => {
+  const html = `<script src="gtag/js?id=${GA_PLACEHOLDER}"></script><script>gtag('config', '${GA_PLACEHOLDER}');</script>`;
+
+  assert.equal(build(html, {}), html);
+  assert.equal(build(html, { GOOGLE_ANALYTICS_ID: 'not-a-ga4-id' }), html);
+});
+
+test('nothing else in the markup changes', () => {
+  const html = '<!doctype html>\n<html lang="en">\n<body><app-root></app-root></body>\n</html>\n';
+
+  assert.equal(build(html, {}), html);
+});
+
+test('src/index.html ships the inert placeholder, so the dev server reports nowhere', () => {
+  // The dev server serves this file as written: if the inert ID were not in it,
+  // `ng serve` would request gtag.js with no usable ID, and a real ID here
+  // would become the fallback for every build without a variable.
+  const html = fs.readFileSync(SRC_INDEX, 'utf8');
+
+  assert.ok(html.includes(`gtag/js?id=${GA_PLACEHOLDER}`), 'src/index.html must carry the inert ID in the gtag.js URL');
+  assert.ok(html.includes(`gtag('config', '${GA_PLACEHOLDER}')`), 'src/index.html must carry the inert ID in the config call');
+  assert.equal(html.includes('%GOOGLE_ANALYTICS_ID%'), false, 'the old %…% token is gone');
+});
+
+test('building the real index.html with an ID leaves no placeholder behind', () => {
+  const out = build(fs.readFileSync(SRC_INDEX, 'utf8'), { GOOGLE_ANALYTICS_ID: 'G-ABC123' });
+
+  assert.ok(out.includes(`gtag/js?id=G-ABC123`));
+  assert.ok(out.includes(`gtag('config', 'G-ABC123')`));
+  assert.equal(out.includes(GA_PLACEHOLDER), false);
+});
