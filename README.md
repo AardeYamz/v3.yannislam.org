@@ -39,7 +39,7 @@ flowchart LR
 The full picture is in [`docs/diagrams/architecture.svg`](docs/diagrams/architecture.svg) (source: [`architecture.d2`](docs/diagrams/architecture.d2)).
 
 - **App:** standalone components, signals, zoneless, `@angular/ssr` prerendering. Routes: `/`, `/projects`, `/projects/highschool`, `/aardeyamz`; keep `app.routes.ts` and `app.routes.server.ts` in step. Components read content only through `SiteConfigService`.
-- **Build hooks:** before start, build, watch, test and e2e, `generate-resume-manifest.js` links the newest dated resume PDF and `fetch-theme.js` downloads the theme files pinned in `theme.json` from `theme.yannislam.org`. After build, `inject-env.js` fills in `GOOGLE_ANALYTICS_ID` (required on Vercel; `ALLOW_MISSING_ANALYTICS=1` lets a fork skip it).
+- **Build hooks:** before start, build, watch, test and e2e, `generate-resume-manifest.js` links the newest dated resume PDF, `fetch-theme.js` downloads the theme files pinned in `theme.json` from `theme.yannislam.org`, and `fetch-logos.js` downloads the organization logos pinned in `logos.json` into the build. After build, `inject-env.js` fills in `GOOGLE_ANALYTICS_ID` (required on Vercel; `ALLOW_MISSING_ANALYTICS=1` lets a fork skip it).
 - **Deploy:** Vercel builds only `main` (production; `vercel.json` sets the security headers and turns off Vercel's own branch builds, to stay under the Hobby cap of 100 deploys a day); PRs are previewed by `pr-previews-deploy.yml` at `v3.yannisl.am/pull/<n>/` (listed at `/pulls/`); each production deploy is tagged and released. `vercel-build-warnings.yml` and `pr-previews-deploy.yml` need `VERCEL_TOKEN`. `main` is merged into open PRs a few times a day (label `no-sync` opts out); every workflow and key is in [CI/CD and Deployment](wiki/CI-CD-and-Deployment.md).
 - **Dependencies:** weekly Dependabot bumps with auto-merge for patch, minor and dev majors; Aikido triages advisories. Angular majors are upgraded by hand with `ng update`.
 
@@ -56,6 +56,7 @@ docs/                         # see docs/README.md
 e2e/                          # Playwright specs + fixtures.ts
 scripts/
 ├── fetch-theme.js                # pre-hook: yl-theme files at the theme.json pin -> src/generated/
+├── fetch-logos.js                # pre-hook: organization logos at the logos.json pin -> src/generated/org-logos/
 ├── generate-resume-manifest.js   # pre-hook: newest dated resume PDF -> resume-manifest.json
 ├── inject-env.js                 # postbuild: GA measurement ID into index.html
 └── *.test.js                     # node --test (npm run test:scripts)
