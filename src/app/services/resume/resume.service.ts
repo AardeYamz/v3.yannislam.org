@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 
 
 /** Built and published to GitHub Pages by the yl-resume repo on every push to its main. */
-export const RESUME_URL = 'https://aardeyamz.github.io/yl-resume/resume.pdf';
+export const RESUME_URL = 'https://resume.yannislam.org/resume.pdf';
 
 @Injectable({
   providedIn: 'root'
