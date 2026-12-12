@@ -51,31 +51,31 @@
   },
   "logos": {
     "voya": {
-      "src": "https://cdn.voya.com/global/images/logo/1.0.1/logo.svg",
+      "src": "assets/images/org-logos/voya.svg",
       "alt": "Voya Financial Logo"
     },
     "umassAmherst": {
-      "src": "https://www.umass.edu/brand/sites/default/files/styles/tile_max_250px/public/2025-10/Seal%20Small-PMS_Black3.png",
+      "src": "assets/images/org-logos/umass-amherst.png",
       "alt": "UMass Amherst"
     },
     "umassResLife": {
-      "src": "https://pbs.twimg.com/profile_images/642029086622113792/R_xe0hTC_400x400.png",
+      "src": "assets/images/org-logos/umass-reslife.png",
       "alt": "UMass Residential Life Logo"
     },
     "manningCICS": {
-      "src": "https://pbs.twimg.com/profile_images/905902678026354688/c_4AcKhd_400x400.jpg",
+      "src": "assets/images/org-logos/manning-cics.jpg",
       "alt": "UMass Amherst Manning College of Computer & Information Sciences Logo"
     },
     "braintreePS": {
-      "src": "https://graph.facebook.com/BraintreeEDU/picture?width=720&height=720",
+      "src": "assets/images/org-logos/braintree-ps.jpg",
       "alt": "Braintree Public Schools Logo"
     },
     "homeDepot": {
-      "src": "https://corporate.homedepot.com/sites/default/files/image_gallery/THD_logo.jpg",
+      "src": "assets/images/org-logos/home-depot.jpg",
       "alt": "Home Depot Logo"
     },
     "projectRise": {
-      "src": "https://www.thayer.org/uploaded/themes/project_rise_18/images/Horizontal_W_Thayer_1.png",
+      "src": "assets/images/org-logos/project-rise.png",
       "alt": "Project RISE Boston Logo"
     },
     "cbcgb": {
@@ -83,19 +83,19 @@
       "alt": "Chinese Baptist Church of Greater Boston"
     },
     "epicMovement": {
-      "src": "https://epicmovement.com/wp-content/uploads/sites/39/2026/03/RGB-Endorsed.png",
+      "src": "assets/images/org-logos/epic-movement.png",
       "alt": "Epic Movement Logo"
     },
     "craigsDoors": {
-      "src": "https://images.squarespace-cdn.com/content/v1/5a68c543c027d8520a74c74a/658c179a-80ed-4f21-bec2-be3c907f57bf/craigs-2.png",
+      "src": "assets/images/org-logos/craigs-doors.webp",
       "alt": "Craig's Doors Logo"
     },
     "fbcAmherst": {
-      "src": "https://images.squarespace-cdn.com/content/v1/60f4e051476ec73ef23d5056/abbbe5eb-523c-4002-bea2-87677a31045c/FBC+Logo_Primary.png",
+      "src": "assets/images/org-logos/fbc-amherst.webp",
       "alt": "First Baptist Church of Amherst Logo"
     },
     "ariseYouth": {
-      "src": "https://images.squarespace-cdn.com/content/5c7d8e4cc2ff6107242ff5f6/1556760518783-TJ3O5QM4FWX1FTQVVKGS/ARISElogoBMGrayFinal.png?format=1500w&content-type=image%2Fpng",
+      "src": "assets/images/org-logos/arise-youth.webp",
       "alt": "ARISE Youth Ministries Logo"
     }
   },
