@@ -28,6 +28,7 @@
               "src/assets",
               { "glob": "*", "input": "src/generated/favicons", "output": "/" },
               { "glob": "*.svg", "input": "src/generated/logos", "output": "assets/images/logos" },
+              { "glob": "**/*", "input": "src/generated/org-logos", "output": "assets/images/org-logos" },
               "src/manifest.webmanifest",
               "src/robots.txt",
               "src/sitemap.xml"
