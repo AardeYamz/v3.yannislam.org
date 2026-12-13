@@ -34,17 +34,13 @@ build: "Build pipeline [C]" {
   pin: "theme.json [D]" {class: store}
   fetch: "scripts/fetch-theme.js"
   generated: "src/generated [E]" {class: store}
-  resume: "scripts/generate-resume-manifest.js"
-  manifest: "resume-manifest.json" {class: store}
   ng: "ng build [F]"
   inject: "inject-env [G]"
   dist: "dist [H]" {class: store}
 
   pin -> fetch
   fetch -> generated: verify, then write
-  resume -> manifest
   generated -> ng: angular.json styles + assets
-  manifest -> ng
   ng -> inject -> dist
 }
 
@@ -103,7 +99,6 @@ app: "Angular 22 app [I]" {
 }
 
 build.generated -> app.services.theme: "--md-sys-color-* tokens" {style.stroke-dash: 3}
-build.manifest -> app.services.resumesvc {style.stroke-dash: 3}
 build.ng <- app: compiles {style.stroke-dash: 3}
 
 ci: "GitHub Actions" {

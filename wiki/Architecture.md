@@ -66,7 +66,7 @@ flowchart TB
 | `ThemeService` | Service | `default` / `light` / `dark` modes, as signals, saved in `localStorage` and applied as `[data-theme]` on `<html>`. The colors themselves are not here: they come from `yl-tokens.css` (below) |
 | `yl-tokens.css` | Dependency | Color tokens from the separate [yl-theme](https://github.com/AardeYamz/yl-theme) project. `theme.json` pins a version and SHA-256; `scripts/fetch-theme.js` downloads it, the eleven logos and `logo-geometry.json` (which the loading screen and banner mark draw from) and the favicons, from `theme.yannislam.org` into git-ignored `src/generated/` before every start, build, test and e2e run; `angular.json` loads the tokens as a global stylesheet and serves the logos at `assets/images/logos/` |
 | `AnalyticsService` | Service | Calls the global `gtag()` for custom events |
-| `ResumeService` | Service | Builds the resume download link from `resume-manifest.json` |
+| `ResumeService` | Service | Opens the résumé PDF that [yl-resume](https://github.com/AardeYamz/yl-resume) publishes to GitHub Pages; nothing resume-related is built here |
 | `ScrollService` | Service | One passive, rAF-throttled scroll listener exposed as signals, shared by the header and footer |
 | `SeoService` | Service | Keeps the canonical URL and `og:url` / `twitter:url` in step with the current route |
 
@@ -93,11 +93,6 @@ See [Code structure](https://github.com/AardeYamz/v3.yannislam.org/blob/main/REA
 
 ## Build hooks
 
-- **`scripts/generate-resume-manifest.js`** runs before `start`, `build`,
-  `watch`, `test` and `test:e2e`. It finds the newest `src/assets/resume/<name> YYYYMMDD.pdf`
-  and writes its filename to `src/assets/resume-manifest.json`, so dropping in a
-  new dated PDF updates the download link with no code change. The manifest is
-  tracked in git; commit it with the new PDF.
 - **`scripts/fetch-theme.js`** runs before `start`, `build`, `watch`, `test`
   and `test:e2e`. It downloads the yl-theme files pinned in `theme.json`
   (`yl-tokens.css`, the logos, `logo-geometry.json`, the favicons) from
