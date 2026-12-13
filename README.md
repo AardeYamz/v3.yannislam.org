@@ -57,12 +57,7 @@ e2e/                          # Playwright specs + fixtures.ts
 scripts/
 ├── fetch-theme.js                # pre-hook: yl-theme files at the theme.json pin -> src/generated/
 ├── fetch-logos.js                # pre-hook: organization logos at the logos.json pin -> src/generated/org-logos/
-<<<<<<< ours
-├── generate-resume-manifest.js   # pre-hook: newest dated resume PDF -> resume-manifest.json
 ├── inject-env.js                 # postbuild: real GA ID over the inert placeholder
-=======
-├── inject-env.js                 # postbuild: GA measurement ID into index.html
->>>>>>> theirs
 └── *.test.js                     # node --test (npm run test:scripts)
 src/
 ├── app/
