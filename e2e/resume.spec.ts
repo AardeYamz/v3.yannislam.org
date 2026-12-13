@@ -3,7 +3,7 @@ import { test, expect, gotoAndSettle } from './fixtures';
 // ResumeService opens the PDF that yl-resume publishes to GitHub Pages. This only
 // checks which URL the click opens: whether that URL serves a PDF is yl-resume's
 // deployment, not this build, so it is not fetched here.
-const RESUME_URL = 'https://aardeyamz.github.io/yl-resume/resume.pdf';
+const RESUME_URL = 'https://resume.yannislam.org/resume.pdf';
 
 declare global {
   interface Window {
