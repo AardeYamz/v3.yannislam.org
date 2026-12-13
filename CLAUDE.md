@@ -115,10 +115,6 @@ with Cloudflare in front for DNS and email.
 
 ### Build hooks
 
-- `scripts/generate-resume-manifest.js` runs before `start`, `build`, `watch`
-  and `test`. It writes the newest `src/assets/resume/<name> YYYYMMDD.pdf` to
-  `src/assets/resume-manifest.json`. The manifest is tracked in git: commit it
-  together with a new resume PDF.
 - `scripts/fetch-logos.js` runs before `start`, `build`, `watch`, `test` and
   e2e, next to `fetch-theme.js`. It downloads the organization logos that the
   `logos` map in `config.json` shows from the sites that publish them, checks
