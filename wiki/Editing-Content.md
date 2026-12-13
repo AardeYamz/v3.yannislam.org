@@ -5,7 +5,7 @@ Nearly everything on the page comes from `src/assets/config.json`. Its shape is 
 | Key | What it holds |
 |---|---|
 | `siteMenu` | Nav items: `navTitle`, `siteLocation` (route or `/#anchor`), optional `navNumber` / `navContent` / `scrollSection` |
-| `logos` | Map of `{ src, alt }`, referenced by `logoKey` from work, education and volunteering entries. With no `logoKey` or an empty `src`, a placeholder logo is drawn from the organization's name |
+| `logos` | Map of `{ src, alt }`, referenced by `logoKey` from work, education and volunteering entries. `src` is a path under `assets/images/org-logos/`, which `scripts/fetch-logos.js` fills from the source URL and file name listed for that key in its `SOURCES` map; `logos.json` pins each file's SHA-256. With no `logoKey` or an empty `src`, a placeholder logo is drawn from the organization's name |
 | `logoAbout` | Map of `logoKey` to an "about" blurb, shared by every entry with that `logoKey` that has no `about` of its own (e.g. the three Voya roles) |
 | `about` | `first` / `last` name, `email`, the `contact` list (each with an `icon` key such as `fa-linkedin` from the icon registry, and a `link`), and the `aardeyamz` name-meaning cards |
 | `about.experiences` | `work` and `volunteering`, each a `list` of `organization`, `title`, `timeframe`, `description[]`, `skills[]` (optional `logoKey`, `link`, `about`, `tab`); `education`, a plain array of entries of the same shape; a flat `skills` summary |
@@ -26,4 +26,4 @@ Hong Kong wording, see
 
 Image `src` values can be a URL or a path under `src/assets/`. A new social icon must exist in `src/app/icons/icon-registry.ts`. The dev server picks up edits on save.
 
-To update the résumé, drop a new `<name> YYYYMMDD.pdf` in `src/assets/resume/` and commit it with the regenerated `resume-manifest.json`.
+To update the résumé, edit `resume.md` in [yl-resume](https://github.com/AardeYamz/yl-resume). Its push to `main` publishes the PDF the site links to; nothing changes here.
