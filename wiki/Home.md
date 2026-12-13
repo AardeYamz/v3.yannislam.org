@@ -13,7 +13,6 @@ These pages summarise the docs kept in the repo ([README](https://github.com/Aar
 | [CI/CD and Deployment](CI-CD-and-Deployment) | Workflows, Vercel, DNS, dependency security |
 | [Conventions](Conventions) | Rules for changing the code |
 | [Documentation Guide](Documentation-Guide) | How `docs/` is organised, write-ups by area, reviews |
-| [Open Work](Open-Work) | The queue of planned work |
 
 Licences: code is [MIT](https://github.com/AardeYamz/v3.yannislam.org/blob/main/LICENSE); page copy is [CC BY 4.0](https://github.com/AardeYamz/v3.yannislam.org/blob/main/LICENSE-CONTENT). Name, photos, logos and résumé are not covered by either.
 

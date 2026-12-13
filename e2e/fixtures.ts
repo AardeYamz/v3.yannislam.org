@@ -16,6 +16,12 @@ const BLOCKED_PATH_PATTERN = /^\/_vercel\//;
 // regression, so that's what consoleErrors/failedRequests should reflect.
 const THIRD_PARTY_RESOURCE_ERROR = /^Failed to load resource/;
 
+// Org logos are hotlinked from third-party hosts. A lazy <img> that is still
+// loading can have an empty box, which Playwright reports as hidden, so serve
+// every off-site image from here instead of depending on those hosts.
+const STUB_IMAGE =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="#888"/></svg>';
+
 type Fixtures = {
   consoleErrors: string[];
 };
@@ -29,6 +35,9 @@ export const test = base.extend<Fixtures>({
         // own "Failed to load resource" console error, which would trip up
         // assertions that this blocking exists specifically to keep clean.
         return route.fulfill({ status: 200, contentType: 'application/javascript', body: '' });
+      }
+      if (route.request().resourceType() === 'image' && url.hostname !== 'localhost') {
+        return route.fulfill({ status: 200, contentType: 'image/svg+xml', body: STUB_IMAGE });
       }
       return route.continue();
     });

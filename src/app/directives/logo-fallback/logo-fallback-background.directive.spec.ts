@@ -58,7 +58,7 @@ describe('LogoFallbackBackgroundDirective', () => {
     fixture.detectChanges();
     await Promise.resolve();
 
-    expect(div().style.backgroundImage).toContain('data:image/svg+xml;utf8,');
-    expect(div().style.backgroundImage).toContain('Chinese Baptist');
+    expect(div().style.backgroundImage).toContain('data:image/svg+xml;charset=utf-8,');
+    expect(decodeURIComponent(div().style.backgroundImage)).toContain('Chinese Baptist');
   });
 });

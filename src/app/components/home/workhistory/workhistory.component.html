@@ -50,7 +50,7 @@
       <div class="img-feature-workhistory-box">
         <div class="img-container img-container-auto">
           <img class='img-feature-workhistory rounded' [src]="exp.imgs?.[0] || ''" [alt]="exp.image_alt || exp.title"
-            [appLogoFallback]="exp.organization || ''">
+            loading="lazy" decoding="async" [appLogoFallback]="exp.organization || ''">
         </div>
       </div>
     </div>
@@ -84,8 +84,8 @@
         }
         <div [ngClass]="{'text-right': idx % 2 == 0, 'text-left': idx % 2 != 0}"
           class="workhistory-links">
-          @if (exp['link']) {
-            <a class="mx-3 workhistory-link" [href]="exp['link']" [attr.aria-label]="ui.viewProject.replace('{title}', exp.title)"
+          @if (firstLink(exp['link']); as projectUrl) {
+            <a class="mx-3 workhistory-link" [href]="projectUrl" [attr.aria-label]="ui.viewProject.replace('{title}', exp.title)"
               target="_blank" rel="noopener noreferrer"><app-icon class="ml-3" name="fa-up-right-from-square"></app-icon></a>
           }
           @if (exp['demoLink']) {

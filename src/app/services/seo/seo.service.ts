@@ -37,6 +37,11 @@ export class SeoService {
     const canonical = SeoService.canonicalFor(url);
     this.document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
     this.meta.updateTag({ property: 'og:url', content: canonical }, "property='og:url'");
-    this.meta.updateTag({ property: 'twitter:url', content: canonical }, "property='twitter:url'");
+    // index.html authors the Twitter tags with `name=` (that is what X reads),
+    // so the selector has to match on `name` too. With `property='twitter:url'`
+    // updateTag found nothing, appended a second, property-based tag that X
+    // ignores, and left the real one pointing at the home page on every
+    // prerendered subroute (visible in dist/v3.yannislam.org/browser/projects).
+    this.meta.updateTag({ name: 'twitter:url', content: canonical }, "name='twitter:url'");
   }
 }

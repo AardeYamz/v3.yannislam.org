@@ -29,6 +29,14 @@ export class WorkHistoryComponent {
   headingText = input('');
   subsection = input(false);
 
+  // config.json's `link` is a bare string for college projects but a
+  // one-element array for experience entries (see WorkHistoryEntry). Binding
+  // the array straight to [href] only worked because String(['url']) is
+  // 'url'; a second link in an entry would render "url1,url2" and silently
+  // break the anchor. Normalise both shapes to one href.
+  readonly firstLink = (link: WorkHistoryEntry['link']): string =>
+    Array.isArray(link) ? (link[0] ?? '') : (link ?? '');
+
   customOptions: OwlOptions = {
     loop: true,
     mouseDrag: true,

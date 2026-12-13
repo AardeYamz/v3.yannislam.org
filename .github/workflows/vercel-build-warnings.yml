@@ -70,12 +70,18 @@ jobs:
 
           # Keep lines Vercel flagged as warning/error, plus anything that
           # looks like one; cap the size (a PR comment tops out at 65,536).
+          #
+          # `(.text // "")`, not `.text`: the event stream has entries with no
+          # text field, and test() on null aborts jq - which `|| true` below
+          # would then turn into an empty file and a comment claiming there
+          # were no warnings.
           jq -r '(if type == "array" then . else .events end)[]
                  | select((.level == "warning" or .level == "error")
-                          or (.text | test("WARNING|ERROR|npm warn")))
-                 | .text' events.json \
+                          or ((.text // "") | test("WARNING|ERROR|npm warn")))
+                 | .text // empty' events.json \
             | sed 's/\x1b\[[0-9;]*m//g' \
             | sed -E 's/((token|secret|key|password)[a-z_-]*[=:])[^[:space:]]+/\1[redacted]/Ig' \
+            | sed 's/`//g' \
             | head -c 60000 > vercel-warnings.txt || true
 
           marker='<!-- vercel-build-warnings-comment -->'
@@ -86,9 +92,9 @@ jobs:
             if [ -s vercel-warnings.txt ]; then
               echo "Vercel deploy \`$DEPLOY_STATE\` at \`${SHA:0:7}\`. Warning/error lines from Vercel's build log:"
               echo
-              echo '```'
+              echo '~~~'
               cat vercel-warnings.txt
-              echo '```'
+              echo '~~~'
             else
               echo "Vercel deploy \`$DEPLOY_STATE\` at \`${SHA:0:7}\`: no warnings or errors in the build log."
             fi

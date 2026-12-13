@@ -5,8 +5,7 @@ Mirrors [docs/README.md](https://github.com/AardeYamz/v3.yannislam.org/blob/main
 | Folder | Holds |
 |---|---|
 | [`docs/changes/`](https://github.com/AardeYamz/v3.yannislam.org/tree/main/docs/changes) | Write-ups of work already done: what changed, why, how it was verified. Read the ones for an area before changing it |
-| [`docs/todo/`](https://github.com/AardeYamz/v3.yannislam.org/tree/main/docs/todo) | Plans for work not yet built, ordered in its README. See [Open Work](Open-Work) |
-| [`docs/reviews/`](https://github.com/AardeYamz/v3.yannislam.org/tree/main/docs/reviews) | Point-in-time reviews and audits. They record what was true when written; follow-up work goes in `todo/` |
+| [`docs/reviews/`](https://github.com/AardeYamz/v3.yannislam.org/tree/main/docs/reviews) | Point-in-time reviews and audits. They record what was true when written; follow-up work is tracked as GitHub issues |
 
 Older write-ups describe the code as it was then (for example the NgModule app before the standalone migration). Where one contradicts the code, trust the code and the newer write-up.
 
@@ -14,8 +13,6 @@ Older write-ups describe the code as it was then (for example the NgModule app b
 
 - [PR #16, Material Design 3 tokens](https://github.com/AardeYamz/v3.yannislam.org/blob/main/docs/reviews/pr-16-material-design-3-review.md)
 - [PR #24, SSR prerendering](https://github.com/AardeYamz/v3.yannislam.org/blob/main/docs/reviews/pr-24-ssr-prerendering-review.md)
-- [Whole-repo audit work list, 2026-11-09](https://github.com/AardeYamz/v3.yannislam.org/blob/main/docs/reviews/audit-findings-2026-11-09.md)
-- [Whole-repo security review, 2026-10-26](https://github.com/AardeYamz/v3.yannislam.org/blob/main/docs/reviews/security-audit-2026-10-26.md): findings 1 (CSP, now report-only) and 7 (GA ID fail-closed) acted on; follow-up in `todo/security-review.md`
 
 ## Change write-ups by area
 

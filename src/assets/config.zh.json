@@ -51,31 +51,31 @@
   },
   "logos": {
     "voya": {
-      "src": "https://cdn.voya.com/global/images/logo/1.0.1/logo.svg",
+      "src": "assets/images/org-logos/voya.svg",
       "alt": "Voya Financial 标志"
     },
     "umassAmherst": {
-      "src": "https://www.umass.edu/brand/sites/default/files/styles/tile_max_250px/public/2025-10/Seal%20Small-PMS_Black3.png",
+      "src": "assets/images/org-logos/umass-amherst.png",
       "alt": "马萨诸塞大学阿默斯特分校"
     },
     "umassResLife": {
-      "src": "https://pbs.twimg.com/profile_images/642029086622113792/R_xe0hTC_400x400.png",
+      "src": "assets/images/org-logos/umass-reslife.png",
       "alt": "马萨诸塞大学住宿生活部标志"
     },
     "manningCICS": {
-      "src": "https://pbs.twimg.com/profile_images/905902678026354688/c_4AcKhd_400x400.jpg",
+      "src": "assets/images/org-logos/manning-cics.jpg",
       "alt": "马萨诸塞大学阿默斯特分校曼宁信息与计算机科学学院标志"
     },
     "braintreePS": {
-      "src": "https://graph.facebook.com/BraintreeEDU/picture?width=720&height=720",
+      "src": "assets/images/org-logos/braintree-ps.jpg",
       "alt": "布伦特里公立学校标志"
     },
     "homeDepot": {
-      "src": "https://corporate.homedepot.com/sites/default/files/image_gallery/THD_logo.jpg",
+      "src": "assets/images/org-logos/home-depot.jpg",
       "alt": "家得宝（Home Depot）标志"
     },
     "projectRise": {
-      "src": "https://www.thayer.org/uploaded/themes/project_rise_18/images/Horizontal_W_Thayer_1.png",
+      "src": "assets/images/org-logos/project-rise.png",
       "alt": "波士顿 Project RISE 标志"
     },
     "cbcgb": {
@@ -83,19 +83,19 @@
       "alt": "波士顿华人浸信教会"
     },
     "epicMovement": {
-      "src": "https://epicmovement.com/wp-content/uploads/sites/39/2026/03/RGB-Endorsed.png",
+      "src": "assets/images/org-logos/epic-movement.png",
       "alt": "Epic Movement 标志"
     },
     "craigsDoors": {
-      "src": "https://images.squarespace-cdn.com/content/v1/5a68c543c027d8520a74c74a/658c179a-80ed-4f21-bec2-be3c907f57bf/craigs-2.png",
+      "src": "assets/images/org-logos/craigs-doors.webp",
       "alt": "Craig's Doors 标志"
     },
     "fbcAmherst": {
-      "src": "https://images.squarespace-cdn.com/content/v1/60f4e051476ec73ef23d5056/abbbe5eb-523c-4002-bea2-87677a31045c/FBC+Logo_Primary.png",
+      "src": "assets/images/org-logos/fbc-amherst.webp",
       "alt": "阿默斯特第一浸信会标志"
     },
     "ariseYouth": {
-      "src": "https://images.squarespace-cdn.com/content/5c7d8e4cc2ff6107242ff5f6/1556760518783-TJ3O5QM4FWX1FTQVVKGS/ARISElogoBMGrayFinal.png?format=1500w&content-type=image%2Fpng",
+      "src": "assets/images/org-logos/arise-youth.webp",
       "alt": "ARISE 青少年事工标志"
     }
   },
@@ -683,8 +683,8 @@
   "manifestName": "yannislam.org",
   "manifestShortName": "YL",
   "manifestStartUrl": "/",
-  "manifestBackgroundColor": "#ff8b00",
-  "manifestThemeColor": "#ff8b00",
+  "manifestBackgroundColor": "#131f31",
+  "manifestThemeColor": "#131f31",
   "manifestDisplay": "standalone",
   "manifestIcon": "assets/images/logos/clearcolor.svg",
   "heading": "林恩力",

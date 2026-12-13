@@ -1,10 +1,19 @@
 @use "./../../../../../variables.scss" as *;
 
 // A horizontal accordion: every sub-box lives in the same flex row and
-// shares the row's width via flex-grow. The hovered/focused box claims
-// more of that width and its siblings give way to it — nothing overlaps
-// or gets absolutely positioned, so there's no per-breakpoint math for
-// which neighbor a card should grow over.
+// shares the row's width via flex-grow. The hovered box claims more of
+// that width and its siblings give way to it — nothing overlaps or gets
+// absolutely positioned, so there's no per-breakpoint math for which
+// neighbor a card should grow over.
+//
+// The boxes are cards, not controls: nothing happens when one is clicked,
+// so none of them is focusable (no tabindex) and every point in them is
+// always rendered. The hover growth below is decoration only. Keyboard
+// users used to reach a third and later point by focusing a box, which
+// made a plain <div> a tab stop that did nothing when activated and left
+// the rest of the content reachable only through it (audit finding L-12,
+// #203); the stacked layout below no longer hides those points at all.
+// Cursor stays default for the same reason — there is nothing to click.
 .namecard {
     .namecard-accordion {
         display: flex;
@@ -27,7 +36,6 @@
         // text always keeps some breathing room.
         min-width: 190px;
         overflow: hidden;
-        cursor: pointer;
         border-radius: $ShapeLarge;
         background-color: $SurfaceContainer;
         // M3 elevated card: level1 at rest, level3 while it's the
@@ -41,14 +49,9 @@
         // Was flex-grow: 3 — with only two siblings splitting the leftover
         // space, that grew the hovered card enough to crowd both of them
         // against their new min-width floor above instead of just one.
-        &:hover, &:focus, &:focus-within {
+        &:hover {
             flex-grow: 2;
             box-shadow: $Elevation3;
-        }
-
-        &:focus-visible {
-            outline: 2px solid $Primary;
-            outline-offset: -2px;
         }
     }
 
@@ -93,15 +96,11 @@
         transition: font-size 0.5s cubic-bezier(0.55,0.055,0.675,0.19);
     }
 
-    .namecard-item:hover .namecard-title,
-    .namecard-item:focus .namecard-title,
-    .namecard-item:focus-within .namecard-title {
+    .namecard-item:hover .namecard-title {
         font-size: 26px;
     }
 
-    .namecard-item:hover .namecard-description,
-    .namecard-item:focus .namecard-description,
-    .namecard-item:focus-within .namecard-description {
+    .namecard-item:hover .namecard-description {
         font-size: 20px;
     }
 
@@ -139,6 +138,11 @@
 // a shared height budget, each box here sizes to its own content instead
 // of splitting a fixed container height three ways — a fixed height
 // clipped the description list before this changed to height: auto below.
+//
+// The stacked boxes show every point. They used to clamp to the first two
+// and reveal the rest on hover/focus, which a touch screen cannot do at all
+// and which made each box a tab stop for keyboard users; the boxes are no
+// longer focusable (see the top of this file), so nothing is hidden here.
 @media(max-width: 1050px){
     .namecard{
         .namecard-accordion {
@@ -151,10 +155,6 @@
             flex: none;
             min-height: 0;
             overflow: visible;
-
-            &:hover, &:focus, &:focus-within {
-                flex-grow: 0;
-            }
         }
 
         .namecard-item-inner {
@@ -163,64 +163,6 @@
             height: auto;
         }
 
-        // Collapsed by default to only the first 2 points — showing every
-        // point for all 3 cards at once (mobile has no hover to reveal
-        // them on demand like desktop does) left little room for the tiles
-        // to visually expand into. Tapping/focusing the tile (it's already
-        // tabindex="0" and cursor: pointer for desktop's hover-expand)
-        // reveals the rest, growing the tile's own height since it's
-        // height: auto above rather than clipping.
-        //
-        // max-height (not display: none) so the reveal can transition
-        // smoothly instead of popping straight to full height — display
-        // can't be animated at all, and height: auto isn't a transitionable
-        // value either. 200px is a ceiling well above any real point's
-        // wrapped height at mobile widths, not a real cap; transitioning
-        // toward an oversized ceiling like this reaches the content's
-        // actual height quickly and then just stops early rather than
-        // visibly overshooting, since nothing constrains it from growing
-        // past its own content size.
-        //
-        // The max-height/overflow live on an inner <span> rather than the
-        // <li> itself: Chromium drops a list item's ::marker (the bullet)
-        // entirely once overflow: hidden lands directly on the <li>, so
-        // clipping there silently loses the bullet for every revealed
-        // point. margin-bottom stays on the <li> since it's what closes
-        // the vertical gap and isn't clipped either way.
-        //
-        // list-style: none while collapsed for the same reason in reverse —
-        // an outside marker isn't inside the span's own box, so it isn't
-        // touched by the span's overflow: hidden and stays painted even
-        // while the span it's labelling has no visible text, leaving a
-        // bullet with nothing next to it. Toggling list-style alongside
-        // the span keeps a collapsed point fully invisible, marker and all.
-        .namecard-skills li:nth-child(n+3) {
-            margin-bottom: 0;
-            list-style: none;
-            -webkit-transition: margin-bottom 0.4s ease;
-            transition: margin-bottom 0.4s ease;
-
-            > span {
-                display: block;
-                max-height: 0;
-                opacity: 0;
-                overflow: hidden;
-                -webkit-transition: max-height 0.4s ease, opacity 0.3s ease;
-                transition: max-height 0.4s ease, opacity 0.3s ease;
-            }
-        }
-
-        .namecard-item:hover .namecard-skills li:nth-child(n+3),
-        .namecard-item:focus .namecard-skills li:nth-child(n+3),
-        .namecard-item:focus-within .namecard-skills li:nth-child(n+3) {
-            margin-bottom: 8px;
-            list-style: disc;
-
-            > span {
-                max-height: 200px;
-                opacity: 1;
-            }
-        }
     }
 }
 

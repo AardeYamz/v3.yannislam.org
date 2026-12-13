@@ -24,7 +24,7 @@ const FLY_DISTANCE = 260;
 // the outro before the assembly animation (and a beat of the breathe loop)
 // has had a chance to actually play. Kept short deliberately: this overlay
 // is the LCP element until it fades, so every millisecond here is a
-// millisecond added to LCP/FCP (see docs/todo/desktop-performance.md).
+// millisecond added to LCP/FCP (see https://github.com/AardeYamz/v3.yannislam.org/issues/369).
 const MIN_DISPLAY_MS = 400;
 
 // With prefers-reduced-motion, the intro/breathe/scale-punch are skipped
