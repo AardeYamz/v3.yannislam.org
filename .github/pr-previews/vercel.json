@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "/pulls/", "permanent": false },
+    { "source": "/pr-:n(\\d+)", "destination": "/pull/:n/", "permanent": false },
+    { "source": "/pr-:n(\\d+)/", "destination": "/pull/:n/", "permanent": false },
+    { "source": "/pr-:n(\\d+)/:path+/", "destination": "/pull/:n/:path+/", "permanent": false },
+    { "source": "/pr-:n(\\d+)/:path+", "destination": "/pull/:n/:path+", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
