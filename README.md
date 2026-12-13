@@ -81,8 +81,7 @@ src/
 │   ├── config.zh.json        # The same content in Simplified Chinese
 │   ├── config.hk.json        # The same content in Traditional Chinese (Hong Kong)
 │   ├── config.mx.json        # The same content in Mexican Spanish
-│   ├── resume-manifest.json  # Written by the pre-hook
-│   ├── fonts/  images/  resume/
+│   ├── fonts/  images/
 ├── generated/                # yl-tokens.css (color tokens per [data-theme]), logos/<variant>.svg, logo-geometry.json and favicons/, fetched from yl-theme (git-ignored; see theme.json)
 ├── styles.scss               # Global styles
 ├── variables.scss            # SCSS aliases ($Primary, $Surface…) for the theme tokens

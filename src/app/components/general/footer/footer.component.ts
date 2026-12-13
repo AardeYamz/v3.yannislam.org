@@ -23,9 +23,10 @@ export class FooterComponent {
     // Getters, not fields: the language can change while the footer is mounted.
     get socials(): Contact[] { return this.configService.contacts; }
     // Selected by protocol, not by the display name "Email": the name is
-    // content (translated), while `mailto:` is what makes an entry the email contact.
+    // content (the UI strings are translated), while `mailto:` is what
+    // actually makes an entry the email contact.
     private static isEmail = (contact: Contact) => contact.url.startsWith('mailto:');
-    get mobileSocials(): Contact[] { return this.socials.filter((item) => !FooterComponent.isEmail(item)); }
+    get mobileSocials(): Contact[] { return this.socials.filter((contact) => !FooterComponent.isEmail(contact)); }
     // Email is always in config.json's contact list (see CLAUDE.md's
     // "Add a New Social Link" section) -- non-null assertion rather
     // than an optional type that every consumer would then need to
