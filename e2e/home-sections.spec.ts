@@ -63,11 +63,13 @@ test.describe('home sections', () => {
       if (!isMobile) {
         // Each entry also carries an owl-carousel copy of the same image,
         // which stays hidden until the carousel widget finishes initializing
-        // — the static thumbnail is the reliable one to assert on.
-        // The image is loading="lazy", with an empty box (which Playwright
-        // reports as hidden) until it loads: scroll to it, as a reader would.
-        await entry.scrollIntoViewIfNeeded();
-        await expect(entry.locator('.img-feature-workhistory-container img.img-feature-workhistory')).toBeVisible();
+        // — the static thumbnail is the reliable one to assert on. It is
+        // loading="lazy": Firefox only fetches it near the viewport (Chromium
+        // starts far earlier), and until then it has no size and reads as
+        // hidden, so scroll to it first, as a visitor would.
+        const thumb = entry.locator('.img-feature-workhistory-container img.img-feature-workhistory');
+        await thumb.scrollIntoViewIfNeeded();
+        await expect(thumb).toBeVisible();
       }
     }
   });
