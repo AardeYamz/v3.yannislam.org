@@ -1,4 +1,4 @@
-# Yannis Lam Portfolio Website v.3
+# Yannis Lam Portfolio Website v3 (v3.yannislam.org)
 
 [![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -33,14 +33,14 @@ flowchart LR
     build --> vercel["Vercel"]
     dns["infra-dns<br/>Cloudflare"] -. "DNS" .-> vercel
     vercel --> site["yannislam.org"]
-    ci --> previews["PR previews<br/>v3.yannislam.org/pr-N/"]
+    ci --> previews["PR previews<br/>v3.yannisl.am/pull/N/"]
 ```
 
 The full picture is in [`docs/diagrams/architecture.svg`](docs/diagrams/architecture.svg) (source: [`architecture.d2`](docs/diagrams/architecture.d2)).
 
 - **App:** standalone components, signals, zoneless, `@angular/ssr` prerendering. Routes: `/`, `/projects`, `/projects/highschool`, `/aardeyamz`; keep `app.routes.ts` and `app.routes.server.ts` in step. Components read content only through `SiteConfigService`.
-- **Build hooks:** before start, build, watch, test and e2e, `generate-resume-manifest.js` links the newest dated resume PDF and `fetch-theme.js` downloads the theme files pinned in `theme.json` from `theme.yannislam.org`. After build, `inject-env.js` fills in `GOOGLE_ANALYTICS_ID` (required on Vercel; `ALLOW_MISSING_ANALYTICS=1` lets a fork skip it).
-- **Deploy:** Vercel builds only `main` (production; `vercel.json` sets the security headers and turns off Vercel's own branch builds, to stay under the Hobby cap of 100 deploys a day); PRs are previewed by `pr-previews-deploy.yml` at `v3.yannisl.am/pr-<n>/`; each production deploy is tagged and released. `vercel-build-warnings.yml` and `pr-previews-deploy.yml` need `VERCEL_TOKEN`. `main` is merged into open PRs a few times a day (label `no-sync` opts out); every workflow and key is in [CI/CD and Deployment](wiki/CI-CD-and-Deployment.md).
+- **Build hooks:** before start, build, watch, test and e2e, `fetch-theme.js` downloads the theme files pinned in `theme.json` from `theme.yannislam.org`, and `fetch-logos.js` downloads the organization logos pinned in `logos.json` into the build. After build, `inject-env.js` fills in `GOOGLE_ANALYTICS_ID` (required on Vercel; `ALLOW_MISSING_ANALYTICS=1` lets a fork skip it).
+- **Deploy:** Vercel builds only `main` (production; `vercel.json` sets the security headers and turns off Vercel's own branch builds, to stay under the Hobby cap of 100 deploys a day); PRs are previewed by `pr-previews-deploy.yml` at `v3.yannisl.am/pull/<n>/` (listed at `/pulls/`); each production deploy is tagged and released. `vercel-build-warnings.yml` and `pr-previews-deploy.yml` need `VERCEL_TOKEN`. `main` is merged into open PRs a few times a day (label `no-sync` opts out); every workflow and key is in [CI/CD and Deployment](wiki/CI-CD-and-Deployment.md).
 - **Dependencies:** weekly Dependabot bumps with auto-merge for patch, minor and dev majors; Aikido triages advisories. Angular majors are upgraded by hand with `ng update`.
 
 ## Code structure
@@ -56,7 +56,7 @@ docs/                         # see docs/README.md
 e2e/                          # Playwright specs + fixtures.ts
 scripts/
 ├── fetch-theme.js                # pre-hook: yl-theme files at the theme.json pin -> src/generated/
-├── generate-resume-manifest.js   # pre-hook: newest dated resume PDF -> resume-manifest.json
+├── fetch-logos.js                # pre-hook: organization logos at the logos.json pin -> src/generated/org-logos/
 ├── inject-env.js                 # postbuild: GA measurement ID into index.html
 └── *.test.js                     # node --test (npm run test:scripts)
 src/
@@ -82,8 +82,7 @@ src/
 │   ├── config.hk.json        # The same content in Traditional Chinese (Hong Kong)
 │   ├── config.mx.json        # The same content in Mexican Spanish
 │   ├── config.nl.json        # The same content in Dutch
-│   ├── resume-manifest.json  # Written by the pre-hook
-│   ├── fonts/  images/  resume/
+│   ├── fonts/  images/
 ├── generated/                # yl-tokens.css (color tokens per [data-theme]), logos/<variant>.svg, logo-geometry.json and favicons/, fetched from yl-theme (git-ignored; see theme.json)
 ├── styles.scss               # Global styles
 ├── variables.scss            # SCSS aliases ($Primary, $Surface…) for the theme tokens
