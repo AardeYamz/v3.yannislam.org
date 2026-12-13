@@ -113,6 +113,18 @@ with Cloudflare in front for DNS and email.
   and `test`. It writes the newest `src/assets/resume/<name> YYYYMMDD.pdf` to
   `src/assets/resume-manifest.json`. The manifest is tracked in git: commit it
   together with a new resume PDF.
+- `scripts/fetch-logos.js` runs before `start`, `build`, `watch`, `test` and
+  e2e, next to `fetch-theme.js`. It downloads the organization logos that the
+  `logos` map in `config.json` shows from the sites that publish them, checks
+  each SHA-256 against `logos.json`, and writes them to git-ignored
+  (the source URLs are literals in that script's `SOURCES` map, never a value
+  read from a file, so nothing outside the code decides what is requested)
+  `src/generated/org-logos/`, which `angular.json` serves at
+  `assets/images/org-logos/`. Nothing is hotlinked, so the page opens no
+  connection to a school or company CDN for an image. A logo that changed at
+  the source fails the build instead of swapping silently: run
+  `node scripts/fetch-logos.js --bump` to pin the new bytes and commit
+  `logos.json`.
 - `scripts/inject-env.js` runs after `build` and swaps the inert
   `G-XXXXXXXXXX` that `src/index.html` carries for the deployment's GA4
   measurement ID, in every built HTML file. On Vercel (`VERCEL=1`) a missing or
@@ -133,13 +145,12 @@ host or connection must be added to that policy.
 
 ### Caching
 
-`vercel.json` serves `/assets/(fonts|images|resume)/*` as
+`vercel.json` serves `/assets/(fonts|images)/*` as
 `public, max-age=31536000, immutable`, so a changed file under an existing
-name is not picked up for a year. Fonts, images and resume PDFs are therefore
-only ever added under a new name: a new resume is
-`<name> YYYYMMDD.pdf`, which `generate-resume-manifest.js` picks up, so the
-download URL changes with the file. Never overwrite a committed resume PDF in
-place — give it a new date.
+name is not picked up for a year. Fonts and images are therefore only ever
+added under a new name. The resume is not served from here: it lives in
+[yl-resume](https://github.com/AardeYamz/yl-resume) at
+`https://resume.yannislam.org/resume.pdf`, which has its own caching.
 ## Documentation
 
 Docs live under `docs/`; [`docs/README.md`](docs/README.md) indexes them.
