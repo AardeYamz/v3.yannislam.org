@@ -60,11 +60,14 @@ const SOURCES = {
   },
   craigsDoors: {
     url: 'https://images.squarespace-cdn.com/content/v1/5a68c543c027d8520a74c74a/658c179a-80ed-4f21-bec2-be3c907f57bf/craigs-2.png',
-    file: 'craigs-doors.webp'
+    file: 'craigs-doors.webp',
+    headers: { Accept: 'image/webp' }
   },
   fbcAmherst: {
     url: 'https://images.squarespace-cdn.com/content/v1/60f4e051476ec73ef23d5056/abbbe5eb-523c-4002-bea2-87677a31045c/FBC+Logo_Primary.png',
-    file: 'fbc-amherst.webp'
+    file: 'fbc-amherst.webp',
+    // The CDN picks WebP or PNG from Accept, and fetch's default `*/*` now gets PNG: ask for the pinned WebP.
+    headers: { Accept: 'image/webp' }
   },
   ariseYouth: {
     url: 'https://images.squarespace-cdn.com/content/5c7d8e4cc2ff6107242ff5f6/1556760518783-TJ3O5QM4FWX1FTQVVKGS/ARISElogoBMGrayFinal.png?format=1500w&content-type=image%2Fpng',
@@ -83,10 +86,10 @@ function target(name, outDir = OUT_DIR) {
   return path.join(outDir, name);
 }
 
-const defaultFetch = (url) => fetch(url, { signal: AbortSignal.timeout(30000) });
+const defaultFetch = (url, headers) => fetch(url, { headers, signal: AbortSignal.timeout(30000) });
 
-async function get(url, fetchImpl) {
-  const res = await fetchImpl(url);
+async function get(url, fetchImpl, headers) {
+  const res = await fetchImpl(url, headers);
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return Buffer.from(await res.arrayBuffer());
 }
@@ -99,7 +102,7 @@ async function ensureLogos({ pin = JSON.parse(fs.readFileSync(PIN, 'utf8')), out
     if (!source) throw new Error(`logos.json pins ${key}, which has no source in scripts/fetch-logos.js`);
     const out = target(source.file, outDir);
     if (fs.existsSync(out) && sha256(fs.readFileSync(out)) === want) continue;
-    const data = await get(source.url, fetchImpl);
+    const data = await get(source.url, fetchImpl, source.headers);
     if (sha256(data) !== want) {
       throw new Error(`${key}: ${source.url} served different bytes than logos.json pins; run node scripts/fetch-logos.js --bump to accept them`);
     }
@@ -115,9 +118,9 @@ async function ensureLogos({ pin = JSON.parse(fs.readFileSync(PIN, 'utf8')), out
 async function bump({ outDir = OUT_DIR, fetchImpl = defaultFetch } = {}) {
   const files = {};
   for (const key of Object.keys(SOURCES).sort()) {
-    const { url, file } = SOURCES[key];
+    const { url, file, headers } = SOURCES[key];
     const out = target(file, outDir);
-    const data = await get(url, fetchImpl);
+    const data = await get(url, fetchImpl, headers);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, data);
     files[key] = sha256(data);
