@@ -12,6 +12,9 @@ name: Dependabot auto-merge
 # (its own check is excluded, or it would wait on itself); a failing check
 # fails this job and leaves the PR open for a human.
 #
+# It also waits until the PR's preview is deployed (`wait-for-preview`), so a Dependabot bump is served and can be
+# looked at before it merges.
+#
 # Only `Build & Test` is waited on. zizmor, actionlint, the diagram lints and
 # dependency review report as `ci / <job>` checks of ci.yml and are NOT part of
 # the gate, so a bump dependency review would reject can still auto-merge - a
@@ -38,3 +41,4 @@ jobs:
     uses: AardeYamz/infra-workflows/.github/workflows/dependabot-auto-merge.yml@9e8a0ddf1162e4617d728ca3dbfe084f6550d0aa # v1.25.2
     with:
       required-workflow: Build & Test
+      wait-for-preview: true   # holds the merge until the PR's preview is deployed
