@@ -109,18 +109,10 @@ with Cloudflare in front for DNS and email.
 
 ### Build hooks
 
-- `scripts/fetch-logos.js` runs before `start`, `build`, `watch`, `test` and
-  e2e, next to `fetch-theme.js`. It downloads the organization logos that the
-  `logos` map in `config.json` shows from the sites that publish them, checks
-  each SHA-256 against `logos.json`, and writes them to git-ignored
-  (the source URLs are literals in that script's `SOURCES` map, never a value
-  read from a file, so nothing outside the code decides what is requested)
-  `src/generated/org-logos/`, which `angular.json` serves at
-  `assets/images/org-logos/`. Nothing is hotlinked, so the page opens no
-  connection to a school or company CDN for an image. A logo that changed at
-  the source fails the build instead of swapping silently: run
-  `node scripts/fetch-logos.js --bump` to pin the new bytes and commit
-  `logos.json`.
+- The organization logos that the `logos` map in `config.json` shows are
+  committed under `src/assets/images/org-logos/`, so a build needs no school or
+  company host and the page hotlinks nothing. To add or change one, commit the
+  file and point the `config.json` entry at it.
 - `scripts/inject-env.js` runs after `build` and replaces
   `%GOOGLE_ANALYTICS_ID%` in every built HTML file. On Vercel (`VERCEL=1`) a
   missing or malformed ID fails the build, because previews and production
