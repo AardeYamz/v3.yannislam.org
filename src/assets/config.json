@@ -748,7 +748,7 @@
           "timeframe": "Fall 2019",
           "description": [
             "In CS 326: Web Programming, partnered with Christian Daher, Bhogesh Maddirala, and Matthew Lehoullier to build a platform encouraging smarter financial decision-making. The application compares Amazon products with similarly-priced stock investment alternatives, helping users redirect impulse spending toward long-term wealth building.",
-            "Tech stack: Node.js (backend & socket server), React (frontend), Apache & Nginx (reverse proxies), Amazon EC2 & GCP Compute Engine (hosting), Amazon RDS with MySQL (database), Amazon Route 53 (DNS). Deployed live at https://www.dbtbt.com/"
+            "Tech stack: Node.js (backend & socket server), React (frontend), Apache & Nginx (reverse proxies), Amazon EC2 & GCP Compute Engine (hosting), Amazon RDS with MySQL (database), Amazon Route 53 (DNS)."
           ],
           "link": "https://github.com/cdaher3/DBTBT"
         },
@@ -793,8 +793,7 @@
           "timeframe": "HackUMass VI - October 2018",
           "description": [
             "Built an ultrasonic proximity-based alarm system with Jeffrey Carr, Henry Cheung, and Steven Yen. An Arduino microcontroller monitored distance via ultrasonic sensor and provided visual feedback through a NeoPixel ring that intensified as objects approached, turning red when triggering the alarm threshold."
-          ],
-          "link": "https://github.com/jcarr98/HackUMass2018"
+          ]
         }
       ]
     },
