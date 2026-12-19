@@ -18,11 +18,10 @@ const referencedImages = new Set<string>([
   ...imagesIn(config.projects.highschool.list),
 ]);
 
-// Every organization logo is downloaded into the build by
-// scripts/fetch-logos.js (pinned in logos.json), so config.json holds local
-// paths and the check below covers them. `data:` URIs (config.json uses
-// `data:,` to force the LogoFallbackDirective placeholder) never hit the
-// network.
+// Every organization logo is committed under src/assets/images/org-logos/, so
+// config.json holds local paths and the check below covers them. `data:` URIs
+// (config.json uses `data:,` to force the LogoFallbackDirective placeholder)
+// never hit the network.
 const localImages = [...referencedImages].filter((src) => !src.startsWith('data:'));
 
 // The header swaps between these three by theme (ThemeService.logoVariant).
