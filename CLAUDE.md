@@ -121,12 +121,17 @@ with Cloudflare in front for DNS and email.
   the source fails the build instead of swapping silently: run
   `node scripts/fetch-logos.js --bump` to pin the new bytes and commit
   `logos.json`.
-- `scripts/inject-env.js` runs after `build` and replaces
-  `%GOOGLE_ANALYTICS_ID%` in every built HTML file. On Vercel (`VERCEL=1`) a
-  missing or malformed ID fails the build, because previews and production
-  are both public. Elsewhere it writes the inert `G-XXXXXXXXXX` and warns.
-  `ALLOW_MISSING_ANALYTICS=1` lets a fork opt out. **Never reintroduce a real
-  measurement ID as a fallback.**
+- `scripts/inject-env.js` runs after `build` and swaps the inert
+  `G-XXXXXXXXXX` that `src/index.html` carries for the deployment's GA4
+  measurement ID, in every built HTML file. On Vercel (`VERCEL=1`) a missing or
+  malformed ID fails the build, because previews and production are both
+  public. Elsewhere it leaves the inert ID in place and warns.
+  `ALLOW_MISSING_ANALYTICS=1` lets a fork opt out. **Never put a real
+  measurement ID in `src/index.html`, or use one as a fallback.**
+- Nothing else substitutes the ID: `ng serve` serves `src/index.html` as
+  written, inert ID included, so the dev server loads gtag against a property
+  that does not exist and reports nothing. There is no second index file to
+  generate, so bare `ng serve` works as well as `npm start`.
 
 ### Security headers
 
@@ -134,6 +139,14 @@ with Cloudflare in front for DNS and email.
 `Content-Security-Policy-Report-Only`. A new third-party script, frame, image
 host or connection must be added to that policy.
 
+### Caching
+
+`vercel.json` serves `/assets/(fonts|images)/*` as
+`public, max-age=31536000, immutable`, so a changed file under an existing
+name is not picked up for a year. Fonts and images are therefore only ever
+added under a new name. The resume is not served from here: it lives in
+[yl-resume](https://github.com/AardeYamz/yl-resume) at
+`https://resume.yannislam.org/resume.pdf`, which has its own caching.
 ## Documentation
 
 Docs live under `docs/`; [`docs/README.md`](docs/README.md) indexes them.
