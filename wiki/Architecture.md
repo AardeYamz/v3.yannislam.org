@@ -106,8 +106,9 @@ See [Code structure](https://github.com/AardeYamz/v3.yannislam.org/blob/main/REA
   `assets/images/org-logos/`. No logo is hotlinked, and a logo that changed at
   the source fails the build until `node scripts/fetch-logos.js --bump` re-pins
   it.
-- **`scripts/inject-env.js`** runs after `build` and replaces
-  `%GOOGLE_ANALYTICS_ID%` in the built `index.html`. On Vercel (`VERCEL=1`) a
-  missing or malformed ID fails the build; elsewhere it writes the inert
-  placeholder `G-XXXXXXXXXX` and warns. `ALLOW_MISSING_ANALYTICS=1` lets a fork
-  build on Vercel without an ID.
+- **`scripts/inject-env.js`** runs after `build` and swaps the inert
+  `G-XXXXXXXXXX` in the built HTML for the deployment's measurement ID. On
+  Vercel (`VERCEL=1`) a missing or malformed ID fails the build; elsewhere it
+  leaves the inert ID in place and warns. `ALLOW_MISSING_ANALYTICS=1` lets a
+  fork build on Vercel without an ID. `ng serve` serves the same file unbuilt,
+  so dev loads gtag against the inert ID and reports nothing.
