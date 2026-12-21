@@ -103,9 +103,10 @@ See [Code structure](https://github.com/AardeYamz/v3.yannislam.org/blob/main/REA
   name per `logoKey` in `SOURCES` in the script), checks each SHA-256 pinned in
   `logos.json`, and writes them to git-ignored
   `src/generated/org-logos/`, which `angular.json` serves at
-  `assets/images/org-logos/`. No logo is hotlinked, and a logo that changed at
-  the source fails the build until `node scripts/fetch-logos.js --bump` re-pins
-  it.
+  `assets/images/org-logos/`. No logo is hotlinked or committed. If a source
+  fails or serves other bytes, the build takes the pinned file from
+  `yannislam.org` and warns; it fails only if neither matches the pin.
+  `node scripts/fetch-logos.js --bump` re-pins.
 - **`scripts/inject-env.js`** runs after `build` and swaps the inert
   `G-XXXXXXXXXX` in the built HTML for the deployment's measurement ID. On
   Vercel (`VERCEL=1`) a missing or malformed ID fails the build; elsewhere it
