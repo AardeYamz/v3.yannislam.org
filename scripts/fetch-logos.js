@@ -6,7 +6,9 @@
 //
 // SOURCES below is the only place a logo's URL appears, and every value is a literal: nothing read from a file or
 // an environment variable is ever requested. `logos.json` pins a SHA-256 per logo, so a logo that changed at the
-// source fails the build instead of silently swapping the picture. Re-pin it with:
+// source fails the build instead of silently swapping the picture, unless the live site still serves the pinned
+// bytes: then the build takes them from there and warns. The repo holds no logo, so the live site is the spare copy.
+// A new or re-pinned logo is not live yet, so it must come from its source. Re-pin with:
 //
 //   node scripts/fetch-logos.js          fetch what is missing or wrong (the pre* hooks in package.json run this)
 //   node scripts/fetch-logos.js --bump   download every logo again, pin the new bytes and rewrite logos.json
@@ -23,6 +25,8 @@ const OUT_DIR = path.join(ROOT, 'src', 'generated', 'org-logos');
 const CONFIG = path.join(ROOT, 'src', 'assets', 'config.json');
 // Where angular.json copies OUT_DIR inside the build, and so the path a config entry uses.
 const PUBLIC_DIR = 'assets/images/org-logos';
+// Production, which serves the logos of the last deploy. Used only when a source fails, and checked like one.
+const MIRROR = `https://yannislam.org/${PUBLIC_DIR}`;
 const ALLOWED = new Set(['.svg', '.png', '.jpg', '.webp']);
 
 // One entry per `logoKey` in config.json that has a picture. These URLs are the pin's source of truth and stay
@@ -94,6 +98,22 @@ async function get(url, fetchImpl, headers) {
   return Buffer.from(await res.arrayBuffer());
 }
 
+// The pinned bytes of one logo: from its source, or from MIRROR when the source fails or serves something else.
+async function getPinned(key, source, want, fetchImpl) {
+  const problems = [];
+  for (const [url, headers] of [[source.url, source.headers], [`${MIRROR}/${source.file}`]]) {
+    try {
+      const data = await get(url, fetchImpl, headers);
+      if (sha256(data) !== want) throw new Error(`${url} served different bytes than logos.json pins`);
+      if (problems.length) console.warn(`[fetch-logos] ${key}: ${problems[0]}; using the copy on the live site`);
+      return data;
+    } catch (e) {
+      problems.push(e.message);
+    }
+  }
+  throw new Error(`${key}: ${problems.join('; ')}; run node scripts/fetch-logos.js --bump to accept what the source serves now`);
+}
+
 // Writes every logo in the pin whose file is missing or does not match its pinned hash. Returns the keys it fetched.
 async function ensureLogos({ pin = JSON.parse(fs.readFileSync(PIN, 'utf8')), outDir = OUT_DIR, fetchImpl = defaultFetch } = {}) {
   const fetched = [];
@@ -102,10 +122,7 @@ async function ensureLogos({ pin = JSON.parse(fs.readFileSync(PIN, 'utf8')), out
     if (!source) throw new Error(`logos.json pins ${key}, which has no source in scripts/fetch-logos.js`);
     const out = target(source.file, outDir);
     if (fs.existsSync(out) && sha256(fs.readFileSync(out)) === want) continue;
-    const data = await get(source.url, fetchImpl, source.headers);
-    if (sha256(data) !== want) {
-      throw new Error(`${key}: ${source.url} served different bytes than logos.json pins; run node scripts/fetch-logos.js --bump to accept them`);
-    }
+    const data = await getPinned(key, source, want, fetchImpl);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, data);
     fetched.push(key);
@@ -148,4 +165,4 @@ if (require.main === module) {
   main().catch((e) => { console.error(`[fetch-logos] ${e.message}`); process.exit(1); });
 }
 
-module.exports = { SOURCES, ensureLogos, bump, target, sha256, remoteLogoSources, OUT_DIR, PUBLIC_DIR };
+module.exports = { SOURCES, MIRROR, ensureLogos, bump, target, sha256, remoteLogoSources, OUT_DIR, PUBLIC_DIR };
