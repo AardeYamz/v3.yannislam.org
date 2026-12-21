@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { SOURCES, ensureLogos, target, sha256, remoteLogoSources } = require('./fetch-logos.js');
+const { SOURCES, MIRROR, ensureLogos, target, sha256, remoteLogoSources } = require('./fetch-logos.js');
 
 const BODIES = {
   voya: Buffer.from('<svg viewBox="0 0 100 20"></svg>\n'),
@@ -56,6 +56,27 @@ test('replaces a stale file with the pinned one', async () => {
   await ensureLogos({ pin: pin(), outDir, fetchImpl: okFetch() });
   assert.deepEqual(fs.readFileSync(path.join(outDir, 'voya.svg')), BODIES.voya);
 });
+
+// The source of every logo answers with `source`, the live site with the pinned bytes.
+const mirrorFetch = (source) => async (url) =>
+  url.startsWith(MIRROR)
+    ? { ok: true, status: 200, arrayBuffer: async () => BODIES.voya }
+    : source();
+
+for (const [name, source] of [
+  ['serves different bytes', () => ({ ok: true, status: 200, arrayBuffer: async () => Buffer.from('changed') })],
+  ['answers with an error', () => ({ ok: false, status: 404 })],
+  ['cannot be reached', () => { throw new Error('fetch failed'); }],
+]) {
+  test(`takes the pinned logo from the live site when the source ${name}`, async (t) => {
+    const warn = t.mock.method(console, 'warn', () => {});
+    const outDir = tmpDir();
+    const one = pin({ voya: BODIES.voya });
+    assert.deepEqual(await ensureLogos({ pin: one, outDir, fetchImpl: mirrorFetch(source) }), ['voya']);
+    assert.deepEqual(fs.readFileSync(path.join(outDir, 'voya.svg')), BODIES.voya);
+    assert.match(warn.mock.calls[0].arguments[0], /voya: .*using the copy on the live site/);
+  });
+}
 
 test('reports an HTTP error', async () => {
   const fetchImpl = async () => ({ ok: false, status: 404 });
