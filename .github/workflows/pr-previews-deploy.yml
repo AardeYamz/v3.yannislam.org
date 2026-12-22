@@ -27,7 +27,7 @@ jobs:
       runs-on: ubuntu-26.04
       build-workflow: pr-previews.yml
       provider: vercel
-      node-version: 24
+      node-version: 26
       pr-path: pull/{n}
       preview-url: https://v3.yannisl.am/pull/{n}/
       vercel-org-id: ${{ vars.VERCEL_ORG_ID }}
