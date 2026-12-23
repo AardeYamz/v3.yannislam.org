@@ -19,6 +19,7 @@ const okFetch = (bodies = BODIES, calls = []) => async (url) => {
   return { ok: true, status: 200, arrayBuffer: async () => bodies[key] };
 };
 const tmpDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'fetch-logos-'));
+const noWait = { sleep: async () => {} };   // the retry pauses are real seconds; the tests that fail a source skip them
 
 test('downloads every pinned logo to where the build serves it', async () => {
   const outDir = tmpDir();
@@ -72,15 +73,53 @@ for (const [name, source] of [
     const warn = t.mock.method(console, 'warn', () => {});
     const outDir = tmpDir();
     const one = pin({ voya: BODIES.voya });
-    assert.deepEqual(await ensureLogos({ pin: one, outDir, fetchImpl: mirrorFetch(source) }), ['voya']);
+    assert.deepEqual(await ensureLogos({ pin: one, outDir, fetchImpl: mirrorFetch(source), ...noWait }), ['voya']);
     assert.deepEqual(fs.readFileSync(path.join(outDir, 'voya.svg')), BODIES.voya);
-    assert.match(warn.mock.calls[0].arguments[0], /voya: .*using the copy on the live site/);
+    const notes = warn.mock.calls.map(c => c.arguments[0]);
+    assert.match(notes.find(n => /live site/.test(n)), /voya: .*using the copy on the live site/);
   });
 }
 
 test('reports an HTTP error', async () => {
   const fetchImpl = async () => ({ ok: false, status: 404 });
-  await assert.rejects(ensureLogos({ pin: pin(), outDir: tmpDir(), fetchImpl }), /404/);
+  await assert.rejects(ensureLogos({ pin: pin(), outDir: tmpDir(), fetchImpl, ...noWait }), /404/);
+});
+
+test('retries a transient error from the source, then takes the logo from it', async (t) => {
+  const warn = t.mock.method(console, 'warn', () => {});
+  const outDir = tmpDir();
+  const calls = [];
+  let fails = 1;   // the first request is refused, as umass.edu once was in CI
+  const fetchImpl = async (url) => {
+    calls.push(url);
+    if (url === SOURCES.voya.url && fails-- > 0) return { ok: false, status: 403 };
+    return okFetch()(url);
+  };
+  const waits = [];
+  assert.deepEqual(await ensureLogos({ pin: pin({ voya: BODIES.voya }), outDir, fetchImpl, sleep: async ms => waits.push(ms) }), ['voya']);
+  assert.deepEqual(calls.filter(u => u === SOURCES.voya.url).length, 2);
+  assert.deepEqual(waits, [1000]);
+  assert.deepEqual(fs.readFileSync(path.join(outDir, 'voya.svg')), BODIES.voya);
+  assert.equal(warn.mock.calls.length, 1);
+  assert.doesNotMatch(warn.mock.calls[0].arguments[0], /live site/);
+});
+
+test('gives up after the last retry and then uses the live copy', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  const calls = [];
+  const fetchImpl = mirrorFetch(async () => { calls.push(1); return { ok: false, status: 503 }; });
+  const waits = [];
+  await ensureLogos({ pin: pin({ voya: BODIES.voya }), outDir: tmpDir(), fetchImpl, sleep: async ms => waits.push(ms) });
+  assert.equal(calls.length, 3);
+  assert.deepEqual(waits, [1000, 3000]);
+});
+
+test('does not retry a logo that serves different bytes', async (t) => {
+  t.mock.method(console, 'warn', () => {});
+  const calls = [];
+  const fetchImpl = mirrorFetch(async () => { calls.push(1); return { ok: true, status: 200, arrayBuffer: async () => Buffer.from('changed') }; });
+  await ensureLogos({ pin: pin({ voya: BODIES.voya }), outDir: tmpDir(), fetchImpl, sleep: async () => assert.fail('no pause expected') });
+  assert.equal(calls.length, 1);
 });
 
 test('rejects a pinned key that has no logged source', async () => {
