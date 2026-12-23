@@ -143,9 +143,13 @@ with Cloudflare in front for DNS and email.
 
 ### Security headers
 
-`vercel.json` sets the response headers, including a
-`Content-Security-Policy-Report-Only`. A new third-party script, frame, image
-host or connection must be added to that policy.
+`vercel.json` sets the response headers, including an enforced
+`Content-Security-Policy`. A new third-party script, image host or connection
+must be added to that policy, or the browser blocks it. Inline scripts are
+blocked: put code in a file. The one `sha256-` in `script-src` is the stylesheet
+swap Angular writes into each prerendered page; if an Angular update changes it,
+`e2e/csp.spec.ts` fails and the hash must be updated. Accepted ZAP alerts are
+listed, with reasons, in `.zap/rules.tsv`.
 
 ### Caching
 

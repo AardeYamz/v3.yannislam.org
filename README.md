@@ -90,7 +90,7 @@ src/
 └── server.ts                 # Express entry for `outputMode: server` (not used by Vercel)
 wiki/                         # GitHub wiki pages (published from here)
 theme.json                    # pinned yl-theme version + SHA-256 per file
-vercel.json                   # response headers, including the report-only CSP
+vercel.json                   # response headers, including the CSP
 ```
 
 Every component follows the Angular trio (`.ts` / `.html` / `.scss`, plus a

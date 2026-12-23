@@ -60,16 +60,16 @@ for (const bad of ['UA-12345-1', 'g-abc123', 'G-abc123', 'G-', 'G-AB C', 'G-ABC1
 }
 
 test('swaps every placeholder for the real ID', () => {
-  const html = `<script src="gtag/js?id=${GA_PLACEHOLDER}"></script><script>gtag('config', '${GA_PLACEHOLDER}');</script>`;
+  const html = `<script src="gtag/js?id=${GA_PLACEHOLDER}"></script><script src="gtag-init.js"></script>`;
 
   const out = build(html, { GOOGLE_ANALYTICS_ID: 'G-ABC123' });
 
-  assert.equal(out, `<script src="gtag/js?id=G-ABC123"></script><script>gtag('config', 'G-ABC123');</script>`);
+  assert.equal(out, `<script src="gtag/js?id=G-ABC123"></script><script src="gtag-init.js"></script>`);
   assert.equal(out.includes(GA_PLACEHOLDER), false);
 });
 
 test('a build with no ID leaves the inert placeholder untouched', () => {
-  const html = `<script src="gtag/js?id=${GA_PLACEHOLDER}"></script><script>gtag('config', '${GA_PLACEHOLDER}');</script>`;
+  const html = `<script src="gtag/js?id=${GA_PLACEHOLDER}"></script><script src="gtag-init.js"></script>`;
 
   assert.equal(build(html, {}), html);
   assert.equal(build(html, { GOOGLE_ANALYTICS_ID: 'not-a-ga4-id' }), html);
@@ -88,7 +88,7 @@ test('src/index.html ships the inert placeholder, so the dev server reports nowh
   const html = fs.readFileSync(SRC_INDEX, 'utf8');
 
   assert.ok(html.includes(`gtag/js?id=${GA_PLACEHOLDER}`), 'src/index.html must carry the inert ID in the gtag.js URL');
-  assert.ok(html.includes(`gtag('config', '${GA_PLACEHOLDER}')`), 'src/index.html must carry the inert ID in the config call');
+  assert.ok(html.includes('<script src="gtag-init.js"></script>'), 'src/index.html must load the gtag bootstrap');
   assert.equal(html.includes('%GOOGLE_ANALYTICS_ID%'), false, 'the old %…% token is gone');
 });
 
@@ -96,6 +96,31 @@ test('building the real index.html with an ID leaves no placeholder behind', () 
   const out = build(fs.readFileSync(SRC_INDEX, 'utf8'), { GOOGLE_ANALYTICS_ID: 'G-ABC123' });
 
   assert.ok(out.includes(`gtag/js?id=G-ABC123`));
-  assert.ok(out.includes(`gtag('config', 'G-ABC123')`));
   assert.equal(out.includes(GA_PLACEHOLDER), false);
+});
+
+test('gtag-init.js configures the ID from the gtag.js script URL', (t) => {
+  const script = { src: 'https://www.googletagmanager.com/gtag/js?id=G-ABC123' };
+  // It is a browser script, so lend it the two globals it reads, then load it.
+  Object.assign(globalThis, { window: globalThis, document: { querySelector: () => script } });
+  t.after(() => {
+    delete globalThis.window;
+    delete globalThis.document;
+    delete globalThis.dataLayer;
+  });
+
+  require('../src/gtag-init.js');
+
+  assert.deepEqual(Array.from(globalThis.dataLayer.at(-1)), ['config', 'G-ABC123']);
+});
+
+test('the CSP is enforced and allows no unlisted inline script', () => {
+  // ZAP's CSP rule (10055) is ignored in .zap/rules.tsv, so guard this here.
+  const vercel = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8'));
+  const csp = vercel.headers
+    .flatMap((block) => block.headers)
+    .find((header) => header.key === 'Content-Security-Policy').value;
+  const scriptSrc = csp.split(';').find((directive) => directive.trim().startsWith('script-src'));
+
+  assert.doesNotMatch(scriptSrc, /'unsafe-(inline|eval)'/);
 });

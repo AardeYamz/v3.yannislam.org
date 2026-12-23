@@ -127,7 +127,7 @@ with `ng update`.
 
 ## Security headers
 
-`vercel.json` sets the response headers, including a `Content-Security-Policy-Report-Only`. A new third-party script, frame, image host or connection must be added to that policy.
+`vercel.json` sets the response headers, including a `Content-Security-Policy`. A new third-party script, frame, image host or connection must be added to that policy.
 
 ## Caching
 
