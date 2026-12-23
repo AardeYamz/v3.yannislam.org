@@ -120,7 +120,7 @@ with Cloudflare in front for DNS and email.
   connection to a school or company CDN for an image. A logo that changed at
   the source never swaps silently: the build takes the pinned bytes from
   `yannislam.org` and warns, and fails only if that copy does not match either
-  (a new logo is not live yet). Logos are copyrighted: never commit them. Run
+  (a new logo is not live yet). A source that fails (an error status or no connection) is retried twice, after 1 s and 3 s, before the live copy is tried; a source that serves different bytes is not retried. Logos are copyrighted: never commit them. Run
   `node scripts/fetch-logos.js --bump` to pin the new bytes and commit
   `logos.json`.
 - `scripts/inject-env.js` runs after `build` and swaps the inert
