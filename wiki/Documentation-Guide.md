@@ -28,7 +28,7 @@ Base path: `docs/changes/`. Filenames start with their date, so they sort chrono
 | Performance and bundle size | css-bundle-trim, font-trimming, js-runtime-perf, preconnect-gtag, trim-ngbootstrap-imports, desktop-cls-fixes, dependency-and-bundle-trim, raise-lighthouse-font-budget |
 | PWA, SEO and accessibility | service-worker-pwa, seo-fixes, agentic-browser-accessibility |
 | Analytics | google-analytics, vercel-analytics, ga-id-fail-closed |
-| Security | csp-report-only |
+| Security | csp-report-only, enforce-csp |
 | Testing | playwright-e2e-testing, playwright-e2e-phase-3, fix-e2e-loading-overlay-race |
 | CI and dependencies | dependabot-aikido-integration, github-actions-speed-and-hardening, dependabot-auto-merge, lockfile-resync-after-dependabot, ci-runner-and-node-bump, remove-aikido-workflow, pr-previews |
 | Documentation | consolidate-documentation |
