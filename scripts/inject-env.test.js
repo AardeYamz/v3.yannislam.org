@@ -1,7 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const vm = require('node:vm');
 const path = require('node:path');
 const { resolveValue, substituteHtml, REPLACEMENTS, GA_PLACEHOLDER } = require('./inject-env.js');
 
@@ -100,14 +99,19 @@ test('building the real index.html with an ID leaves no placeholder behind', () 
   assert.equal(out.includes(GA_PLACEHOLDER), false);
 });
 
-test('gtag-init.js configures the ID from the gtag.js script URL', () => {
+test('gtag-init.js configures the ID from the gtag.js script URL', (t) => {
   const script = { src: 'https://www.googletagmanager.com/gtag/js?id=G-ABC123' };
-  const context = { window: {}, document: { querySelector: () => script }, URL, Date };
-  context.window = context;
+  // It is a browser script, so lend it the two globals it reads, then load it.
+  Object.assign(globalThis, { window: globalThis, document: { querySelector: () => script } });
+  t.after(() => {
+    delete globalThis.window;
+    delete globalThis.document;
+    delete globalThis.dataLayer;
+  });
 
-  vm.runInNewContext(fs.readFileSync(path.join(path.dirname(SRC_INDEX), 'gtag-init.js'), 'utf8'), context);
+  require('../src/gtag-init.js');
 
-  assert.deepEqual(Array.from(context.dataLayer.at(-1)), ['config', 'G-ABC123']);
+  assert.deepEqual(Array.from(globalThis.dataLayer.at(-1)), ['config', 'G-ABC123']);
 });
 
 test('the CSP is enforced and allows no unlisted inline script', () => {
