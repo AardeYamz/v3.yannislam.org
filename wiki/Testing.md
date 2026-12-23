@@ -40,4 +40,4 @@ When adding a spec, never `waitForTimeout()` past the loading screen: use `gotoA
 
 ## Performance (Lighthouse CI)
 
-`npm run test:perf` (mobile, slow 4G, 4× CPU) and `npm run test:perf:desktop` run Lighthouse against a production build with the budgets in `lighthouserc.js`. CI runs both presets on every PR.
+`npm run test:perf` (mobile, slow 4G, 4× CPU) and `npm run test:perf:desktop` run Lighthouse against a production build with the budgets in `lighthouserc.js`. CI runs both presets on every PR that changes more than documentation, and once a week against the live site.
