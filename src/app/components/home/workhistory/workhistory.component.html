@@ -45,12 +45,12 @@
   <div [class]="even ? 'workhistory-info-right' : 'workhistory-info-left'"
     [appLogoFallbackBg]="exp.imgs?.[0] || ''" [appLogoFallbackBgOrg]="exp.organization || ''">
     <div class="workhistory-box">
-      <h5 [class.text-right]="even" [class.text-left]="!even" class="workhistory-title">
-      {{exp.title}} </h5>
+      <h4 [class.text-right]="even" [class.text-left]="!even" class="h5 workhistory-title">
+      {{exp.title}} </h4>
       @if (exp?.organization) {
-        <h4 [class.text-right]="even" [class.text-left]="!even"
-          class="workhistory-subtitle">
-        &#64; {{exp.organization}}</h4>
+        <h5 [class.text-right]="even" [class.text-left]="!even"
+          class="h4 workhistory-subtitle">
+        &#64; {{exp.organization}}</h5>
       }
       <div class="workhistory-description-box">
         @if (exp?.timeframe) {
