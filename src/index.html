@@ -3,6 +3,8 @@
 
 <head>
   <meta charset="utf-8">
+  <!-- Before any relative URL: gtag-init.js would otherwise load from under the route. -->
+  <base href="/">
 
   <!-- Google tag (gtag.js) -->
   <!-- Preconnect to the origins gtag.js needs: googletagmanager.com serves the
@@ -15,13 +17,8 @@
        deployment's measurement ID after `ng build`. Off Vercel, and under
        `ng serve`, it stays as written, so nothing is reported. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
+  <!-- A file, not an inline script, so the CSP needs no 'unsafe-inline'. -->
+  <script src="gtag-init.js"></script>
 
   <!-- Primary Meta Tags -->
 
@@ -50,7 +47,6 @@
     content="Portfolio of Yannis Lam, a software developer with a dual degree in Computer Science and Economics from UMass Amherst, specializing in web development and financial technology.">
   <meta name="twitter:image" content="https://yannislam.org/assets/images/profiles/social-card.jpg">
 
-  <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Preload the weight used by the banner name (h2, font-weight 600) —
