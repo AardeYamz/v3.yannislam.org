@@ -78,6 +78,9 @@ A newer push to the same PR cancels the older run
 | Secret `CODECOV_TOKEN` (optional; tokenless upload without it) | Build & Test coverage upload |
 | `GITHUB_TOKEN` (made per run) | everything else |
 
+Secrets are per repo: every repo that uploads to Codecov needs its own `CODECOV_TOKEN`
+(`gh secret set CODECOV_TOKEN -R <owner>/<repo>`, pasting the repo's upload token at the prompt).
+
 Vercel's Git integration needs no key here. `main` is merged into every open PR a few times a day, from a private repo with a
 one-hour GitHub App token; add the `no-sync` label to opt a PR out. Fork and Dependabot PRs are skipped.
 
