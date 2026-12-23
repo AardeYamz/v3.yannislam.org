@@ -26,4 +26,4 @@ Verify a change with `npm test`, `npm run build` and `npm run test:e2e`.
 
 **Analytics:** Google Analytics 4 via `gtag.js` (custom events only, from `AnalyticsService`), plus Vercel Web Analytics and Speed Insights.
 
-**Hosting:** Vercel builds and serves the site (`vercel.json` also sets security headers, including a report-only CSP). Cloudflare holds the `yannislam.org` DNS zone and handles email routing.
+**Hosting:** Vercel builds and serves the site (`vercel.json` also sets security headers, including a CSP). Cloudflare holds the `yannislam.org` DNS zone and handles email routing.
