@@ -23,7 +23,7 @@ test.describe('projects', () => {
       });
 
       test(`renders all ${section.list.length} ${label} entries`, async ({ page }) => {
-        const titles = page.locator(`#${section.sectionId} h5.workhistory-title`);
+        const titles = page.locator(`#${section.sectionId} h4.workhistory-title`);
         await expect(titles).toHaveCount(section.list.length);
 
         for (const project of section.list) {

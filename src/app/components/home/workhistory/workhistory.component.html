@@ -61,12 +61,12 @@
   <div [ngClass]="{'workhistory-info-right': idx % 2 == 0, 'workhistory-info-left': idx % 2 != 0}"
     [appLogoFallbackBg]="exp.imgs?.[0] || ''" [appLogoFallbackBgOrg]="exp.organization || ''">
     <div class="workhistory-box">
-      <h5 [ngClass]="{'text-right': idx % 2 == 0, 'text-left': idx % 2 != 0}" class="workhistory-title">
-      {{exp.title}} </h5>
+      <h4 [ngClass]="{'text-right': idx % 2 == 0, 'text-left': idx % 2 != 0}" class="h5 workhistory-title">
+      {{exp.title}} </h4>
       @if (exp?.organization) {
-        <h4 [ngClass]="{'text-right': idx % 2 == 0, 'text-left': idx % 2 != 0}"
-          class="workhistory-subtitle">
-        &#64; {{exp.organization}}</h4>
+        <h5 [ngClass]="{'text-right': idx % 2 == 0, 'text-left': idx % 2 != 0}"
+          class="h4 workhistory-subtitle">
+        &#64; {{exp.organization}}</h5>
       }
       <div class="workhistory-description-box">
         @if (exp?.timeframe) {
