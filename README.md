@@ -5,6 +5,7 @@
 [![Node](https://img.shields.io/badge/Node-24%20%7C%2026-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Build & Test](https://github.com/AardeYamz/v3.yannislam.org/actions/workflows/build-test.yml/badge.svg)](https://github.com/AardeYamz/v3.yannislam.org/actions/workflows/build-test.yml)
 [![CI](https://github.com/AardeYamz/v3.yannislam.org/actions/workflows/ci.yml/badge.svg)](https://github.com/AardeYamz/v3.yannislam.org/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AardeYamz/v3.yannislam.org/badge)](https://scorecard.dev/viewer/?uri=github.com/AardeYamz/v3.yannislam.org)
 [![Dependabot](https://img.shields.io/badge/dependencies-Dependabot-025E8C?logo=dependabot&logoColor=white)](https://github.com/dependabot)
 [![Playwright](https://img.shields.io/badge/E2E-Playwright%201.65-2EAD33?logo=playwright&logoColor=white)](https://playwright.dev/)
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
