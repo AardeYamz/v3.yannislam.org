@@ -45,8 +45,8 @@ flowchart TB
 | `e2e` | 2 shards, `fail-fast: false` | `build` | Playwright against the build artifact (browsers cached on the Playwright version; only `main` saves them). PRs run Chromium and a mobile (Pixel 7) context and skip `@external`; pushes to `main` and the Monday run add Firefox and WebKit |
 
 Every job that runs `npm ci` starts with `step-security/harden-runner` in `audit` mode: it records the job's outbound
-connections and blocks none. The job log links the report. The `npm ci` inside the shared PR preview workflow is not
-covered.
+connections and blocks none. The job log links the report. The PR preview build does the same
+through the shared workflow's `harden-runner: true`.
 
 A newer push to the same PR cancels the older run
 (`concurrency: cancel-in-progress`). Pushes to `main` are never cancelled.
