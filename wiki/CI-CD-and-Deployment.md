@@ -44,6 +44,10 @@ flowchart TB
 | `lighthouse-production` | `mobile`, `desktop` | none | Weekly and on demand: scores for the live site, no gates |
 | `e2e` | 2 shards, `fail-fast: false` | `build` | Playwright against the build artifact (browsers cached on the Playwright version; only `main` saves them). PRs run Chromium and a mobile (Pixel 7) context and skip `@external`; pushes to `main` and the Monday run add Firefox and WebKit |
 
+Every job that runs `npm ci` starts with `step-security/harden-runner` in `audit` mode: it records the job's outbound
+connections and blocks none. The job log links the report. The PR preview build does the same
+through the shared workflow's `harden-runner: true`.
+
 A newer push to the same PR cancels the older run
 (`concurrency: cancel-in-progress`). Pushes to `main` are never cancelled.
 
@@ -53,6 +57,7 @@ A newer push to the same PR cancels the older run
 |---|---|---|
 | [Build & Test](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/build-test.yml) | PR to `main`/`master`/`develop`; push to `main`; Mondays 07:00 UTC; manual | The jobs above |
 | [CI](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/ci.yml) | PR; push to `main`; Mondays 06:30 UTC; manual | One run of the shared `ci.yml`: diagram lint (mermaid and D2), actionlint, zizmor and dependency review (shared template). Checks are named `ci / <job>`. `main` is merged into open PRs a few times a day from a private repo, not from here |
+| [OpenSSF Scorecard](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/scorecard.yml) | Push to `main`; branch protection changes; manual | Supply-chain posture scan, results in code scanning and the [Scorecard viewer](https://scorecard.dev/viewer/?uri=github.com/AardeYamz/v3.yannislam.org) |
 | [Release](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/release.yml) | Vercel `deployment_status` | On a successful Production deploy of `main`, tags `vYYYYMMDD-HHMMSS` and creates a release for that commit |
 | [PR previews](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/pr-previews.yml) | PR open/sync/reopen/close | Builds the PR (and any open PR nobody has built yet) with `--base-href /pull/N/`, kept as artifact `pr-N-<sha>` for reuse (shared template) |
 | [PR previews deploy](https://github.com/AardeYamz/v3.yannislam.org/blob/main/.github/workflows/pr-previews-deploy.yml) | Dispatched by PR previews; manual | Publishes every open same-repo PR's newest build together at `v3.yannisl.am/pull/N/` (listed at `/pulls/`) (separate static Vercel project), one deploy at a time, and comments the link (shared template) |
@@ -70,7 +75,11 @@ A newer push to the same PR cancels the older run
 |---|---|
 | Secret `VERCEL_TOKEN`; variables `VERCEL_ORG_ID`, `VERCEL_PREVIEWS_PROJECT_ID` | PR previews deploy |
 | Secret `VERCEL_TOKEN` | Vercel build warnings |
+| Secret `CODECOV_TOKEN` (optional; tokenless upload without it) | Build & Test coverage upload |
 | `GITHUB_TOKEN` (made per run) | everything else |
+
+Secrets are per repo: every repo that uploads to Codecov needs its own `CODECOV_TOKEN`
+(`gh secret set CODECOV_TOKEN -R <owner>/<repo>`, pasting the repo's upload token at the prompt).
 
 Vercel's Git integration needs no key here. `main` is merged into every open PR a few times a day, from a private repo with a
 one-hour GitHub App token; add the `no-sync` label to opt a PR out. Fork and Dependabot PRs are skipped.
