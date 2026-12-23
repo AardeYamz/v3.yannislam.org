@@ -30,6 +30,7 @@ jobs:
       actions: write   # lists runs and artifacts; dispatches pr-previews-deploy.yml
     uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@49c5941f5638de8b1ec259cbfebaec5841ecb9b3 # v1.25.41
     with:
+      harden-runner: true  # audit mode: records the outbound connections of the PR build
       runs-on: ubuntu-26.04
       node-version: 26
       install: npm ci --no-audit --no-fund --prefer-offline
