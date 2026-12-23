@@ -98,12 +98,29 @@ async function get(url, fetchImpl, headers) {
   return Buffer.from(await res.arrayBuffer());
 }
 
+// A source can fail once for no lasting reason: umass.edu answered 403 to one CI run (#414). Such a failure (an error
+// status or no connection) is retried after a pause before the live copy is tried. Bytes that differ are not retried:
+// a changed logo is a real change, and it falls through to the live copy as before.
+const RETRY_WAITS_MS = [1000, 3000];   // before the 2nd and 3rd attempt
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+async function getWithRetry(url, fetchImpl, headers, sleep) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await get(url, fetchImpl, headers);
+    } catch (e) {
+      if (attempt >= RETRY_WAITS_MS.length) throw e;
+      console.warn(`[fetch-logos] ${url}: ${e.message}; retrying`);
+      await sleep(RETRY_WAITS_MS[attempt]);
+    }
+  }
+}
+
 // The pinned bytes of one logo: from its source, or from MIRROR when the source fails or serves something else.
-async function getPinned(key, source, want, fetchImpl) {
+async function getPinned(key, source, want, fetchImpl, sleep) {
   const problems = [];
   for (const [url, headers] of [[source.url, source.headers], [`${MIRROR}/${source.file}`]]) {
     try {
-      const data = await get(url, fetchImpl, headers);
+      const data = await getWithRetry(url, fetchImpl, headers, sleep);
       if (sha256(data) !== want) throw new Error(`${url} served different bytes than logos.json pins`);
       if (problems.length) console.warn(`[fetch-logos] ${key}: ${problems[0]}; using the copy on the live site`);
       return data;
@@ -115,14 +132,14 @@ async function getPinned(key, source, want, fetchImpl) {
 }
 
 // Writes every logo in the pin whose file is missing or does not match its pinned hash. Returns the keys it fetched.
-async function ensureLogos({ pin = JSON.parse(fs.readFileSync(PIN, 'utf8')), outDir = OUT_DIR, fetchImpl = defaultFetch } = {}) {
+async function ensureLogos({ pin = JSON.parse(fs.readFileSync(PIN, 'utf8')), outDir = OUT_DIR, fetchImpl = defaultFetch, sleep = pause } = {}) {
   const fetched = [];
   for (const [key, want] of Object.entries(pin.files)) {
     const source = SOURCES[key];
     if (!source) throw new Error(`logos.json pins ${key}, which has no source in scripts/fetch-logos.js`);
     const out = target(source.file, outDir);
     if (fs.existsSync(out) && sha256(fs.readFileSync(out)) === want) continue;
-    const data = await getPinned(key, source, want, fetchImpl);
+    const data = await getPinned(key, source, want, fetchImpl, sleep);
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, data);
     fetched.push(key);
