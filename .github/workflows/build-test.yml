@@ -81,23 +81,37 @@ jobs:
         run: npm ci
 
       # The Angular unit-test builder runs Vitest in Playwright's Chromium, so
-      # this job needs the browser too. Same shape as the e2e job below: keyed
-      # on the Playwright version, guarded on the cache hit, and with the Node
-      # version in the key so the two legs never race for one reservation.
+      # this job needs the browser too. The cache holds only browsers, so its key
+      # carries just the Playwright version: every job, Node leg, shard and pull
+      # request restores one entry, and only main saves it, from this job's
+      # primary leg. Per-leg and per-PR copies filled the 10 GB cache limit.
       - name: Resolve Playwright version
         id: pw
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
 
-      - name: Cache Playwright browsers
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore Playwright Chromium
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: pw-cache
         with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}-chromium-unit-${{ matrix.node-version }}
+          path: |
+            ~/.cache/ms-playwright/chromium-*
+            ~/.cache/ms-playwright/chromium_headless_shell-*
+            ~/.cache/ms-playwright/ffmpeg-*
+          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}-chromium
 
       - name: Install Chromium for unit tests
         if: steps.pw-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium
+
+      - name: Save Playwright Chromium
+        if: github.ref == 'refs/heads/main' && matrix.node-version == '24.x' && steps.pw-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/ms-playwright/chromium-*
+            ~/.cache/ms-playwright/chromium_headless_shell-*
+            ~/.cache/ms-playwright/ffmpeg-*
+          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}-chromium
 
       # On a cache hit the binaries are restored but the apt packages
       # (`--with-deps`) are not persisted by actions/cache; this is the cheap
@@ -372,28 +386,50 @@ jobs:
         id: pw
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
 
-      - name: Cache Playwright browsers
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # Chromium is the entry the unit-tests job saves. Firefox and WebKit, only
+      # in the full matrix, have their own, saved by main's first shard.
+      - name: Restore Playwright Chromium
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: pw-cache
         with:
-          path: ~/.cache/ms-playwright
-          # Shard is part of the key so the two matrix legs never race to
-          # reserve the same cache entry (previously: "Unable to reserve
-          # cache ... another job may be creating this cache").
-          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}-${{ env.PW_BROWSERS }}-${{ matrix.shard }}
+          path: |
+            ~/.cache/ms-playwright/chromium-*
+            ~/.cache/ms-playwright/chromium_headless_shell-*
+            ~/.cache/ms-playwright/ffmpeg-*
+          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}-chromium
+
+      - name: Restore Playwright Firefox and WebKit
+        if: env.PLAYWRIGHT_FULL_MATRIX == '1'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: pw-cache-extra
+        with:
+          path: |
+            ~/.cache/ms-playwright/firefox-*
+            ~/.cache/ms-playwright/webkit-*
+          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}-firefox-webkit
 
       - name: Install Playwright browsers
-        if: steps.pw-cache.outputs.cache-hit != 'true'
+        id: pw-install
+        if: steps.pw-cache.outputs.cache-hit != 'true' || (env.PLAYWRIGHT_FULL_MATRIX == '1' && steps.pw-cache-extra.outputs.cache-hit != 'true')
         # $PW_BROWSERS via plain shell expansion, not ${{ env.PW_BROWSERS }}
         # template interpolation — the latter pastes the value into the
         # script text before the shell ever sees it (zizmor: template-injection).
         run: npx playwright install --with-deps $PW_BROWSERS
 
+      - name: Save Playwright Firefox and WebKit
+        if: github.ref == 'refs/heads/main' && matrix.shard == 1 && env.PLAYWRIGHT_FULL_MATRIX == '1' && steps.pw-cache-extra.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/ms-playwright/firefox-*
+            ~/.cache/ms-playwright/webkit-*
+          key: ${{ runner.os }}-playwright-${{ steps.pw.outputs.version }}-firefox-webkit
+
       # On a cache hit the binaries are restored but the apt packages
       # (`--with-deps`) are not persisted by actions/cache; this is the
       # cheap half of the install and takes ~10s rather than ~60s.
       - name: Install system dependencies
-        if: steps.pw-cache.outputs.cache-hit == 'true'
+        if: steps.pw-install.outcome == 'skipped'
         run: npx playwright install-deps $PW_BROWSERS
 
       - name: Download dist artifact

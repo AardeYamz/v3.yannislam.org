@@ -41,7 +41,7 @@ flowchart TB
 | `build` | Node 26.x | | `npm run build`, prerendering every route; uploads the output as an artifact |
 | `build-warnings-comment` | Same-repo, non-Dependabot PRs | `build` | Keeps the build step's warning/error lines in one sticky PR comment |
 | `lighthouse` | `mobile`, `desktop` | `build` | Lighthouse CI against the build artifact |
-| `e2e` | 2 shards, `fail-fast: false` | `build` | Playwright against the build artifact (browsers cached on `package-lock.json`). PRs run Chromium and a mobile (Pixel 7) context and skip `@external`; pushes to `main` and the Monday run add Firefox and WebKit |
+| `e2e` | 2 shards, `fail-fast: false` | `build` | Playwright against the build artifact (browsers cached on the Playwright version; only `main` saves them). PRs run Chromium and a mobile (Pixel 7) context and skip `@external`; pushes to `main` and the Monday run add Firefox and WebKit |
 
 A newer push to the same PR cancels the older run
 (`concurrency: cancel-in-progress`). Pushes to `main` are never cancelled.
