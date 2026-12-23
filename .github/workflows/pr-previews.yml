@@ -31,7 +31,7 @@ jobs:
     uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@6a007c2007e048b97d030609756cfb88cf2a7164 # v1.25.37
     with:
       runs-on: ubuntu-26.04
-      node-version: 24
+      node-version: 26
       install: npm ci --no-audit --no-fund --prefer-offline
       build: npm run build -- --base-href "/pull/{n}/"
       output: dist/v3.yannislam.org/browser

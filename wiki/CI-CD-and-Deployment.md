@@ -38,7 +38,7 @@ flowchart TB
 | Job | Runs on | Needs | What it does |
 |---|---|---|---|
 | `unit-tests` | Node 24.x and 26.x | | `npm ci`, then Vitest in Playwright Chromium with coverage; uploads to Codecov from the 24.x leg |
-| `build` | Node 24.x | | `npm run build`, prerendering every route; uploads the output as an artifact |
+| `build` | Node 26.x | | `npm run build`, prerendering every route; uploads the output as an artifact |
 | `build-warnings-comment` | Same-repo, non-Dependabot PRs | `build` | Keeps the build step's warning/error lines in one sticky PR comment |
 | `lighthouse` | `mobile`, `desktop` | `build` | Lighthouse CI against the build artifact |
 | `e2e` | 2 shards, `fail-fast: false` | `build` | Playwright against the build artifact (browsers cached on `package-lock.json`). PRs run Chromium and a mobile (Pixel 7) context and skip `@external`; pushes to `main` and the Monday run add Firefox and WebKit |
