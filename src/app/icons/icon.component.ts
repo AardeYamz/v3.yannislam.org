@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { svgMarkup } from './icon-registry';
 
@@ -32,19 +32,12 @@ import { svgMarkup } from './icon-registry';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconComponent {
-  // A signal rather than a plain field: under OnPush, writing a plain field
-  // from an @Input() setter only marks the view dirty when Angular's own
-  // compiled template-binding instruction is what triggered the write (the
-  // normal case for a real `[name]="..."` binding) -- a signal write marks
-  // it dirty regardless of how `name` was set.
-  readonly safeSvg = signal<SafeHtml>('');
+  private readonly sanitizer = inject(DomSanitizer);
 
-  constructor(private readonly sanitizer: DomSanitizer) { }
+  readonly name = input('');
 
   // The registry only ever holds this app's own hardcoded, developer-authored
   // SVG markup (never user input), so trusting it here is the same class of
   // safe bypass the Angular docs describe for known-static content.
-  @Input() set name(value: string) {
-    this.safeSvg.set(this.sanitizer.bypassSecurityTrustHtml(svgMarkup(value)));
-  }
+  readonly safeSvg = computed<SafeHtml>(() => this.sanitizer.bypassSecurityTrustHtml(svgMarkup(this.name())));
 }

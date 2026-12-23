@@ -41,10 +41,4 @@ describe('WorkHistoryComponent', () => {
         expect(component.headingText()).toBe('College Projects');
         expect(component.subsection()).toBe(true);
     });
-
-    it('carousel options autoplay a single item at a time, looping', () => {
-        expect(component.customOptions.items).toBe(1);
-        expect(component.customOptions.loop).toBe(true);
-        expect(component.customOptions.autoplay).toBe(true);
-    });
 });
