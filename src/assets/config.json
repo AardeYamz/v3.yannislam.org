@@ -561,10 +561,15 @@
         ]
       },
       "skills": [
-        "Java & SpringBoot",
-        "Azure Cloud & Kubernetes",
+        "Java, Spring Boot & JPA",
+        "JavaScript, TypeScript & Python",
         "Angular & React JS",
-        "CyberArk Conjur",
+        "Azure, OpenShift & Kubernetes",
+        "Docker, Terraform & Ansible",
+        "Jenkins, GitHub Actions & Azure DevOps",
+        "Maven, JFrog & SonarQube",
+        "Redis",
+        "CyberArk Conjur & Snyk",
         "GitHub Copilot & AI Tooling",
         "HTML & CSS",
         "Active Directory & ServiceNow"
