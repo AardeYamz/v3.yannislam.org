@@ -1,4 +1,4 @@
-import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 
@@ -9,11 +9,7 @@ export const RESUME_URL = 'https://resume.yannislam.org/resume.pdf';
   providedIn: 'root'
 })
 export class ResumeService {
-  private readonly isBrowser: boolean;
-
-  constructor(@Inject(PLATFORM_ID) platformId: object) {
-    this.isBrowser = isPlatformBrowser(platformId);
-  }
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   open(): void {
     // Only ever called from a click handler, so `window` always exists in
