@@ -12,7 +12,7 @@ describe('IconComponent', () => {
   });
 
   it('renders an inline <svg> for a known icon name', () => {
-    fixture.componentInstance.name = 'fa-sun';
+    fixture.componentRef.setInput('name', 'fa-sun');
     fixture.detectChanges();
 
     const svg = fixture.nativeElement.querySelector('svg');
@@ -21,20 +21,24 @@ describe('IconComponent', () => {
   });
 
   it('switches glyph when the name input changes', () => {
-    fixture.componentInstance.name = 'fa-sun';
+    fixture.componentRef.setInput('name', 'fa-sun');
     fixture.detectChanges();
-    const sunViewBox = fixture.nativeElement.querySelector('svg').getAttribute('viewBox');
+    const sunViewBox = fixture.nativeElement
+      .querySelector('svg')
+      .getAttribute('viewBox');
 
-    fixture.componentInstance.name = 'fa-github';
+    fixture.componentRef.setInput('name', 'fa-github');
     fixture.detectChanges();
-    const githubViewBox = fixture.nativeElement.querySelector('svg').getAttribute('viewBox');
+    const githubViewBox = fixture.nativeElement
+      .querySelector('svg')
+      .getAttribute('viewBox');
 
     expect(githubViewBox).not.toBe(sunViewBox);
   });
 
   it('renders nothing for an unknown icon name rather than throwing', () => {
     expect(() => {
-      fixture.componentInstance.name = 'fa-not-a-real-icon';
+      fixture.componentRef.setInput('name', 'fa-not-a-real-icon');
       fixture.detectChanges();
     }).not.toThrow();
 

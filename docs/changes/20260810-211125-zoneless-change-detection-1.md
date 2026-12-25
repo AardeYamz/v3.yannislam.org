@@ -52,7 +52,9 @@ Every place named in the task as a candidate for a missing explicit trigger,
 and what was found:
 
 ### `loading-screen.component.ts`
+
 Two animejs callbacks mutate component state:
+
 - `playIntro()`'s `onComplete` calls `playBreathe()`, which only assigns a
   private field (`this.breathe`) never read by the template — no CD needed.
 - `playOutro()`'s `onComplete` sets `this.hidden = true` (gates
@@ -62,6 +64,7 @@ Two animejs callbacks mutate component state:
   inside any animejs callback in this file — no gap found, no change made.
 
 ### `floating-logos.component.ts`
+
 - The `effect()` that reshuffles logo colors on theme change already calls
   `this.cdr.markForCheck()` after `reshuffleColors()` mutates `logo.variant`
   in place (read by `[src]` in the template) — verified complete, no change.
@@ -71,6 +74,7 @@ Two animejs callbacks mutate component state:
   or not. Confirmed still true; left alone.
 
 ### `header.component.ts`
+
 `@HostListener('window:scroll')` sets `this.pageYPosition`, read by the
 template (`[class.nav-shadow]`, and indirectly via the `logoRotationDeg`
 getter bound to `[style.transform]`). Checked whether this still triggers CD
@@ -86,6 +90,7 @@ needed, and the interactive verification below confirms the nav-shadow class
 and logo rotation both update live on scroll.
 
 ### AOS directive (`src/app/directives/aos/aos.directive.ts`)
+
 Its `IntersectionObserver` callback does
 `element.classList.toggle('aos-animate', entry.isIntersecting)` directly on
 the native element — not through an Angular `[class.x]` binding — so, like
@@ -96,6 +101,7 @@ pattern — an `Image` `onload`/`onerror` callback writing straight to
 `el.nativeElement.style.backgroundImage` — for the same reason.)
 
 ### `ngx-owl-carousel-o` / `ngx-typed-js`
+
 - **`ngx-typed-js`** (`2.1.1`): its Angular wrapper component has no
   `NgZone` dependency at all (confirmed by grepping the built package for
   `NgZone`/`zone.run` — no hits) and its template is just a static
@@ -107,13 +113,13 @@ pattern — an `Image` `onload`/`onerror` callback writing straight to
   `EventEmitter` outputs either, so there's no Angular-tracked state
   involved anywhere in this integration.
 - **`ngx-owl-carousel-o`** (`22.0.0`, the Angular-22-targeted release): it
-  *does* use `NgZone` internally (`AutoplayService` wraps its autoplay
+  _does_ use `NgZone` internally (`AutoplayService` wraps its autoplay
   timer in `ngZone.runOutsideAngular(() => setTimeout(() => ngZone.run(...)))`),
   and separately its `CarouselComponent` already calls
   `this.changeDetectorRef.markForCheck()` explicitly whenever the carousel's
-  view-state observable emits, with an in-source comment: *"despite the fact
+  view-state observable emits, with an in-source comment: _"despite the fact
   we have signals here, they work with some delay, so we need to trigger
-  change detection manually"* — i.e. this library's own authors already
+  change detection manually"_ — i.e. this library's own authors already
   hardened it against exactly the kind of gap this migration is auditing
   for, independent of whether the host app provides zone.js. See "Known
   issue" below, though: this component's autoplay was found to be broken —
@@ -122,6 +128,7 @@ pattern — an `Image` `onload`/`onerror` callback writing straight to
   something this PR introduced or needs to fix.
 
 ### `contact.component.ts`
+
 No reactive form (`FormControl`/`FormGroup`) anywhere in this component —
 just a template-bound `(click)` handler on a `mailto:` link, which goes
 through Angular's own event pipeline exactly like the header's
@@ -141,7 +148,7 @@ guard against. Root-caused via instrumentation added temporarily to the
 installed `ngx-owl-carousel-o` package (not part of this diff) plus an A/B
 comparison:
 
-- The autoplay timer *does* fire and *does* call `carouselService.next()`
+- The autoplay timer _does_ fire and _does_ call `carouselService.next()`
   (confirmed via console tracing) in both the zoneless build and a control
   build with `zone.js` restored.
 - Tracing further into `CarouselService.to()` (the method `next()` calls)
@@ -187,7 +194,7 @@ place).
   returns nothing, and `index.html` loads a single `main-*.js` module with
   no separate polyfills bundle (there used to be one).
 - **`ng test --watch=false`**: not runnable out-of-the-box in this sandbox
-  for two *pre-existing, unrelated* reasons — confirmed pre-existing by
+  for two _pre-existing, unrelated_ reasons — confirmed pre-existing by
   reproducing both on unmodified `origin/main`: (1) the karma target's
   `stylePreprocessorOptions.includePaths` isn't set (only the `build`
   target has it), so `bootstrap-custom.scss`'s relative `@import`s fail to
@@ -213,8 +220,8 @@ place).
   unrelated to this migration. What was checked:
   - Loading-screen: overlay is `visibility: visible` on first paint, then
     transitions to `visibility: hidden` within 8s (intro + `MIN_DISPLAY_MS`
-    + outro) — confirms `playOutro()`'s `markForCheck()` still fires the
-    view update with zone.js gone.
+    - outro) — confirms `playOutro()`'s `markForCheck()` still fires the
+      view update with zone.js gone.
   - Banner: `h3.typing`'s `textContent` changes between two reads 1.5s
     apart — confirms `ngx-typed-js`'s direct-DOM typing effect keeps
     running (it was never CD-dependent, so this is a sanity check that

@@ -65,3 +65,12 @@ Two open items in [`docs/todo/code-review-optimization.md`](../todo/code-review-
   [`docs/todo/desktop-performance.md`](../todo/desktop-performance.md).
 - `@angular/animations` (`fade-stagger.animation.ts`) remains the one
   deprecated package left in the bundle (code-review #12).
+
+## Superseded by the changes on `main`
+
+Before this branch merged, [#492](https://github.com/AardeYamz/v3.yannislam.org/pull/492)
+removed `ngx-owl-carousel-o` on `main`. Merging `main` took its version of the
+work-history component, specs and e2e test, so the scroll-snap strip,
+`linkHref()` and the `reverse` class described above are not in the code: only
+the first image of an entry is shown, and `firstLink()` normalises `link`.
+The `docs/todo/` files linked above no longer exist.

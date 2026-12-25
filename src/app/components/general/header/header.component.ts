@@ -1,4 +1,15 @@
-import { Component, ChangeDetectionStrategy, AfterViewInit, OnDestroy, Injector, afterNextRender, computed, signal, PLATFORM_ID, inject } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  AfterViewInit,
+  OnDestroy,
+  Injector,
+  afterNextRender,
+  computed,
+  signal,
+  PLATFORM_ID,
+  inject,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { Subscription, filter } from 'rxjs';
@@ -11,15 +22,13 @@ import { SiteConfigService } from 'src/app/services/site-config/site-config.serv
 import { MenuItem } from 'src/app/services/site-config/site-config.model';
 import { ThemeService } from 'src/app/services/theme/theme.service';
 
-
 @Component({
-    selector: 'app-header',
-    templateUrl: './header.component.html',
-    styleUrls: ['./header.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, IconComponent, FadeStaggerDirective],
+  selector: 'app-header',
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, IconComponent, FadeStaggerDirective],
 })
-
 export class HeaderComponent implements AfterViewInit, OnDestroy {
   private router = inject(Router);
   analyticsService = inject(AnalyticsService);
@@ -27,7 +36,6 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
   private resumeService = inject(ResumeService);
   private scrollService = inject(ScrollService);
   private injector = inject(Injector);
-
 
   // A signal rather than a plain property: scroll() flips this back to
   // false inside an async router.navigate().then() callback (when
@@ -58,9 +66,10 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     // there. Scale the distance-per-turn down to whatever's actually
     // scrollable so short pages still land on a full turn by the bottom.
     const maxScroll = this.scrollService.maxScroll();
-    const rotationDistance = maxScroll > 0
-      ? Math.min(HeaderComponent.LOGO_ROTATION_SCROLL_PX, maxScroll)
-      : HeaderComponent.LOGO_ROTATION_SCROLL_PX;
+    const rotationDistance =
+      maxScroll > 0
+        ? Math.min(HeaderComponent.LOGO_ROTATION_SCROLL_PX, maxScroll)
+        : HeaderComponent.LOGO_ROTATION_SCROLL_PX;
     const progress = Math.min(this.scrollService.y() / rotationDistance, 1);
     return progress * 360;
   });
@@ -110,7 +119,11 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     // macrotask delay that happened to work out in testing.
     this.routerSubscription = this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe(() => afterNextRender(() => this.setupSectionObserver(), { injector: this.injector }));
+      .subscribe(() =>
+        afterNextRender(() => this.setupSectionObserver(), {
+          injector: this.injector,
+        }),
+      );
   }
 
   ngOnDestroy() {
@@ -141,7 +154,9 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     // than hardcoding it keeps the band correctly placed at the
     // 120px/140px nav heights the large-viewport breakpoints use (see
     // styles.scss), not just the base 100px bar.
-    const navHeight = document.querySelector('nav.on-top')?.getBoundingClientRect().height ?? 100;
+    const navHeight =
+      document.querySelector('nav.on-top')?.getBoundingClientRect().height ??
+      100;
 
     // A section taller than the band (workhistory/volunteering both are)
     // can still be intersecting when the *next* section enters the band,
@@ -154,19 +169,24 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     // dropping the section that actually left, and reducing over only the
     // batch could hand the win to whichever section happened to fire last
     // rather than whichever is actually topmost.
-    this.sectionObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          this.visibleSections.add(entry.target.id);
-        } else {
-          this.visibleSections.delete(entry.target.id);
-        }
-      });
-      // `sections` is already in document order, so the first one that's
-      // still visible is the topmost.
-      const topmost = sections.find((section) => this.visibleSections.has(section.id));
-      this.activeSection.set(topmost?.id ?? '');
-    }, { rootMargin: `-${navHeight + 10}px 0px -55% 0px`, threshold: 0 });
+    this.sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            this.visibleSections.add(entry.target.id);
+          } else {
+            this.visibleSections.delete(entry.target.id);
+          }
+        });
+        // `sections` is already in document order, so the first one that's
+        // still visible is the topmost.
+        const topmost = sections.find((section) =>
+          this.visibleSections.has(section.id),
+        );
+        this.activeSection.set(topmost?.id ?? '');
+      },
+      { rootMargin: `-${navHeight + 10}px 0px -55% 0px`, threshold: 0 },
+    );
 
     sections.forEach((section) => this.sectionObserver!.observe(section));
   }
@@ -195,7 +215,9 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
     } else if (attemptsLeft > 0) {
-      requestAnimationFrame(() => this.scrollToElementWhenReady(el, attemptsLeft - 1));
+      requestAnimationFrame(() =>
+        this.scrollToElementWhenReady(el, attemptsLeft - 1),
+      );
     }
   }
 
@@ -221,7 +243,11 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     // in the template (duplicated between the desktop and mobile menus,
     // and firing for a background click on the <li> that never actually
     // hit the link too). Folding it in here means one handler, one place.
-    this.analyticsService.sendAnalyticEvent('click_nav', 'menu', menuItem?.navTitle ?? '');
+    this.analyticsService.sendAnalyticEvent(
+      'click_nav',
+      'menu',
+      menuItem?.navTitle ?? '',
+    );
     if (menuItem?.scrollSection) {
       this.scroll(menuItem.scrollSection);
     } else if (menuItem?.siteLocation) {
@@ -232,16 +258,22 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
 
   toggleTheme() {
     this.themeService.cycle();
-    this.analyticsService.sendAnalyticEvent('theme_toggle', 'header', this.themeService.mode());
+    this.analyticsService.sendAnalyticEvent(
+      'theme_toggle',
+      'header',
+      this.themeService.mode(),
+    );
   }
 
   themeAriaLabel(): string {
     const mode = this.themeService.mode();
-    return this.ui.themeToggleAriaLabel.replace('{mode}', this.ui.themeModes[mode]);
+    return this.ui.themeToggleAriaLabel.replace(
+      '{mode}',
+      this.ui.themeModes[mode],
+    );
   }
 
   downloadResume() {
     this.resumeService.open();
   }
-
 }

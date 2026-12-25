@@ -4,17 +4,20 @@ import { SiteConfigService } from 'src/app/services/site-config/site-config.serv
 import { AosDirective } from '../../../directives/aos/aos.directive';
 
 @Component({
-    selector: 'app-about',
-    templateUrl: './about.component.html',
-    styleUrls: ['./about.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [AosDirective]
+  selector: 'app-about',
+  templateUrl: './about.component.html',
+  styleUrls: ['./about.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [AosDirective],
 })
 export class AboutComponent {
   analyticsService = inject(AnalyticsService);
   configService = inject(SiteConfigService);
 
-
-  get data() { return this.configService.data; }
-  get ui() { return this.configService.ui.about; }
+  get data() {
+    return this.configService.data;
+  }
+  get ui() {
+    return this.configService.ui.about;
+  }
 }

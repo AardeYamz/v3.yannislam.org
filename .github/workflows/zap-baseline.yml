@@ -5,7 +5,7 @@ name: ZAP baseline
 # zap-baseline.yml). Nothing is attacked: the baseline scan only crawls and reads responses.
 on:
   schedule:
-    - cron: '41 7 * * 1' # Mondays 7:41 AM Eastern
+    - cron: "41 7 * * 1" # Mondays 7:41 AM Eastern
       timezone: America/New_York
   workflow_dispatch:
 
@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: read
       issues: write # the report issue
-    uses: AardeYamz/infra-workflows/.github/workflows/zap-baseline.yml@c99cdbb8e9c43c0b5c3030d56dac72f0f99b401e # v1.26.0
+    uses: AardeYamz/infra-workflows/.github/workflows/zap-baseline.yml@a1f841a0b54236920d9603a81c27bfcd70422341 # v1.26.3
     with:
       target: https://www.yannislam.org
       rules-file: .zap/rules.tsv

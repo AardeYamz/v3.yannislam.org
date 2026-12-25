@@ -9,8 +9,7 @@ breakpoint, see `docs/changes/20260728-151017-logo-svg-dark-mode.md`'s "Breakpoi
 widening" section) was a plain `<div>` with a click handler:
 
 ```html
-<div [class.animate]='responsiveMenuVisible' (click)='responsiveMenuVisible = !responsiveMenuVisible'
-class="hamburger-menu"></div>
+<div [class.animate]="responsiveMenuVisible" (click)="responsiveMenuVisible = !responsiveMenuVisible" class="hamburger-menu"></div>
 ```
 
 Compared to the theme-toggle `<button>` right next to it in the same
@@ -38,9 +37,7 @@ button's own background as the middle bar, `::before`/`::after` as the
 top/bottom bars) applies cleanly to a `<button>` with no restructuring:
 
 ```html
-<button type="button" [class.animate]='responsiveMenuVisible' (click)='responsiveMenuVisible = !responsiveMenuVisible'
-class="hamburger-menu" [attr.aria-expanded]="responsiveMenuVisible" aria-label="Toggle menu"
-aria-controls="mobile-menu"></button>
+<button type="button" [class.animate]="responsiveMenuVisible" (click)="responsiveMenuVisible = !responsiveMenuVisible" class="hamburger-menu" [attr.aria-expanded]="responsiveMenuVisible" aria-label="Toggle menu" aria-controls="mobile-menu"></button>
 ```
 
 - `[attr.aria-expanded]="responsiveMenuVisible"` — mirrors the component's
@@ -52,7 +49,7 @@ aria-controls="mobile-menu"></button>
   purpose doesn't change with state.
 - `aria-controls="mobile-menu"` — points at a new `id="mobile-menu"` added
   to the `<aside>` drawer panel it opens/closes (the `<aside
-  [class.aside-show]='responsiveMenuVisible'>` further down the same
+[class.aside-show]='responsiveMenuVisible'>` further down the same
   template), which didn't have an `id` before.
 
 ### CSS: resetting native button chrome
@@ -65,18 +62,18 @@ no visible button shape:
 
 ```scss
 .hamburger-menu {
-    display: block;
-    position: relative;
-    background: $Orange;
-    border: none;
-    padding: 0;
-    margin: 0;
-    font: inherit;
-    appearance: none;
-    -webkit-appearance: none;
-    cursor: pointer;
-    transition: all 0ms 300ms;
-    // ...existing :before/:after bar rules and &.animate state, unchanged
+  display: block;
+  position: relative;
+  background: $Orange;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: all 0ms 300ms;
+  // ...existing :before/:after bar rules and &.animate state, unchanged
 }
 ```
 
