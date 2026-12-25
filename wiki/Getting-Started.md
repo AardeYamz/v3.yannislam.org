@@ -22,7 +22,7 @@ Verify a change with `npm test`, `npm run build` and `npm run test:e2e`.
 
 **Framework:** Angular 22 (standalone components, signals, zoneless change detection, client hydration, service worker), `@angular/ssr` prerendering every route, TypeScript 6 in strict mode.
 
-**UI:** Bootstrap 5 and ng-bootstrap, Material Design 3 colour roles from the shared yl-theme tokens, inline SVG icons, ngx-owl-carousel-o, anime.js 4 for the boot-time logo animation. Hand-written: typewriter banner, falling-logo loop, `AosDirective` scroll reveal, hover link previews, `LogoFallbackDirective`.
+**UI:** Bootstrap 5 and ng-bootstrap, Material Design 3 colour roles from the shared yl-theme tokens, inline SVG icons, anime.js 4 for the boot-time logo animation. Hand-written: typewriter banner, falling-logo loop, `AosDirective` scroll reveal, hover link previews, `LogoFallbackDirective`.
 
 **Analytics:** Google Analytics 4 via `gtag.js` (custom events only, from `AnalyticsService`), plus Vercel Web Analytics and Speed Insights.
 
