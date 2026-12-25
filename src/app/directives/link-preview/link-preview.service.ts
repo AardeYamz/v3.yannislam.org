@@ -1,6 +1,11 @@
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { blocksFraming, domainFromUrl, isPreviewableUrl, LinkPreviewData } from './link-preview-card';
+import {
+  blocksFraming,
+  domainFromUrl,
+  isPreviewableUrl,
+  LinkPreviewData,
+} from './link-preview-card';
 import { svgMarkup } from 'src/app/icons/icon-registry';
 
 const VISIBLE_CLASS = 'link-preview-card--visible';
@@ -121,7 +126,10 @@ export class LinkPreviewService {
       return;
     }
 
-    this.hoverIntentTimer = setTimeout(() => this.attemptIframe(data.url), HOVER_INTENT_MS);
+    this.hoverIntentTimer = setTimeout(
+      () => this.attemptIframe(data.url),
+      HOVER_INTENT_MS,
+    );
   }
 
   hide(): void {
@@ -232,7 +240,10 @@ export class LinkPreviewService {
     // The card's own position goes stale the moment the page scrolls (it's
     // `position: fixed` relative to the viewport, computed once on show from
     // the trigger's rect) - just hide it rather than tracking scroll deltas.
-    window.addEventListener('scroll', () => this.hide(), { passive: true, capture: true });
+    window.addEventListener('scroll', () => this.hide(), {
+      passive: true,
+      capture: true,
+    });
 
     this.card = card;
     return card;
@@ -250,7 +261,10 @@ export class LinkPreviewService {
     const maxLeft = window.innerWidth - cardRect.width - VIEWPORT_MARGIN;
     const left = Math.max(
       VIEWPORT_MARGIN,
-      Math.min(hostRect.left + hostRect.width / 2 - cardRect.width / 2, maxLeft)
+      Math.min(
+        hostRect.left + hostRect.width / 2 - cardRect.width / 2,
+        maxLeft,
+      ),
     );
 
     card.style.top = `${top}px`;

@@ -14,121 +14,123 @@ $frame-height: 175px;
 // actually rendered inside an iframe rather than being blocked (see the
 // service's attemptIframe()), with a live scaled-down preview above it.
 .link-preview-card {
-    position: fixed;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  max-width: 280px;
+  border-radius: 6px;
+  background-color: $SurfaceContainer;
+  border: 1px solid $Outline;
+  box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+  font-family: $MainFont;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &__caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+
+    > i {
+      flex: 0 0 auto;
+      font-size: 20px;
+      color: $Primary;
+
+      svg {
+        width: 1em;
+        height: 1em;
+        display: block;
+      }
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__title {
+    color: $OnSurface;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__domain {
+    color: $OnSurfaceVariant;
+    font-size: 11px;
+    font-family: $CodeFont;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // Hidden until a live preview actually loads - see &--iframe below.
+  &__frame-wrap {
+    display: none;
+    width: $frame-width;
+    height: $frame-height;
+    overflow: hidden;
+    position: relative;
+    background-color: $SurfaceContainerHigh;
+  }
+
+  &__frame {
+    position: absolute;
     top: 0;
     left: 0;
-    z-index: 10000;
-    max-width: 280px;
-    border-radius: 6px;
-    background-color: $SurfaceContainer;
-    border: 1px solid $Outline;
-    box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
-    font-family: $MainFont;
-    pointer-events: none;
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    border: 0;
+    transform-origin: top left;
+  }
 
-    &--visible {
-        opacity: 1;
-        transform: translateY(0);
+  // Hidden unless the trigger supplies a screenshot - see &--image below.
+  &__image {
+    display: none;
+    width: $frame-width;
+    height: $frame-height;
+    object-fit: cover;
+    object-position: top;
+    background-color: $SurfaceContainerHigh;
+  }
+
+  &--iframe .link-preview-card__frame-wrap,
+  &--image .link-preview-card__image {
+    display: block;
+  }
+
+  &--iframe,
+  &--image {
+    width: $frame-width;
+    // The 1px border would otherwise squeeze the preview by 2px.
+    box-sizing: content-box;
+
+    // The caption becomes a compact footer under the preview
+    // instead of the card's only content.
+    .link-preview-card__caption {
+      padding: 8px 10px;
+
+      > i {
+        font-size: 14px;
+      }
     }
 
-    &__caption {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 14px;
-
-        > i {
-            flex: 0 0 auto;
-            font-size: 20px;
-            color: $Primary;
-
-            svg {
-                width: 1em;
-                height: 1em;
-                display: block;
-            }
-        }
+    .link-preview-card__title {
+      font-size: 12px;
     }
-
-    &__text {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-    }
-
-    &__title {
-        color: $OnSurface;
-        font-size: 13px;
-        font-weight: 600;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    &__domain {
-        color: $OnSurfaceVariant;
-        font-size: 11px;
-        font-family: $CodeFont;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    // Hidden until a live preview actually loads - see &--iframe below.
-    &__frame-wrap {
-        display: none;
-        width: $frame-width;
-        height: $frame-height;
-        overflow: hidden;
-        position: relative;
-        background-color: $SurfaceContainerHigh;
-    }
-
-    &__frame {
-        position: absolute;
-        top: 0;
-        left: 0;
-        border: 0;
-        transform-origin: top left;
-    }
-
-    // Hidden unless the trigger supplies a screenshot - see &--image below.
-    &__image {
-        display: none;
-        width: $frame-width;
-        height: $frame-height;
-        object-fit: cover;
-        object-position: top;
-        background-color: $SurfaceContainerHigh;
-    }
-
-    &--iframe .link-preview-card__frame-wrap,
-    &--image .link-preview-card__image {
-        display: block;
-    }
-
-    &--iframe,
-    &--image {
-        width: $frame-width;
-        // The 1px border would otherwise squeeze the preview by 2px.
-        box-sizing: content-box;
-
-        // The caption becomes a compact footer under the preview
-        // instead of the card's only content.
-        .link-preview-card__caption {
-            padding: 8px 10px;
-
-            > i {
-                font-size: 14px;
-            }
-        }
-
-        .link-preview-card__title {
-            font-size: 12px;
-        }
-    }
+  }
 }

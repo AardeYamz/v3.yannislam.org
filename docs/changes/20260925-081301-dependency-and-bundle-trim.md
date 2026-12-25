@@ -26,7 +26,7 @@ the site actually uses.
   `fa-xxx` strings already used throughout the app (`config.json`'s `icon`
   fields, `ICON_BY_DOMAIN` in `link-preview-card.ts`), so nothing that
   already stored an icon name needed to change format — only the "fab "/"fas
-  " *style*-prefix concatenation some call sites did went away, since an
+  " _style_-prefix concatenation some call sites did went away, since an
   inline SVG doesn't need to know which icon family it came from.
 - `icon.component.ts` — a small standalone `<app-icon [name]="...">`
   component. `safeSvg` is a `signal<SafeHtml>`, not a plain field: writing
@@ -61,18 +61,18 @@ like any other tag.
 
 ### Before / after (production build)
 
-| | Before (`main`) | After | Change |
-| --- | --- | --- | --- |
-| `styles.css` | 213,548 B | 122,735 B | **−90,813 B (−42.5%)** |
-| `fa-solid-900.woff2` | 119,488 B | *(removed)* | −119,488 B |
-| `fa-brands-400.woff2` | 115,420 B | *(removed)* | −115,420 B |
-| **Total** | | | **≈ −325.7 KB** |
+|                       | Before (`main`) | After       | Change                 |
+| --------------------- | --------------- | ----------- | ---------------------- |
+| `styles.css`          | 213,548 B       | 122,735 B   | **−90,813 B (−42.5%)** |
+| `fa-solid-900.woff2`  | 119,488 B       | _(removed)_ | −119,488 B             |
+| `fa-brands-400.woff2` | 115,420 B       | _(removed)_ | −115,420 B             |
+| **Total**             |                 |             | **≈ −325.7 KB**        |
 
 Close to `desktop-performance.md`'s "~350 KB" estimate for this exact
 change. The two webfont files were `assetGroup`-cached (lazy, not
 render-blocking), so this isn't 325 KB off the critical path specifically —
 but it's 325 KB fewer bytes in the deploy and download graph either way,
-and `styles.css` *is* render-blocking.
+and `styles.css` _is_ render-blocking.
 
 ### Verified in a browser
 

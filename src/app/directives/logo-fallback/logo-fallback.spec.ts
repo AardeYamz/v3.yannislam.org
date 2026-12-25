@@ -3,15 +3,20 @@ import { buildFallbackLogoDataUri } from './logo-fallback';
 const PREFIX = 'data:image/svg+xml;charset=utf-8,';
 
 /** The data URI is percent-encoded, so assertions read the decoded document. */
-const svgOf = (uri: string): string => decodeURIComponent(uri.slice(PREFIX.length));
+const svgOf = (uri: string): string =>
+  decodeURIComponent(uri.slice(PREFIX.length));
 
 describe('buildFallbackLogoDataUri', () => {
   it('renders the full organization name as the logo text', () => {
-    expect(svgOf(buildFallbackLogoDataUri('Voya Financial'))).toContain('>Voya Financial<');
+    expect(svgOf(buildFallbackLogoDataUri('Voya Financial'))).toContain(
+      '>Voya Financial<',
+    );
   });
 
   it('word-wraps long names across multiple lines instead of overflowing', () => {
-    const svg = svgOf(buildFallbackLogoDataUri('Chinese Baptist Church of Greater Boston'));
+    const svg = svgOf(
+      buildFallbackLogoDataUri('Chinese Baptist Church of Greater Boston'),
+    );
     expect(svg).toContain('>Chinese Baptist<');
     expect(svg).toContain('>Church of Greater<');
     expect(svg).toContain('>Boston<');
@@ -23,13 +28,21 @@ describe('buildFallbackLogoDataUri', () => {
   });
 
   it('escapes XML-significant characters in the name', () => {
-    expect(svgOf(buildFallbackLogoDataUri("Ben & Jerry's"))).toContain('Ben &amp; Jerry&apos;s');
-    expect(svgOf(buildFallbackLogoDataUri('A "quoted" name'))).toContain('A &quot;quoted&quot; name');
-    expect(svgOf(buildFallbackLogoDataUri('1 < 2 > 0'))).toContain('1 &lt; 2 &gt; 0');
+    expect(svgOf(buildFallbackLogoDataUri("Ben & Jerry's"))).toContain(
+      'Ben &amp; Jerry&apos;s',
+    );
+    expect(svgOf(buildFallbackLogoDataUri('A "quoted" name'))).toContain(
+      'A &quot;quoted&quot; name',
+    );
+    expect(svgOf(buildFallbackLogoDataUri('1 < 2 > 0'))).toContain(
+      '1 &lt; 2 &gt; 0',
+    );
   });
 
   it('has no background rect (transparent, not a box)', () => {
-    expect(svgOf(buildFallbackLogoDataUri('Example Org'))).not.toContain('<rect');
+    expect(svgOf(buildFallbackLogoDataUri('Example Org'))).not.toContain(
+      '<rect',
+    );
   });
 
   it('keeps a "#" in the name inside the SVG instead of truncating the URI', () => {

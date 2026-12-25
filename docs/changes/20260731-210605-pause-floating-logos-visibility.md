@@ -25,7 +25,7 @@ out into `startLoop()` / `stopLoop()` so both the initial start and the
 visibility-driven resume/pause share one implementation:
 
 - `startLoop()` anchors its local `start` timestamp as `performance.now() -
-  this.elapsedS * 1000` rather than always `performance.now()`. Since
+this.elapsedS * 1000` rather than always `performance.now()`. Since
   `render()` computes each logo's position from `now - start`, this means a
   resume continues from `this.elapsedS` (the elapsed time already
   accumulated before the pause) instead of resetting to 0 — logos pick up
@@ -67,5 +67,5 @@ the existing `resize` cleanup.
     between the last pre-hide position and the first post-resume position.
   - Checked the browser console throughout: no JS errors or warnings
     attributable to this change (only pre-existing `net::ERR_TUNNEL_
-    CONNECTION_FAILED` messages from external resources blocked by this
+CONNECTION_FAILED` messages from external resources blocked by this
     sandbox's network proxy, unrelated to the component).

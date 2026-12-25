@@ -8,17 +8,23 @@ import { WorkHistoryComponent } from '../workhistory/workhistory.component';
 import { ProjectsConfig } from 'src/app/services/site-config/site-config.model';
 
 @Component({
-    selector: 'app-projects',
-    standalone: true,
-    imports: [RouterModule, AosDirective, ProjectLinksComponent, WorkHistoryComponent],
-    templateUrl: './projects.component.html',
-    styleUrls: ['./projects.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-projects',
+  standalone: true,
+  imports: [
+    RouterModule,
+    AosDirective,
+    ProjectLinksComponent,
+    WorkHistoryComponent,
+  ],
+  templateUrl: './projects.component.html',
+  styleUrls: ['./projects.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsComponent {
   private configService = inject(SiteConfigService);
 
   projects: ProjectsConfig = this.configService.projects;
-  get ui() { return this.configService.ui.projects; }
+  get ui() {
+    return this.configService.ui.projects;
+  }
 }
-

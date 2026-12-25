@@ -14,19 +14,24 @@ test.describe('footer', () => {
     await gotoAndSettle(page, '/');
   });
 
-  test(`renders one side-bar link per contact in config (${contacts.length})`, async ({ page }) => {
+  test(`renders one side-bar link per contact in config (${contacts.length})`, async ({
+    page,
+  }) => {
     const links = page.locator('.footer-left-bar li a');
     await expect(links).toHaveCount(contacts.length);
 
     for (const contact of contacts) {
-      await expect(page.locator(`.footer-left-bar a[href="${contact.url}"]`)).toHaveCount(1);
+      await expect(
+        page.locator(`.footer-left-bar a[href="${contact.url}"]`),
+      ).toHaveCount(1);
     }
   });
 
   test('every social link opens in a new tab', async ({ page }) => {
     for (const social of socials) {
-      await expect(page.locator(`.footer-left-bar a[href="${social.url}"]`))
-        .toHaveAttribute('target', '_blank');
+      await expect(
+        page.locator(`.footer-left-bar a[href="${social.url}"]`),
+      ).toHaveAttribute('target', '_blank');
     }
   });
 
@@ -41,7 +46,9 @@ test.describe('footer', () => {
     expect(email.url).toMatch(/^mailto:/);
   });
 
-  test('the repo, built-with and design-credit links are rel-hardened', async ({ page }) => {
+  test('the repo, built-with and design-credit links are rel-hardened', async ({
+    page,
+  }) => {
     const creditUrls = [
       footer.repo.url,
       footer.builtWith.url,
@@ -56,7 +63,9 @@ test.describe('footer', () => {
     }
   });
 
-  test('the credits line shows the repo text and the current year', async ({ page }) => {
+  test('the credits line shows the repo text and the current year', async ({
+    page,
+  }) => {
     const credits = page.locator('.footer-credits');
     await expect(credits).toContainText(footer.repo.text);
     await expect(credits).toContainText(String(new Date().getFullYear()));
@@ -86,7 +95,10 @@ test.describe('@external outbound links', () => {
     test(`${url} is reachable`, async ({ request }) => {
       // Some hosts (LinkedIn, Instagram) reject HEAD or bot-ish clients
       // outright; only a hard 404/410 means the link itself is dead.
-      const response = await request.get(url, { failOnStatusCode: false, timeout: 20_000 });
+      const response = await request.get(url, {
+        failOnStatusCode: false,
+        timeout: 20_000,
+      });
       expect([404, 410]).not.toContain(response.status());
     });
   }

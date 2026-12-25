@@ -35,6 +35,7 @@ The `description` arrays also needed a real content cleanup, not just a shape fi
 `SiteConfigService` (`src/app/services/site-config/site-config.service.ts`) gained a `readonly projects: any = this.data.projects;` accessor, following the same single-point-of-config-access pattern already used for `menu`, `experiences`, and `contacts`.
 
 A new `siteMenu` entry was added:
+
 ```json
 {
   "navID": 5,
@@ -45,6 +46,7 @@ A new `siteMenu` entry was added:
   "siteLocation": "/projects"
 }
 ```
+
 An empty `scrollSection` (rather than a same-page anchor) is what tells the header to route instead of scroll — see below.
 
 ## Component: `WorkHistoryComponent` reused, no new card/grid component
@@ -52,16 +54,7 @@ An empty `scrollSection` (rather than a same-page anchor) is what tells the head
 `ProjectsComponent` (`src/app/components/home/projects/`) is a thin page wrapper — same shape as `HomeComponent` (declared, non-standalone, inside `HomeModule`, reads its data via `SiteConfigService`) — that renders a master "05. What have I built?" heading (the site's usual hand-rolled `.section`/`.section-box`/`.section-title` markup, matching the About/Education convention, bound to `projects.sectionId`/`.navNumber`/`.headingText`), followed by the "5.1. College Projects" subsection via `WorkHistoryComponent`, then a centered CTA button linking to a separate `/projects/highschool` route rather than rendering High School Projects inline:
 
 ```html
-<app-workhistory
-  [subsection]="true"
-  [experienceList]="projects.college.list"
-  [sectionId]="projects.college.sectionId"
-  [navNumber]="projects.college.navNumber"
-  [headingText]="projects.college.headingText">
-</app-workhistory>
-<a [routerLink]="['/projects', 'highschool']" class="main-btn text-capitalize">
-  View {{projects.highschool.headingText}}
-</a>
+<app-workhistory [subsection]="true" [experienceList]="projects.college.list" [sectionId]="projects.college.sectionId" [navNumber]="projects.college.navNumber" [headingText]="projects.college.headingText"> </app-workhistory> <a [routerLink]="['/projects', 'highschool']" class="main-btn text-capitalize"> View {{projects.highschool.headingText}} </a>
 ```
 
 `ProjectsHighschoolComponent` (`src/app/components/home/projects-highschool/`) is the same pattern one level down: a "← Back to Projects" link (`routerLink="/projects"`) followed by the "5.2. High School Projects" subsection via the same `WorkHistoryComponent`. High School Projects is only reachable by clicking through — it isn't rendered on `/projects` at all, and isn't in the nav.
@@ -69,6 +62,7 @@ An empty `scrollSection` (rather than a same-page anchor) is what tells the head
 Both `ProjectsComponent` and `ProjectsHighschoolComponent` were declared inside `HomeModule` (not made standalone) specifically so they could use `<app-workhistory>` without needing to export it across a module boundary — `WorkHistoryComponent` is declared but not exported from `HomeModule`, and every existing consumer (`HomeComponent`) lives in the same module for the same reason. `RouterModule` had to be added to `HomeModule`'s `imports` too — it previously only reached the app via `GeneralModule` (for the header's nav), and neither `routerLink` here nor the CTA/back links would resolve without it.
 
 Two small, additive changes were made to `WorkHistoryComponent` itself, both backward-compatible (default `false`/no-op, so Experience and Volunteering are visually unaffected):
+
 - A new `@Input() subsection = false` toggles a `subsection-title` class on its heading (`workhistory.component.scss`) that renders at a smaller size than the page-level `.section-title` — this is what makes "College Projects" / "High School Projects" read as children of "What have I built?" rather than as two more top-level page sections.
 - `organization` was unconditionally rendered (`&#64; {{exp.organization}}`) for Experience/Volunteering entries, which all have one — Projects entries don't, so the line rendered a bare "@". Guarded with `@if (exp?.organization)`.
 
@@ -96,6 +90,7 @@ navigate(menuItem: any) {
   }
 }
 ```
+
 Both the desktop and mobile-drawer menu loops now call `navigate(menuItem)` instead of `scroll(...)` directly — existing scroll-anchor items are unaffected (they all have a `scrollSection`).
 
 ### Incidental bug fix: `$safeNavigationMigration`
@@ -105,6 +100,7 @@ While editing the exact two click-handler expressions above, a stray, undefined 
 ## Linkified URLs in descriptions
 
 The DBTBT.com entry's description mentions its own homepage inline as plain text — `(http://www.dbtbt.com/)` — which, since `WorkHistoryComponent` renders each description paragraph as plain interpolated text (`{{descParagraph}}`), didn't render as a clickable link no matter what scheme it used. Fixed in two parts:
+
 - The URL itself was updated to `https://` in `config.json`.
 - A new `LinkifyPipe` (`src/app/pipes/linkify/linkify.pipe.ts`, declared in `HomeModule`) finds `http(s)://` URLs in a string and wraps them in a real `<a target="_blank" rel="noopener">`, escaping the surrounding text first (so any incidental `<`/`&` in description prose can't be interpreted as markup) before trusting the result via `DomSanitizer.bypassSecurityTrustHtml`. The paragraph binding in `workhistory.component.html` changed from `{{descParagraph}}` to `[innerHTML]="descParagraph | linkify"`.
 

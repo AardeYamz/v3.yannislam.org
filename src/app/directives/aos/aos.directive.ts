@@ -1,4 +1,11 @@
-import { AfterViewInit, Directive, ElementRef, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
+import {
+  AfterViewInit,
+  Directive,
+  ElementRef,
+  OnDestroy,
+  PLATFORM_ID,
+  inject,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 @Directive({
@@ -30,8 +37,9 @@ export class AosDirective implements AfterViewInit, OnDestroy {
     if (!this.isBrowser) return;
 
     this.observer = new IntersectionObserver(
-      ([entry]) => element.classList.toggle('aos-animate', entry.isIntersecting),
-      { threshold: 0.1, rootMargin: '0px 0px -120px 0px' }
+      ([entry]) =>
+        element.classList.toggle('aos-animate', entry.isIntersecting),
+      { threshold: 0.1, rootMargin: '0px 0px -120px 0px' },
     );
     this.observer.observe(element);
   }

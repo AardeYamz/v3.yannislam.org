@@ -19,7 +19,9 @@ export class LinkPreviewDirective {
   private el = inject<ElementRef<HTMLElement>>(ElementRef);
   private previewService = inject(LinkPreviewService);
 
-  readonly data = input<LinkPreviewData | null>(null, { alias: "appLinkPreview" });
+  readonly data = input<LinkPreviewData | null>(null, {
+    alias: 'appLinkPreview',
+  });
 
   onShow(): void {
     this.previewService.show(this.el.nativeElement, this.data());
