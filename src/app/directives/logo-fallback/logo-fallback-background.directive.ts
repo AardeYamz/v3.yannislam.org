@@ -1,4 +1,14 @@
-import { Directive, effect, ElementRef, OnChanges, PLATFORM_ID, SimpleChanges, inject, input, signal } from '@angular/core';
+import {
+  Directive,
+  effect,
+  ElementRef,
+  OnChanges,
+  PLATFORM_ID,
+  SimpleChanges,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ThemeService } from 'src/app/services/theme/theme.service';
 import { buildFallbackLogoDataUri } from './logo-fallback';
@@ -16,7 +26,7 @@ export class LogoFallbackBackgroundDirective implements OnChanges {
   private el = inject<ElementRef<HTMLElement>>(ElementRef);
   private themeService = inject(ThemeService);
 
-  readonly src = input('', { alias: "appLogoFallbackBg" });
+  readonly src = input('', { alias: 'appLogoFallbackBg' });
   readonly appLogoFallbackBgOrg = input('');
 
   private readonly failed = signal(false);
@@ -29,7 +39,9 @@ export class LogoFallbackBackgroundDirective implements OnChanges {
     effect(() => {
       const color = this.themeService.accentColor();
       if (this.failed()) {
-        this.setBackground(buildFallbackLogoDataUri(this.appLogoFallbackBgOrg(), color));
+        this.setBackground(
+          buildFallbackLogoDataUri(this.appLogoFallbackBgOrg(), color),
+        );
       }
     });
   }
@@ -58,7 +70,12 @@ export class LogoFallbackBackgroundDirective implements OnChanges {
     };
     image.onerror = () => {
       this.failed.set(true);
-      this.setBackground(buildFallbackLogoDataUri(this.appLogoFallbackBgOrg(), this.themeService.accentColor()));
+      this.setBackground(
+        buildFallbackLogoDataUri(
+          this.appLogoFallbackBgOrg(),
+          this.themeService.accentColor(),
+        ),
+      );
     };
     image.src = src;
   }

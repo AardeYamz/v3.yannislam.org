@@ -15,7 +15,7 @@ import {
 // carry their own relative import of it (paths that broke every time a
 // component moved a folder deeper/shallower).
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SiteConfigService {
   readonly data: SiteConfig = config as SiteConfig;
@@ -24,7 +24,9 @@ export class SiteConfigService {
   // reachable by navigating to /aardeyamz directly) but is marked "hidden"
   // so it's filtered out of the rendered nav.
   readonly menu: MenuItem[] = this.data.siteMenu.filter((item) => !item.hidden);
-  readonly experiences: Experiences = this.resolveLogoKeys(this.data.about.experiences);
+  readonly experiences: Experiences = this.resolveLogoKeys(
+    this.data.about.experiences,
+  );
   readonly contacts: Contact[] = this.data.about.contact;
   readonly projects: ProjectsConfig = this.resolveLogoKeys(this.data.projects);
   readonly footer: FooterConfig = this.data.footer;
@@ -47,8 +49,10 @@ export class SiteConfigService {
     }
     if (value && typeof value === 'object') {
       const resolved = Object.fromEntries(
-        Object.entries(value as Record<string, unknown>)
-          .map(([key, child]) => [key, this.resolveLogoKeys(child)])
+        Object.entries(value as Record<string, unknown>).map(([key, child]) => [
+          key,
+          this.resolveLogoKeys(child),
+        ]),
       ) as T;
 
       const logoKey = (resolved as { logoKey?: unknown }).logoKey;
@@ -57,9 +61,16 @@ export class SiteConfigService {
         // An entry's own "about" wins; otherwise use the blurb shared by
         // every entry with this logoKey ("logoAbout"), so e.g. the three
         // Voya roles don't each repeat the company description.
-        const about = (resolved as { about?: unknown }).about ?? this.data.logoAbout?.[logoKey];
+        const about =
+          (resolved as { about?: unknown }).about ??
+          this.data.logoAbout?.[logoKey];
         if (logo) {
-          return { ...resolved, imgs: [logo.src], image_alt: logo.alt, ...(about !== undefined && { about }) };
+          return {
+            ...resolved,
+            imgs: [logo.src],
+            image_alt: logo.alt,
+            ...(about !== undefined && { about }),
+          };
         }
       }
       return resolved;

@@ -1,47 +1,102 @@
-<nav appFadeStagger="translateX(-20px)" appFadeStaggerSelector=".container > *" class="navbar main-navbar on-top" [class.nav-shadow]="hasScrolled()" [attr.aria-label]="ui.primaryNavLabel">
+<nav
+  appFadeStagger="translateX(-20px)"
+  appFadeStaggerSelector=".container > *"
+  class="navbar main-navbar on-top"
+  [class.nav-shadow]="hasScrolled()"
+  [attr.aria-label]="ui.primaryNavLabel"
+>
   <div class="container">
-    <a class="navbar-brand text-light" [routerLink]="'/'" [attr.aria-label]="ui.homeAriaLabel">
-      <img [src]="'assets/images/logos/' + themeService.logoVariant() + '.svg'" width="55" [alt]="ui.logoAlt"
-        [style.transform]="'rotate(' + logoRotationDeg() + 'deg)'" />
+    <a
+      class="navbar-brand text-light"
+      [routerLink]="'/'"
+      [attr.aria-label]="ui.homeAriaLabel"
+    >
+      <img
+        [src]="'assets/images/logos/' + themeService.logoVariant() + '.svg'"
+        width="55"
+        [alt]="ui.logoAlt"
+        [style.transform]="'rotate(' + logoRotationDeg() + 'deg)'"
+      />
     </a>
     <div class="nav-right">
       <ul class="menu-ul nav">
-        @for (menuItem of menu ; track menuItem; let i = $index) {
+        @for (menuItem of menu; track menuItem; let i = $index) {
           <li class="nav-item">
-            <a class="nav-link" [attr.href]="menuItem.siteLocation" (click)='navigate(menuItem, $event)'
-              [class.nav-link-active]="!!menuItem.scrollSection && activeSection() === menuItem.scrollSection">
+            <a
+              class="nav-link"
+              [attr.href]="menuItem.siteLocation"
+              (click)="navigate(menuItem, $event)"
+              [class.nav-link-active]="
+                !!menuItem.scrollSection &&
+                activeSection() === menuItem.scrollSection
+              "
+            >
               @if (menuItem.navNumber) {
-                <span class='nav-number'>{{menuItem.navNumber}}</span>
+                <span class="nav-number">{{ menuItem.navNumber }}</span>
               }
-              <span class="nav-text">{{menuItem.navTitle}}</span></a>
-        </li>
-      }
-
+              <span class="nav-text">{{ menuItem.navTitle }}</span></a
+            >
+          </li>
+        }
       </ul>
-      <button type="button" class="theme-toggle" (click)="toggleTheme()" [title]="ui.themeToggleTitle"
-        [attr.aria-label]="themeAriaLabel()">
-        <app-icon [name]="themeService.mode() === 'default' ? 'fa-circle-half-stroke' : (themeService.mode() === 'light' ? 'fa-sun' : 'fa-moon')"></app-icon>
+      <button
+        type="button"
+        class="theme-toggle"
+        (click)="toggleTheme()"
+        [title]="ui.themeToggleTitle"
+        [attr.aria-label]="themeAriaLabel()"
+      >
+        <app-icon
+          [name]="
+            themeService.mode() === 'default'
+              ? 'fa-circle-half-stroke'
+              : themeService.mode() === 'light'
+                ? 'fa-sun'
+                : 'fa-moon'
+          "
+        ></app-icon>
       </button>
     </div>
-    <button type="button" class="menu-toggle" (click)="responsiveMenuVisible.set(!responsiveMenuVisible())"
+    <button
+      type="button"
+      class="menu-toggle"
+      (click)="responsiveMenuVisible.set(!responsiveMenuVisible())"
       [attr.aria-label]="responsiveMenuVisible() ? ui.closeMenu : ui.openMenu"
-      [attr.aria-expanded]="responsiveMenuVisible()" aria-controls="mobile-menu">
-      <app-icon [name]="responsiveMenuVisible() ? 'fa-xmark' : 'fa-bars'"></app-icon>
+      [attr.aria-expanded]="responsiveMenuVisible()"
+      aria-controls="mobile-menu"
+    >
+      <app-icon
+        [name]="responsiveMenuVisible() ? 'fa-xmark' : 'fa-bars'"
+      ></app-icon>
     </button>
-    <div class="menu-responsive" [style.pointer-events]="!responsiveMenuVisible() ? 'none' : ''"
-      (click)="onBackdropClick($event)">
-      <aside id="mobile-menu" [class.aside-show]="responsiveMenuVisible()" [class.nav-shadow]="hasScrolled()" class="on-top"
-        [attr.inert]="responsiveMenuVisible() ? null : ''">
+    <div
+      class="menu-responsive"
+      [style.pointer-events]="!responsiveMenuVisible() ? 'none' : ''"
+      (click)="onBackdropClick($event)"
+    >
+      <aside
+        id="mobile-menu"
+        [class.aside-show]="responsiveMenuVisible()"
+        [class.nav-shadow]="hasScrolled()"
+        class="on-top"
+        [attr.inert]="responsiveMenuVisible() ? null : ''"
+      >
         <nav [attr.aria-label]="ui.mobileNavLabel">
           <ol>
-            @for (menuItem of menu ; track menuItem; let i = $index) {
+            @for (menuItem of menu; track menuItem; let i = $index) {
               <li>
-                <a [attr.href]="menuItem.siteLocation" (click)='navigate(menuItem, $event)'
-                  [class.nav-link-active]="!!menuItem.scrollSection && activeSection() === menuItem.scrollSection">
+                <a
+                  [attr.href]="menuItem.siteLocation"
+                  (click)="navigate(menuItem, $event)"
+                  [class.nav-link-active]="
+                    !!menuItem.scrollSection &&
+                    activeSection() === menuItem.scrollSection
+                  "
+                >
                   @if (menuItem.navNumber) {
-                    <span>{{menuItem.navNumber}}</span>
+                    <span>{{ menuItem.navNumber }}</span>
                   }
-                  {{menuItem.navTitle}}
+                  {{ menuItem.navTitle }}
                 </a>
               </li>
             }

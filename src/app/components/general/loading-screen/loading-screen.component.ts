@@ -1,6 +1,23 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, PLATFORM_ID, inject, viewChild, output } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  OnDestroy,
+  PLATFORM_ID,
+  inject,
+  viewChild,
+  output,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import type { animate, createTimeline, JSAnimation, random, stagger } from 'animejs';
+import type {
+  animate,
+  createTimeline,
+  JSAnimation,
+  random,
+  stagger,
+} from 'animejs';
 import { ThemeService } from 'src/app/services/theme/theme.service';
 // The mark's polygons come from yl-theme (fetched by scripts/fetch-theme.js into src/generated/), so the loading screen
 // is drawn from the same numbers as the logos and yl-theme's own loader.
@@ -33,17 +50,19 @@ const MIN_DISPLAY_MS = 400;
 const REDUCED_MOTION_DISPLAY_MS = 300;
 
 @Component({
-    selector: 'app-loading-screen',
-    templateUrl: './loading-screen.component.html',
-    styleUrls: ['./loading-screen.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-loading-screen',
+  templateUrl: './loading-screen.component.html',
+  styleUrls: ['./loading-screen.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoadingScreenComponent implements AfterViewInit, OnDestroy {
   private themeService = inject(ThemeService);
   private cdr = inject(ChangeDetectorRef);
 
-  readonly overlayRef = viewChild.required<ElementRef<HTMLDivElement>>('overlay');
-  readonly logoGroupRef = viewChild.required<ElementRef<SVGGElement>>('logoGroup');
+  readonly overlayRef =
+    viewChild.required<ElementRef<HTMLDivElement>>('overlay');
+  readonly logoGroupRef =
+    viewChild.required<ElementRef<SVGGElement>>('logoGroup');
 
   // { name, fill, points, line } per piece; `points` is the piece as drawn (the loading screen only fills them).
   readonly pieces = logoGeometry.pieces;
@@ -87,9 +106,12 @@ export class LoadingScreenComponent implements AfterViewInit, OnDestroy {
   // a single flat fill for light/dark so the intro matches the header logo.
   pieceFill(defaultColor: string): string {
     switch (this.themeService.mode()) {
-      case 'light': return '#000000';
-      case 'dark': return '#ffffff';
-      default: return defaultColor;
+      case 'light':
+        return '#000000';
+      case 'dark':
+        return '#ffffff';
+      default:
+        return defaultColor;
     }
   }
 
@@ -105,7 +127,10 @@ export class LoadingScreenComponent implements AfterViewInit, OnDestroy {
     document.body.style.overflow = 'hidden';
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.finishTimer = setTimeout(() => this.playOutro(), REDUCED_MOTION_DISPLAY_MS);
+      this.finishTimer = setTimeout(
+        () => this.playOutro(),
+        REDUCED_MOTION_DISPLAY_MS,
+      );
       return;
     }
 
@@ -116,7 +141,8 @@ export class LoadingScreenComponent implements AfterViewInit, OnDestroy {
     // read from later) so the bundler can still tree-shake animejs's other,
     // unused submodules (draggable, svg, text, scope, ...) out of this
     // chunk the same way the old static named import let it.
-    const { animate, createTimeline, random, stagger } = await import('animejs');
+    const { animate, createTimeline, random, stagger } =
+      await import('animejs');
     this.animejsFns = { animate, createTimeline, random, stagger };
     this.playIntro();
 
@@ -144,7 +170,11 @@ export class LoadingScreenComponent implements AfterViewInit, OnDestroy {
 
   private playIntro(): void {
     const { animate, random, stagger } = this.animejsFns!;
-    const pieces = Array.from(this.logoGroupRef().nativeElement.querySelectorAll<SVGGraphicsElement>('.logo-piece'));
+    const pieces = Array.from(
+      this.logoGroupRef().nativeElement.querySelectorAll<SVGGraphicsElement>(
+        '.logo-piece',
+      ),
+    );
 
     // Sort top-left -> bottom-right so the default (first-to-last) stagger
     // sweeps the assembly diagonally across the mark in that direction.
@@ -159,7 +189,7 @@ export class LoadingScreenComponent implements AfterViewInit, OnDestroy {
       duration: 700,
       delay: stagger(60),
       ease: 'outElastic(1, .7)',
-      onComplete: () => this.playBreathe()
+      onComplete: () => this.playBreathe(),
     });
   }
 
@@ -169,7 +199,7 @@ export class LoadingScreenComponent implements AfterViewInit, OnDestroy {
       duration: 1000,
       ease: 'inOutSine',
       loop: true,
-      alternate: true
+      alternate: true,
     });
   }
 
@@ -196,20 +226,25 @@ export class LoadingScreenComponent implements AfterViewInit, OnDestroy {
     }
 
     const logoGroup = this.logoGroupRef().nativeElement;
-    this.animejsFns.createTimeline()
+    this.animejsFns
+      .createTimeline()
       .add(logoGroup, { scale: 1.1, duration: 200, ease: 'outQuad' })
-      .add(overlay, {
-        opacity: [1, 0],
-        duration: 500,
-        ease: 'inOutQuad',
-        onComplete: finish
-      }, '+=150');
+      .add(
+        overlay,
+        {
+          opacity: [1, 0],
+          duration: 500,
+          ease: 'inOutQuad',
+          onComplete: finish,
+        },
+        '+=150',
+      );
   }
 
   // A piece's position along the top-left -> bottom-right diagonal, used to
   // order the assembly sweep.
   private diagonalPosition(el: SVGGraphicsElement): number {
     const box = el.getBBox();
-    return (box.x + box.width / 2) + (box.y + box.height / 2);
+    return box.x + box.width / 2 + (box.y + box.height / 2);
   }
 }

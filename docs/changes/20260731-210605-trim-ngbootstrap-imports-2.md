@@ -62,12 +62,12 @@ No templates or component code changed; only the two `NgModule`
 
 ## Before / after (production build, `npx ng build`)
 
-| | Before | After | Change |
-|---|---|---|---|
-| `main-*.js` (raw) | 601.96 kB | 583.81 kB | **−18.15 kB** |
-| `main-*.js` (transfer, estimated) | 155.18 kB | 151.87 kB | **−3.31 kB** |
-| Initial bundle total (raw) | 845.03 kB | 826.89 kB | **−18.14 kB (−2.1%)** |
-| Initial bundle total (transfer, estimated) | 196.61 kB | 193.30 kB | **−3.31 kB (−1.7%)** |
+|                                            | Before    | After     | Change                |
+| ------------------------------------------ | --------- | --------- | --------------------- |
+| `main-*.js` (raw)                          | 601.96 kB | 583.81 kB | **−18.15 kB**         |
+| `main-*.js` (transfer, estimated)          | 155.18 kB | 151.87 kB | **−3.31 kB**          |
+| Initial bundle total (raw)                 | 845.03 kB | 826.89 kB | **−18.14 kB (−2.1%)** |
+| Initial bundle total (transfer, estimated) | 196.61 kB | 193.30 kB | **−3.31 kB (−1.7%)**  |
 
 `styles.css` and `polyfills.js` are unchanged — this change only touches
 JS-side tree-shaking of the `@ng-bootstrap/ng-bootstrap` package, so all
@@ -99,4 +99,4 @@ is referenced anywhere in the module graph.
 
 - `src/app/app.module.ts` — removed `NgbModule` import and usage.
 - `src/app/components/general/general.module.ts` — `NgbDropdownModule,
-  NgbModule` → `NgbNavModule`.
+NgbModule` → `NgbNavModule`.

@@ -44,15 +44,13 @@ specs agree on what "the nav" means:
 ```ts
 const visibleMenuItems = config.siteMenu.filter((item) => !item.hidden);
 const firstScrollItem = visibleMenuItems.find((item) => item.scrollSection)!;
-const firstRouteItem = visibleMenuItems.find(
-  (item) => !item.scrollSection && item.siteLocation.startsWith('/') && !item.siteLocation.startsWith('/#'),
-)!;
+const firstRouteItem = visibleMenuItems.find((item) => !item.scrollSection && item.siteLocation.startsWith("/") && !item.siteLocation.startsWith("/#"))!;
 ```
 
 Two details in how the specs were rewritten:
 
-**The routed-entry test keeps its point.** It exists to prove a *routed* entry
-behaves differently from a *scroll* entry — navigating away and closing the
+**The routed-entry test keeps its point.** It exists to prove a _routed_ entry
+behaves differently from a _scroll_ entry — navigating away and closing the
 drawer, rather than scrolling within the page. Deleting it because AardeYamz
 went hidden would have dropped that coverage. Instead it now drives
 `firstRouteItem`, which resolves to Projects → `/projects`, and asserts against
@@ -60,13 +58,13 @@ went hidden would have dropped that coverage. Instead it now drives
 correct if the menu changes again.
 
 **A regression test was added for the thing that broke.** #56 asserted the
-easter egg is absent from the *desktop* nav; there was no mobile counterpart,
+easter egg is absent from the _desktop_ nav; there was no mobile counterpart,
 which is exactly the hole this fell through:
 
 ```ts
-test('the drawer hides the AardeYamz easter egg, like the desktop nav', async ({ page }) => {
-  await page.locator('.hamburger-menu').click();
-  await expect(page.locator('#mobile-menu a').filter({ hasText: 'AardeYamz' })).toHaveCount(0);
+test("the drawer hides the AardeYamz easter egg, like the desktop nav", async ({ page }) => {
+  await page.locator(".hamburger-menu").click();
+  await expect(page.locator("#mobile-menu a").filter({ hasText: "AardeYamz" })).toHaveCount(0);
 });
 ```
 

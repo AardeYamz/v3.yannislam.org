@@ -101,26 +101,26 @@ importing `config.json`.
 
 Nearly all page content is in [`src/assets/config.json`](src/assets/config.json).
 
-| Key | Holds |
-|---|---|
-| `siteMenu` | Nav items |
-| `about` | Name, email, contact links, name-meaning cards and `experiences` (work, volunteering, education, skills) |
-| `logos`, `logoAbout` | Logos and organization blurbs, matched by `logoKey` |
-| `banner`, `footer` | Hero text and typewriter strings; footer links and credits |
-| `projects` | Active projects, college and high school projects, previous versions of the site |
-| `ui` | Interface text (none goes in templates) |
-| `siteTitle`, `heading`, `subHeading`, `manifest*` | Page title and PWA manifest fields |
+| Key                                               | Holds                                                                                                    |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `siteMenu`                                        | Nav items                                                                                                |
+| `about`                                           | Name, email, contact links, name-meaning cards and `experiences` (work, volunteering, education, skills) |
+| `logos`, `logoAbout`                              | Logos and organization blurbs, matched by `logoKey`                                                      |
+| `banner`, `footer`                                | Hero text and typewriter strings; footer links and credits                                               |
+| `projects`                                        | Active projects, college and high school projects, previous versions of the site                         |
+| `ui`                                              | Interface text (none goes in templates)                                                                  |
+| `siteTitle`, `heading`, `subHeading`, `manifest*` | Page title and PWA manifest fields                                                                       |
 
 Match the shape of neighbouring entries: it is typed in `site-config.model.ts`, but the build does not validate the JSON. New social icons also go in `src/app/icons/icon-registry.ts`. Field-by-field detail: [Editing Content](wiki/Editing-Content.md).
 
 ## Related repos
 
-| Repo | Role |
-|---|---|
-| [yl-theme](https://github.com/AardeYamz/yl-theme) | color tokens, logos and favicons |
-| [infra-workflows](https://github.com/AardeYamz/infra-workflows) | shared CI workflows and diagram linters |
-| [infra-dns](https://github.com/AardeYamz/infra-dns) | Cloudflare DNS and email routing |
-| [v2.yannislam.org](https://github.com/AardeYamz/v2.yannislam.org) | the earlier Gatsby site |
+| Repo                                                              | Role                                    |
+| ----------------------------------------------------------------- | --------------------------------------- |
+| [yl-theme](https://github.com/AardeYamz/yl-theme)                 | color tokens, logos and favicons        |
+| [infra-workflows](https://github.com/AardeYamz/infra-workflows)   | shared CI workflows and diagram linters |
+| [infra-dns](https://github.com/AardeYamz/infra-dns)               | Cloudflare DNS and email routing        |
+| [v2.yannislam.org](https://github.com/AardeYamz/v2.yannislam.org) | the earlier Gatsby site                 |
 
 ## Contact
 

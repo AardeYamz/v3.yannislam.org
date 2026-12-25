@@ -14,7 +14,9 @@ describe('icon-registry', () => {
   });
 
   it('aliases fa-external-link-alt to the same glyph as fa-up-right-from-square', () => {
-    expect(ICONS['fa-external-link-alt']).toBe(ICONS['fa-up-right-from-square']);
+    expect(ICONS['fa-external-link-alt']).toBe(
+      ICONS['fa-up-right-from-square'],
+    );
   });
 
   it('every path uses currentColor so icons pick up the surrounding text color', () => {
