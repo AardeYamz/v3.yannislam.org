@@ -6,9 +6,12 @@ import { LogoFallbackDirective } from './logo-fallback.directive';
 @Component({
   standalone: true,
   imports: [LogoFallbackDirective],
-  template: `<img src="https://example.com/broken.png" [appLogoFallback]="'Voya Financial'">`,
+  template: `<img
+    src="https://example.com/broken.png"
+    [appLogoFallback]="'Voya Financial'"
+  />`,
 })
-class HostComponent { }
+class HostComponent {}
 
 describe('LogoFallbackDirective', () => {
   let fixture: ComponentFixture<HostComponent>;

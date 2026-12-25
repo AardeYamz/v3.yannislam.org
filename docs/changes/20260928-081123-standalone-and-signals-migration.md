@@ -32,8 +32,7 @@ then finished the bootstrap wiring by hand:
 - `src/main.server.ts` now exports a bootstrap function that accepts and
   forwards Angular's `BootstrapContext`:
   ```ts
-  const bootstrap = (context: BootstrapContext) =>
-    bootstrapApplication(AppComponent, config, context);
+  const bootstrap = (context: BootstrapContext) => bootstrapApplication(AppComponent, config, context);
   ```
 
 ### The NG0401 "Missing Platform" build failure

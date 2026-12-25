@@ -148,7 +148,7 @@ confirm it there if the exact schedule matters.
 Once zizmor (added in this same push) actually ran, it failed the PR on its
 own `unpinned-uses` audit — not on `codecov/*` or `AikidoSec/*` (already
 SHA-pinned per §3.2 above), but on `actions/checkout@v7.0.1` inside zizmor's
-*own* new job in `security.yml`. The plan had explicitly deprioritized
+_own_ new job in `security.yml`. The plan had explicitly deprioritized
 pinning first-party `actions/*` references ("lower urgency... do
 `codecov/*` and `AikidoSec/*` first"), but zizmor's default policy doesn't
 distinguish first-party from third-party — any mutable tag is an error.

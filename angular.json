@@ -27,8 +27,16 @@
             "assets": [
               "src/assets",
               { "glob": "*", "input": "src/generated/favicons", "output": "/" },
-              { "glob": "*.svg", "input": "src/generated/logos", "output": "assets/images/logos" },
-              { "glob": "**/*", "input": "src/generated/org-logos", "output": "assets/images/org-logos" },
+              {
+                "glob": "*.svg",
+                "input": "src/generated/logos",
+                "output": "assets/images/logos"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/generated/org-logos",
+                "output": "assets/images/org-logos"
+              },
               "src/gtag-init.js",
               "src/manifest.webmanifest",
               "src/robots.txt",
@@ -45,9 +53,7 @@
             ],
             "browser": "src/main.ts",
             "stylePreprocessorOptions": {
-              "includePaths": [
-                "."
-              ],
+              "includePaths": ["."],
               "sass": {
                 "silenceDeprecations": [
                   "import",
@@ -122,17 +128,9 @@
               "functions": 50,
               "lines": 50
             },
-            "browsers": [
-              "chromium"
-            ],
-            "setupFiles": [
-              "src/test-setup.ts"
-            ],
-            "coverageReporters": [
-              "html",
-              "text-summary",
-              "lcovonly"
-            ]
+            "browsers": ["chromium"],
+            "setupFiles": ["src/test-setup.ts"],
+            "coverageReporters": ["html", "text-summary", "lcovonly"]
           }
         }
       }

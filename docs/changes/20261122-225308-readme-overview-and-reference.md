@@ -49,7 +49,7 @@ stay). `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md` and `docs/README.md` point
 at the README alone again.
 
 Merged with `main`, so the README also carries its workflow changes: the
-*shared template* callers of `AardeYamz/workflows` (Security, Merge main into
+_shared template_ callers of `AardeYamz/workflows` (Security, Merge main into
 PRs, Dependabot auto-merge, dependency review), the split PR previews build and
 deploy workflows, Diagram lint, and Workflow syntax lint (actionlint), which
 was missing from `main`'s table. `workflows` is back in Related repos, since

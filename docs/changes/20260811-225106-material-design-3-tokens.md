@@ -19,9 +19,9 @@ dependency added).
 
 MD3 defines semantic roles — `primary`, `on-primary`, `surface`,
 `on-surface-variant`, `outline`, etc. — rather than raw hues. The existing
-palette already had the right *number* of tones per mode, just named for
+palette already had the right _number_ of tones per mode, just named for
 what they looked like (`--color-navy`, `--color-slate`, ...) instead of what
-they're *for*. `src/theme.scss` now defines the MD3 roles as a second layer
+they're _for_. `src/theme.scss` now defines the MD3 roles as a second layer
 on top of the original variables:
 
 ```scss
@@ -49,10 +49,10 @@ keeping the "no new hues" constraint intact.
 
 ### The one role that can't just alias a variable
 
-`--md-sys-color-on-primary` needs to always be the *dark* extreme (for
+`--md-sys-color-on-primary` needs to always be the _dark_ extreme (for
 contrast against the mid-tone orange primary), but which raw variable is
 dark flips between modes: `--color-navy` is dark in the default/dark themes
-but is the near-white *background* in light mode (light mode's dark extreme
+but is the near-white _background_ in light mode (light mode's dark extreme
 is `--color-white` instead — see the existing per-mode table in
 `docs/changes/20260728-151017-logo-svg-dark-mode.md`). So `on-primary` (and `on-secondary`,
 same reasoning) is set at `:root` to `var(--color-navy)`, then the
@@ -67,7 +67,7 @@ Added alongside the color roles, all mode-agnostic (declared once at
 `:root` in `theme.scss`):
 
 - **Shape scale**: `--md-sys-shape-corner-{none,extra-small,small,medium,
-  large,extra-large,full}` (0 → 999px), mirrored as SCSS variables
+large,extra-large,full}` (0 → 999px), mirrored as SCSS variables
   (`$ShapeSmall`, `$ShapeFull`, ...) in `variables.scss`.
 - **Elevation**: `--md-sys-elevation-level{0-5}`, the standard MD3
   key+ambient shadow pairs. Dark surfaces lean on the surface-container
@@ -86,7 +86,7 @@ The natural way to write a state-layer overlay is an absolutely-positioned,
 CSS painting-order spec, a positioned descendant with `z-index: auto` is
 painted **after** (i.e. on top of) the host's own in-flow inline content —
 so an unwrapped icon or raw text label (e.g. the footer's email link, or any
-button's own text) would end up hidden *under* the hover tint instead of
+button's own text) would end up hidden _under_ the hover tint instead of
 sitting above it. Caught before it shipped by reasoning through the spec's
 painting-order steps rather than by visual inspection, since it's the kind
 of bug that only shows up on elements whose visible content isn't wrapped in
@@ -185,11 +185,11 @@ out separately:
 - `ng build` (production config) — passes. `angular.json` enforces a
   per-component style budget (5kb warning / 6kb error); the added
   shape/elevation/state-layer rules initially pushed
-  `header.component.scss` 558 bytes over the *error* threshold. Fixed by
+  `header.component.scss` 558 bytes over the _error_ threshold. Fixed by
   removing the confirmed-dead dropdown CSS (above) and the redundant
   `$corner` mixin parameter (above) rather than loosening the budget itself.
   Final state: `header.component.scss` and `workhistory.component.scss`
-  both sit a few hundred bytes over the 5kb *warning* threshold (non-fatal,
+  both sit a few hundred bytes over the 5kb _warning_ threshold (non-fatal,
   pre-existing headroom issue not specific to this change), everything else
   is clean.
 - `ng test` (ChromeHeadlessNoSandbox, since the sandbox environment runs as
@@ -215,7 +215,7 @@ caught two regressions from the work above:
   above frames staying under the original 5kb/6kb budget as a deliberate
   choice over loosening it, but `header.component.scss` kept growing with
   later, unrelated work (mobile-drawer sizing, the MD3 nav pills,
-  scroll-spy) until it sat within double-digit bytes of the *error*
+  scroll-spy) until it sat within double-digit bytes of the _error_
   threshold — one small rule away from failing CI for a reason unrelated to
   whatever change tripped it. `angular.json`'s `anyComponentStyle` budget is
   now 6kb warning / 8kb error.

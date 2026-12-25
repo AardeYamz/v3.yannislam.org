@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, Input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  signal,
+} from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { svgMarkup } from './icon-registry';
 
@@ -12,23 +17,25 @@ import { svgMarkup } from './icon-registry';
   selector: 'app-icon',
   standalone: true,
   template: '<span [innerHTML]="safeSvg()"></span>',
-  styles: [`
-    :host {
-      display: inline-flex;
-      width: 1em;
-      height: 1em;
-      vertical-align: -0.125em;
-      line-height: 1;
-    }
-    span {
-      display: contents;
-    }
-    ::ng-deep svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-  `],
+  styles: [
+    `
+      :host {
+        display: inline-flex;
+        width: 1em;
+        height: 1em;
+        vertical-align: -0.125em;
+        line-height: 1;
+      }
+      span {
+        display: contents;
+      }
+      ::ng-deep svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconComponent {
@@ -39,7 +46,7 @@ export class IconComponent {
   // it dirty regardless of how `name` was set.
   readonly safeSvg = signal<SafeHtml>('');
 
-  constructor(private readonly sanitizer: DomSanitizer) { }
+  constructor(private readonly sanitizer: DomSanitizer) {}
 
   // The registry only ever holds this app's own hardcoded, developer-authored
   // SVG markup (never user input), so trusting it here is the same class of

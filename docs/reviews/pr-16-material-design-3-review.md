@@ -45,10 +45,10 @@ read off the diff.
 
 ### Bundle impact
 
-| Artifact | `main` | PR #16 | Change |
-| -------- | ------ | ------ | ------ |
+| Artifact       | `main`    | PR #16    | Change  |
+| -------------- | --------- | --------- | ------- |
 | `styles-*.css` | 207,291 B | 211,931 B | +4.6 KB |
-| `main-*.js` | 146,642 B | 151,767 B | +5.1 KB |
+| `main-*.js`    | 146,642 B | 151,767 B | +5.1 KB |
 
 Modest, and in line with what the token layer and scroll-spy add.
 
@@ -56,7 +56,7 @@ Modest, and in line with what the token layer and scroll-spy add.
 
 ## 1. The scroll-spy is unreliable during normal scrolling
 
-`setupSectionObserver()` in `header.component.ts` is the only new *behavior*
+`setupSectionObserver()` in `header.component.ts` is the only new _behavior_
 in this PR, and it only works for jump navigation.
 
 Clicking each nav link, and calling `scrollIntoView` on each section id,
@@ -85,15 +85,15 @@ IO band = scrollY+110 .. scrollY+405   (rootMargin -110px 0 -55% 0)
 
 Two causes, both in the observer callback:
 
-- `if (!visible.length) return;` — when a section *leaves* the band the
+- `if (!visible.length) return;` — when a section _leaves_ the band the
   callback fires carrying only a non-intersecting entry, so it bails and
   keeps the stale highlight. That is the stuck-at-top case.
-- `entries` contains only the sections whose state *changed*, but `topmost`
+- `entries` contains only the sections whose state _changed_, but `topmost`
   is reduced over that batch as if it were the full set of currently visible
   sections. `workhistory` (5950px) and `volunteering` (3294px) are both far
   taller than the 295px band, so `volunteering` enters while `workhistory`
   is still intersecting; `workhistory` wins on `boundingClientRect.top`;
-  then `workhistory`'s exit fires *alone* and hits the early return.
+  then `workhistory`'s exit fires _alone_ and hits the early return.
   Volunteering is unreachable.
 
 Track state across callbacks rather than per-batch:
@@ -129,24 +129,24 @@ misaligned on exactly the large viewports the PR adds.
 `--md-sys-color-outline` aliases `--color-lightest-navy`, which is a
 near-background tone in every mode:
 
-| Mode | Border vs page background | |
-| ---- | ------------------------- | - |
-| light — `main` | `#d9720c` on `#f4f1ea` | **2.93:1** |
-| light — PR #16 | `#e4ded2` on `#f4f1ea` | **1.19:1** |
-| default/dark — PR #16 | `#303c55` on `#131f31` | ~1.9:1 |
+| Mode                  | Border vs page background |            |
+| --------------------- | ------------------------- | ---------- |
+| light — `main`        | `#d9720c` on `#f4f1ea`    | **2.93:1** |
+| light — PR #16        | `#e4ded2` on `#f4f1ea`    | **1.19:1** |
+| default/dark — PR #16 | `#303c55` on `#131f31`    | ~1.9:1     |
 
 At 1.19:1 the "Email Me!" / "Resume" buttons read as floating text until
 hovered — the affordance is gone, not merely subtle. WCAG's non-text
 contrast minimum is 3:1, which the original 2.93:1 already just missed and
 this makes considerably worse.
 
-MD3's outlined button pairs the `outline` role with a *surface-container*
+MD3's outlined button pairs the `outline` role with a _surface-container_
 fill, not a bare page background. Using `$Primary` for the border keeps both
 the pill shape and the new state layer while restoring the affordance:
 
 ```scss
 .main-btn {
-    border: 1px solid $Primary;
+  border: 1px solid $Primary;
 }
 ```
 
@@ -188,7 +188,9 @@ sit comfortably inside the budget.
 
 ```scss
 @media (min-width: 768px) {
-    .container { max-width: min(94vw, 1800px, calc(100vw - 220px)) !important; }
+  .container {
+    max-width: min(94vw, 1800px, calc(100vw - 220px)) !important;
+  }
 }
 ```
 
@@ -219,13 +221,13 @@ to the next reader. Drop `94vw` and correct the comment.
   duplicated verbatim.**
 - **`.nav-shadow .navbar-brand img { width: 42px }` does not apply below
   1050px.** The component's `@media (max-width: 1050px) { .navbar-brand img
-  { width: 100% } }` outranks it, so mobile keeps a 46px logo when scrolled.
+{ width: 100% } }` outranks it, so mobile keeps a 46px logo when scrolled.
   It still fits — 3.5px of clearance at the 45° worst case, against the
   6.3px the rule intends — so this is intent-not-applied rather than
   breakage.
 - **The ≥1600px `!important` height overrides also match the drawer.**
   `.on-top` and `.nav-shadow` both get `height: … !important`, and the
-  mobile drawer `<aside>` carries *both* classes. This is currently harmless
+  mobile drawer `<aside>` carries _both_ classes. This is currently harmless
   only because `.menu-responsive` is `display: none` above 1050px — the
   drawer's `height: 100%` is one media-query edit away from being clobbered.
 - **The `setTimeout` in the `NavigationEnd` subscription is not cancelled in

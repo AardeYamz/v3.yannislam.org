@@ -1,12 +1,11 @@
 import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
-
 /** Built and published to GitHub Pages by the yl-resume repo on every push to its main. */
 export const RESUME_URL = 'https://resume.yannislam.org/resume.pdf';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ResumeService {
   private readonly isBrowser: boolean;
@@ -25,6 +24,6 @@ export class ResumeService {
 
     // A constant, not a runtime fetch, so this stays synchronous: window.open()
     // must run inside the click handler's call stack or browsers block it as a popup.
-    window.open(RESUME_URL, "_blank", "noopener");
+    window.open(RESUME_URL, '_blank', 'noopener');
   }
 }

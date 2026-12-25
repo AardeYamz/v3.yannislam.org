@@ -8,12 +8,12 @@ instead of carrying their own logic (personal-domain-devops#34). The templates
 are in a public repo because GitHub doesn't let a public repo like this one call
 a private repo's workflows or actions.
 
-| Workflow | Template | Inputs |
-|---|---|---|
-| `security.yml` | `zizmor.yml` | |
-| `sync-prs.yml` | `sync-prs.yml` | `dispatch-workflows: build-test.yml security.yml` |
-| `dependabot-auto-merge.yml` | `dependabot-auto-merge.yml` | `required-workflow: Build & Test` |
-| `diagram-lint.yml` (new) | `diagram-lint.yml` | `d2: true` |
+| Workflow                    | Template                    | Inputs                                            |
+| --------------------------- | --------------------------- | ------------------------------------------------- |
+| `security.yml`              | `zizmor.yml`                |                                                   |
+| `sync-prs.yml`              | `sync-prs.yml`              | `dispatch-workflows: build-test.yml security.yml` |
+| `dependabot-auto-merge.yml` | `dependabot-auto-merge.yml` | `required-workflow: Build & Test`                 |
+| `diagram-lint.yml` (new)    | `diagram-lint.yml`          | `d2: true`                                        |
 
 Triggers, concurrency and permissions stay in the callers here, and the
 templates are pinned by SHA.

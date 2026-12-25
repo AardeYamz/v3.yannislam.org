@@ -41,4 +41,4 @@ jobs:
     uses: AardeYamz/infra-workflows/.github/workflows/dependabot-auto-merge.yml@2758fff932ee5e04f8ac868aec49c601a3d95511 # v1.25.49
     with:
       required-workflow: Build & Test
-      wait-for-preview: true   # holds the merge until the PR's preview is deployed
+      wait-for-preview: true # holds the merge until the PR's preview is deployed

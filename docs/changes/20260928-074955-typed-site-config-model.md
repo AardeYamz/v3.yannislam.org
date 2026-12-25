@@ -31,7 +31,7 @@ real file surfaced two genuine inconsistencies worth encoding rather than
   (`"link": ["https://www.voya.com/"]`), several store a bare string
   (`"link": "https://epicmovement.com/"`). Normalizing `config.json`
   itself is a content edit, not this refactor's job.
-- `MenuItem.navNumber` is optional. Every *rendered* nav item has one
+- `MenuItem.navNumber` is optional. Every _rendered_ nav item has one
   (`SiteConfigService.menu` filters out `hidden` entries), but the raw
   AardeYamz easter-egg entry in `config.json`'s `siteMenu` doesn't — and
   the model describes `data.siteMenu` too, not just the filtered `menu`.
@@ -78,7 +78,7 @@ volunteering, via `home.component.html`) and `Project[]` (college
 projects, via `projects.component.html`) — see the component's own doc
 comment, added here. A plain union (`Experience | Project`) doesn't work:
 the template unconditionally accesses fields like `exp.organization`
-that `Project` doesn't have *at all* (not even optional), which is a
+that `Project` doesn't have _at all_ (not even optional), which is a
 real type error on the union, not a false positive. Added
 `WorkHistoryEntry` instead — the three fields both shapes truly share as
 required (`title`, `timeframe`, `description`), everything else optional.

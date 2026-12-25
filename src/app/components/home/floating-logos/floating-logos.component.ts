@@ -1,4 +1,15 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, PLATFORM_ID, effect, inject, viewChildren } from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  OnDestroy,
+  PLATFORM_ID,
+  effect,
+  inject,
+  viewChildren,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ThemeService } from 'src/app/services/theme/theme.service';
 
@@ -42,7 +53,17 @@ interface FloatingLogo {
 // Flat-color variants that stay visible against both the light and dark
 // themes; black/white are theme-matched elsewhere (see ThemeService) so
 // they'd blend into a same-color background here.
-const VARIANTS = ['clearcolor', 'gray', 'yellow', 'gold', 'red', 'lime', 'green', 'orange', 'cream'];
+const VARIANTS = [
+  'clearcolor',
+  'gray',
+  'yellow',
+  'gold',
+  'red',
+  'lime',
+  'green',
+  'orange',
+  'cream',
+];
 
 // This sits behind the banner's greeting only (see banner.component.html),
 // not the whole page, so a much smaller count than a full-viewport effect.
@@ -58,7 +79,9 @@ const ROT_MAX_DEG = 25;
 // size * (cos + sin) of the rotation angle. Lanes are sized for that
 // worst case (rotation clamped to +/-ROT_MAX_DEG) so two full-size,
 // max-rotated neighbors still can't touch.
-const ROT_INFLATE = Math.cos(ROT_MAX_DEG * Math.PI / 180) + Math.sin(ROT_MAX_DEG * Math.PI / 180);
+const ROT_INFLATE =
+  Math.cos((ROT_MAX_DEG * Math.PI) / 180) +
+  Math.sin((ROT_MAX_DEG * Math.PI) / 180);
 const EFFECTIVE_MAX_FOOTPRINT_PX = MAX_SIZE_PX * ROT_INFLATE;
 const LANE_WIDTH_PX = EFFECTIVE_MAX_FOOTPRINT_PX + LANE_GAP_PX;
 const VERTICAL_SPACING_PX = EFFECTIVE_MAX_FOOTPRINT_PX + LANE_GAP_PX;
@@ -79,10 +102,10 @@ const DODGE_TARGET_DECAY = 0.94;
 const DESKTOP_QUERY = '(min-width: 992px)';
 
 @Component({
-    selector: 'app-floating-logos',
-    templateUrl: './floating-logos.component.html',
-    styleUrls: ['./floating-logos.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-floating-logos',
+  templateUrl: './floating-logos.component.html',
+  styleUrls: ['./floating-logos.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -127,7 +150,9 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
     const platformId = inject(PLATFORM_ID);
 
     this.isBrowser = isPlatformBrowser(platformId);
-    this.prefersReducedMotion = this.isBrowser && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.prefersReducedMotion =
+      this.isBrowser &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Re-randomize colors whenever the user toggles the theme. Skipped on
     // the first run (effects fire once immediately on creation) since
@@ -173,7 +198,10 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
   // while About is out of view the field is hidden (`is-idle`) and paused.
   private readonly onIntersect = (entries: IntersectionObserverEntry[]) => {
     const visible = entries[0]?.isIntersecting ?? true;
-    this.host.nativeElement.classList.toggle('is-idle', this.aboutOnly && !visible);
+    this.host.nativeElement.classList.toggle(
+      'is-idle',
+      this.aboutOnly && !visible,
+    );
 
     if (this.prefersReducedMotion) return;
 
@@ -185,11 +213,16 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
   // window crosses the desktop breakpoint.
   private observeVisibility(): void {
     this.intersectionObserver?.disconnect();
-    const about = this.desktopQuery.matches ? document.getElementById('about') : null;
+    const about = this.desktopQuery.matches
+      ? document.getElementById('about')
+      : null;
     this.aboutOnly = !!about;
     this.host.nativeElement.classList.toggle('is-idle', this.aboutOnly);
     // Counts as "in view" once About's top is in the upper 70% of the screen.
-    this.intersectionObserver = new IntersectionObserver(this.onIntersect, about ? { rootMargin: '0px 0px -30% 0px' } : undefined);
+    this.intersectionObserver = new IntersectionObserver(
+      this.onIntersect,
+      about ? { rootMargin: '0px 0px -30% 0px' } : undefined,
+    );
     this.intersectionObserver.observe(about ?? this.host.nativeElement);
   }
 
@@ -204,7 +237,7 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    this.elements = this.logoEls().map(ref => ref.nativeElement);
+    this.elements = this.logoEls().map((ref) => ref.nativeElement);
 
     // getBoundingClientRect(), the resize listener, and the rAF animation
     // loop below all need real layout/browser APIs that don't exist during
@@ -278,10 +311,12 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
 
     const { x, y } = this.trackPosition(logo, this.elapsedS);
     const hostRect = this.host.nativeElement.getBoundingClientRect();
-    const dx = (hostRect.left + x + logo.dodgeX + logo.size / 2) - event.clientX;
-    const dy = (hostRect.top + y + logo.dodgeY + logo.size / 2) - event.clientY;
+    const dx = hostRect.left + x + logo.dodgeX + logo.size / 2 - event.clientX;
+    const dy = hostRect.top + y + logo.dodgeY + logo.size / 2 - event.clientY;
     const len = Math.hypot(dx, dy) || 1;
-    const distance = DODGE_DISTANCE_MIN_PX + Math.random() * (DODGE_DISTANCE_MAX_PX - DODGE_DISTANCE_MIN_PX);
+    const distance =
+      DODGE_DISTANCE_MIN_PX +
+      Math.random() * (DODGE_DISTANCE_MAX_PX - DODGE_DISTANCE_MIN_PX);
 
     const nextX = logo.dodgeTargetX + (dx / len) * distance;
     const nextY = logo.dodgeTargetY + (dy / len) * distance;
@@ -305,10 +340,17 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
 
   // The lane/sway position a logo would occupy at a given elapsed time,
   // before any hover-dodge offset is added.
-  private trackPosition(logo: FloatingLogo, elapsedS: number): { x: number; y: number } {
-    const cyclePos = ((logo.phase + logo.speed * elapsedS) % logo.trackLength + logo.trackLength) % logo.trackLength;
+  private trackPosition(
+    logo: FloatingLogo,
+    elapsedS: number,
+  ): { x: number; y: number } {
+    const cyclePos =
+      (((logo.phase + logo.speed * elapsedS) % logo.trackLength) +
+        logo.trackLength) %
+      logo.trackLength;
     const y = cyclePos - logo.size;
-    const sway = logo.swayAmplitude * Math.sin(elapsedS * logo.swayFreq + logo.swayPhase);
+    const sway =
+      logo.swayAmplitude * Math.sin(elapsedS * logo.swayFreq + logo.swayPhase);
     return { x: logo.laneX + sway, y };
   }
 
@@ -327,8 +369,7 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
       logo.dodgeX += (logo.dodgeTargetX - logo.dodgeX) * DODGE_APPROACH;
       logo.dodgeY += (logo.dodgeTargetY - logo.dodgeY) * DODGE_APPROACH;
 
-      el.style.transform =
-        `translate3d(${(x + logo.dodgeX).toFixed(1)}px, ${(y + logo.dodgeY).toFixed(1)}px, 0) rotate(${logo.rotation}deg)`;
+      el.style.transform = `translate3d(${(x + logo.dodgeX).toFixed(1)}px, ${(y + logo.dodgeY).toFixed(1)}px, 0) rotate(${logo.rotation}deg)`;
     }
   }
 
@@ -344,9 +385,14 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
     perColumn.forEach((column, colIndex) => {
       if (column.length === 0) return;
 
-      const laneX = colIndex * LANE_WIDTH_PX + (LANE_WIDTH_PX - MAX_SIZE_PX) / 2;
-      const trackLength = Math.max(height + MAX_SIZE_PX * 2, column.length * VERTICAL_SPACING_PX);
-      const speed = MIN_SPEED_PX_S + Math.random() * (MAX_SPEED_PX_S - MIN_SPEED_PX_S);
+      const laneX =
+        colIndex * LANE_WIDTH_PX + (LANE_WIDTH_PX - MAX_SIZE_PX) / 2;
+      const trackLength = Math.max(
+        height + MAX_SIZE_PX * 2,
+        column.length * VERTICAL_SPACING_PX,
+      );
+      const speed =
+        MIN_SPEED_PX_S + Math.random() * (MAX_SPEED_PX_S - MIN_SPEED_PX_S);
       const step = trackLength / column.length;
       // Every column's k=0 item would otherwise sit at the exact same
       // phase (0) as every other column's k=0 item - each column's own
@@ -371,8 +417,9 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
 
         // Use this item's own rotated footprint (not just its raw size) so
         // the sway range can't push a tilted logo into the lane's margin.
-        const rotRad = logo.rotation * Math.PI / 180;
-        const inflatedSize = logo.size * (Math.abs(Math.cos(rotRad)) + Math.abs(Math.sin(rotRad)));
+        const rotRad = (logo.rotation * Math.PI) / 180;
+        const inflatedSize =
+          logo.size * (Math.abs(Math.cos(rotRad)) + Math.abs(Math.sin(rotRad)));
         const freeMargin = Math.max(0, (LANE_WIDTH_PX - inflatedSize) / 2);
         logo.swayAmplitude = Math.min(10, freeMargin * 0.7);
       });
@@ -380,11 +427,15 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
   }
 
   private generateLogos(): FloatingLogo[] {
-    const count = Math.round(MIN_LOGO_COUNT + Math.random() * (MAX_LOGO_COUNT - MIN_LOGO_COUNT));
+    const count = Math.round(
+      MIN_LOGO_COUNT + Math.random() * (MAX_LOGO_COUNT - MIN_LOGO_COUNT),
+    );
     return Array.from({ length: count }, (_, i) => ({
       id: i,
       variant: VARIANTS[Math.floor(Math.random() * VARIANTS.length)],
-      size: Math.round(MIN_SIZE_PX + Math.random() * (MAX_SIZE_PX - MIN_SIZE_PX)),
+      size: Math.round(
+        MIN_SIZE_PX + Math.random() * (MAX_SIZE_PX - MIN_SIZE_PX),
+      ),
       rotation: (Math.random() * 2 - 1) * ROT_MAX_DEG,
       opacity: 0.16 + Math.random() * 0.22,
       laneX: 0,
@@ -397,7 +448,7 @@ export class FloatingLogosComponent implements AfterViewInit, OnDestroy {
       dodgeX: 0,
       dodgeY: 0,
       dodgeTargetX: 0,
-      dodgeTargetY: 0
+      dodgeTargetY: 0,
     }));
   }
 }
