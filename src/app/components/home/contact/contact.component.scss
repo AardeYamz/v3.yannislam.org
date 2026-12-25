@@ -1,9 +1,6 @@
 @use "./../../../../variables.scss"  as *;
 
 .contact {
-
-    margin: 0 auto;
-    max-width: 1000px;
     text-align: center;
     max-width: 600px;
     margin: 0 auto;
@@ -18,13 +15,7 @@
     .contact-title {
 
         position: relative;
-        display: -webkit-box;
-        display: -webkit-flex;
-        display: -ms-flexbox;
         display: flex;
-        -webkit-align-items: center;
-        -webkit-box-align: center;
-        -ms-flex-align: center;
         align-items: center;
         white-space: nowrap;
         font-size: 60px;
@@ -35,35 +26,17 @@
     }
 
     .contact-pre-title {
+        @include mono-eyebrow(16px);
         position: relative;
-        display: -webkit-box;
-        display: -webkit-flex;
-        display: -ms-flexbox;
-        display: flex;
-        -webkit-align-items: center;
-        -webkit-box-align: center;
-        -ms-flex-align: center;
-        align-items: center;
-        margin: 10px 0 40px;
+        margin: 10px 0 20px;
         width: 100%;
         white-space: nowrap;
-        font-size: 32px;
-        display: block;
-        color: $Primary;
-        font-size: 16px;
-        font-family: $CodeFont;
-        font-weight: normal;
-        margin-bottom: 20px;
-        -webkit-box-pack: center;
-        -webkit-justify-content: center;
-        -ms-flex-pack: center;
-        justify-content: center;
         text-align: center;
     }
 
 }
 
-@media (max-width: 768px) {
+@include down(tablet) {
 
     .contact {
         height: 100vh;
@@ -78,7 +51,7 @@
     }
 }
 
-@media (min-width: 1600px) {
+@include up(large) {
     .contact {
         .contact-title {
             font-size: 76px;
@@ -90,7 +63,7 @@
     }
 }
 
-@media (min-width: 2200px) {
+@include up(ultrawide) {
     .contact {
         .contact-title {
             font-size: 90px;

@@ -27,6 +27,10 @@ export interface MenuItem {
 export interface Logo {
   src: string;
   alt: string;
+  // The file's own size in pixels, so the page can reserve the image's space
+  // before it loads. Missing only where there is no file (`data:,`).
+  width?: number;
+  height?: number;
 }
 
 export interface Contact {
@@ -51,6 +55,8 @@ export interface Experience {
   logoKey?: string;
   imgs?: string[];
   image_alt?: string;
+  image_width?: number;
+  image_height?: number;
   // Inconsistent in the source data itself: most entries store a single
   // external link as a one-element array, several store a bare string.
   // Typed as the union it actually is rather than "fixed" here — normalizing
@@ -80,6 +86,8 @@ export interface WorkHistoryEntry {
   description: string[];
   imgs?: string[];
   image_alt?: string;
+  image_width?: number;
+  image_height?: number;
   organization?: string;
   subTitle?: string;
   about?: string;
@@ -137,6 +145,8 @@ export interface FooterConfig {
 
 export interface Project {
   imgs: string[];
+  image_width: number;
+  image_height: number;
   title: string;
   timeframe: string;
   description: string[];

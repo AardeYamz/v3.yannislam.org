@@ -52,31 +52,19 @@
     }
 
     a {
-        display: inline-block;
-        -webkit-text-decoration: none;
         text-decoration: none;
-        -webkit-text-decoration-skip-ink: auto;
         text-decoration-skip-ink: auto;
         color: inherit;
         position: relative;
         overflow: hidden;
-        -webkit-transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-        transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
         cursor: pointer;
-        display: -webkit-box;
-        display: -webkit-flex;
-        display: -ms-flexbox;
         display: flex;
-        -webkit-align-items: center;
-        -webkit-box-align: center;
-        -ms-flex-align: center;
         align-items: center;
         width: 100%;
         background-color: transparent;
         height: 42px;
         padding: 0 20px 2px;
-        -webkit-transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-        transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+        transition: all 0.25s $EasingSite;
         text-align: left;
         white-space: nowrap;
         font-family: $CodeFont;
@@ -108,9 +96,6 @@
         font-family: $CodeFont;
         font-size: 13px;
         font-weight: normal;
-        -webkit-letter-spacing: 0.05em;
-        -moz-letter-spacing: 0.05em;
-        -ms-letter-spacing: 0.05em;
         letter-spacing: 0.05em;
         color: $Secondary;
         margin-bottom: 30px;
@@ -133,7 +118,7 @@
 
 
 
-@media (max-width: 768px) {
+@include down(tablet) {
     ::ng-deep .education-tabs {
         display: block !important;
         max-width: 100% !important;

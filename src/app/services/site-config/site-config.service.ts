@@ -32,7 +32,7 @@ export class SiteConfigService {
 
   // Entries reference a shared logo by "logoKey" instead of repeating the
   // same image URL/alt text everywhere (config.json's "logos" map). Expand
-  // that reference into the "imgs"/"image_alt" shape components already
+  // that reference into the "imgs"/"image_*" shape components already
   // consume, so WorkHistoryComponent etc. don't need to know logos are
   // deduplicated.
   //
@@ -59,7 +59,7 @@ export class SiteConfigService {
         // Voya roles don't each repeat the company description.
         const about = (resolved as { about?: unknown }).about ?? this.data.logoAbout?.[logoKey];
         if (logo) {
-          return { ...resolved, imgs: [logo.src], image_alt: logo.alt, ...(about !== undefined && { about }) };
+          return { ...resolved, imgs: [logo.src], image_alt: logo.alt, image_width: logo.width, image_height: logo.height, ...(about !== undefined && { about }) };
         }
       }
       return resolved;

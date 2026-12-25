@@ -73,7 +73,7 @@
 
 }
 
-@media (min-width: 992px) and (max-width: 1300px) {
+@include between(desktop, desktop-wide) {
     .about-img-container {
         margin-left: auto;
         margin-right: 0;
@@ -86,7 +86,7 @@
 // left a large empty band between the two columns. Scale both up to use
 // the extra room, same breakpoints as the nav bar/typography scaling in
 // styles.scss.
-@media (min-width: 1600px) {
+@include up(large) {
     .about {
         .about-description {
             max-width: 600px;
@@ -117,7 +117,7 @@
     }
 }
 
-@media (min-width: 2200px) {
+@include up(ultrawide) {
     .about {
         .about-description {
             max-width: 680px;
@@ -143,7 +143,7 @@
     }
 }
 
-@media (max-width: 500px) {
+@include down(phone) {
     .about {
         // A fixed width here (rather than 100%, like it was) matters: the
         // base rule's `margin: auto` only centers a box with a real width,

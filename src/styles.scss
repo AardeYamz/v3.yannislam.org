@@ -60,13 +60,13 @@ app-footer {
     padding: 90px 0;
 }
 
-@media (max-width: 768px) {
+@include down(tablet) {
     .section-box {
         padding: 60px 0;
     }
 }
 
-@media (max-width: 480px) {
+@include down(phone) {
     .section-box {
         padding: 40px 0;
     }
@@ -87,15 +87,8 @@ app-footer {
 
 .section-title {
     position: relative;
-    display: -webkit-box;
-    display: -webkit-flex;
-    display: -ms-flexbox;
     display: flex;
-    -webkit-align-items: center;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
     align-items: center;
-    margin: 10px 0 40px;
     width: 100%;
     white-space: nowrap;
     font-size: 32px;
@@ -105,11 +98,8 @@ app-footer {
     margin: 0 0 10px 0;
 
     .n-section-title {
+        @include mono-eyebrow(20px);
         margin-right: 10px;
-        font-family: $CodeFont;
-        font-weight: normal;
-        color: $Primary;
-        font-size: 20px;
         position: relative;
         bottom: 4px;
     }
@@ -145,11 +135,9 @@ app-footer {
     font-size: 13px;
     font-family: $CodeFont;
     line-height: 1;
-    -webkit-text-decoration: none;
     text-decoration: none;
     cursor: pointer;
-    -webkit-transition: border-color 0.25s cubic-bezier(0.645, 0.045, 0.355, 1), color 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-    transition: border-color 0.25s cubic-bezier(0.645, 0.045, 0.355, 1), color 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+    transition: border-color 0.25s $EasingSite, color 0.25s $EasingSite;
     padding: 1.25rem 1.75rem;
 
     @include md-state-layer($Primary, $ShapeFull);
@@ -181,7 +169,6 @@ a {
 }
 
 .underline:after {
-    background: none repeat scroll 0 0 transparent;
     bottom: 3px;
     content: "";
     display: block;
@@ -196,14 +183,6 @@ a {
 .underline:hover:after {
     width: 100%;
     left: 0;
-}
-
-@media (min-width: 768px) and (max-width: 1100px) {
-    .namecard-container {
-        margin: 30px 0 !important;
-        height: 385px !important;
-    }
-
 }
 
 // Bootstrap's own .container snaps to a handful of fixed max-widths per
@@ -234,20 +213,20 @@ a {
 // three terms at any real viewport width, since 94vw only undercuts
 // 100vw-220px above ~3667px, by which point the 1800px cap is already
 // smaller than either.
-@media (min-width: 768px) {
+@include up(tablet) {
     .container {
         max-width: min(1800px, calc(100vw - 220px)) !important;
     }
 }
 
-@media (max-width: 768px) {
+@include down(tablet) {
     .section-title {
         font-size: 24px;
     }
 }
 
 
-@media (max-width: 1000px) {
+@include down(desktop) {
 
     .banner h2,
     .banner h3,
@@ -260,7 +239,7 @@ a {
     }
 }
 
-@media (max-width: 768px) {
+@include down(tablet) {
 
     .banner h2,
     .banner h3,
@@ -270,7 +249,7 @@ a {
 
 }
 
-@media (max-width: 480px) {
+@include down(phone) {
 
     .banner h2,
     .banner h3,
@@ -280,7 +259,7 @@ a {
 
 }
 
-@media (max-width: 376px) {
+@include down(phone-small) {
 
     .banner h2,
     .banner h3,
@@ -290,7 +269,7 @@ a {
 }
 
 
-@media (max-width: 30em) {
+@include down(phone) {
     body {
         font-size: 18px;
     }
@@ -320,7 +299,7 @@ a {
 // order. (header.component.scss runs close to this project's
 // per-component style budget, so the nav-bar rules live here rather than
 // there — see docs/changes/20260811-225106-material-design-3-tokens.md.)
-@media (min-width: 1600px) {
+@include up(large) {
     body {
         font-size: 22px;
     }
@@ -392,7 +371,7 @@ a {
     }
 }
 
-@media (min-width: 2200px) {
+@include up(ultrawide) {
     body {
         font-size: 24px;
     }

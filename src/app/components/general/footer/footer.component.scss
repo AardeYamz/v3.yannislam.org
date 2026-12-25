@@ -24,8 +24,8 @@ footer {
     // the footer, matching the mobile layout.
     .footer-left-bar,
     .footer-right-bar {
-        transition: opacity 0.4s cubic-bezier(0.645, 0.045, 0.355, 1),
-            transform 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+        transition: opacity 0.4s $EasingSite,
+            transform 0.4s $EasingSite;
     }
 
     .footer-sides-collapsed {
@@ -89,12 +89,7 @@ footer {
             position: relative;
             font-family: $CodeFont;
             font-size: 14px;
-            -webkit-letter-spacing: 0.1em;
-            -moz-letter-spacing: 0.1em;
-            -ms-letter-spacing: 0.1em;
             letter-spacing: 0.1em;
-            -webkit-writing-mode: vertical-rl;
-            -ms-writing-mode: tb-rl;
             writing-mode: vertical-rl;
             margin: 20px auto;
             padding: 10px;
@@ -166,7 +161,7 @@ footer {
         opacity: 0;
         transform: translateY(16px);
         transition: opacity 0.3s ease,
-            transform 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform 0.4s $EasingSite;
 
         &-visible {
             opacity: 1;
@@ -218,8 +213,8 @@ footer {
                 font-size: 12px;
                 letter-spacing: 0.1em;
                 color: $Secondary;
-                transition: max-width 0.35s cubic-bezier(0.645, 0.045, 0.355, 1),
-                    margin-left 0.35s cubic-bezier(0.645, 0.045, 0.355, 1),
+                transition: max-width 0.35s $EasingSite,
+                    margin-left 0.35s $EasingSite,
                     opacity 0.25s ease;
             }
 
@@ -241,7 +236,7 @@ footer {
 
         padding: 40px 0 50px;
 
-        @media (max-width: 768px) {
+        @include down(tablet) {
             padding: 16px 0 20px;
         }
 
@@ -255,12 +250,7 @@ footer {
             // which axe doesn't flag; the link still reads as distinct
             // in practice via the hover/focus color change below.
             color: $Secondary;
-            -webkit-transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-            transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-            transition-property: all;
-            transition-duration: 0.25s;
-            transition-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
-            transition-delay: 0s;
+            transition: all 0.25s $EasingSite;
             text-decoration: none;
 
             &:hover,

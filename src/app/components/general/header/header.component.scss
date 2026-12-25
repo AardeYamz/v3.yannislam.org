@@ -5,13 +5,12 @@
 // merges them into one shared rule in the compiled CSS instead of
 // repeating this exact declaration six times.
 %ease-transition {
-    transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1) 0s;
+    transition: all 0.25s $EasingSite 0s;
 }
 
 // Shared by aside and .main-navbar.nav-shadow's translucent backdrops.
 %blur-backdrop {
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
 }
 
 .main-navbar {
@@ -285,7 +284,7 @@
     @extend %icon-button;
 }
 
-@media (max-width: 1050px) {
+@include down(nav) {
     .nav-right {
         gap: 12px;
     }
@@ -382,7 +381,7 @@
     @extend %blur-backdrop;
 }
 
-@media (max-width: 1050px) {
+@include down(nav) {
     nav .nav {
         display: none;
     }
@@ -404,13 +403,13 @@
 // below 768px. Only this band needs the override: below 768px the
 // unreserved base rule already applies, and at 1050px+ the real nav links
 // return and should stay aligned with the reserved section content below.
-@media (min-width: 768px) and (max-width: 1050px) {
+@include between(tablet, nav) {
     .container {
         max-width: min(94vw, 1800px) !important;
     }
 }
 
-@media (min-width: 1050px) {
+@include up(nav) {
 
     .menu-toggle,
     .menu-responsive {

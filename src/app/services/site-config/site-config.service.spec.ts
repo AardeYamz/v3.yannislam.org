@@ -60,6 +60,20 @@ describe('SiteConfigService', () => {
         }
     });
 
+    it('every entry with an image file says how big it is, so the page can hold its space while it loads', () => {
+        const allEntries = [
+            ...service.experiences.work.list,
+            ...service.experiences.volunteering.list,
+            ...service.projects.college.list,
+            ...service.projects.highschool.list,
+        ].filter((entry) => !entry.imgs![0].startsWith('data:'));
+
+        for (const entry of allEntries) {
+            expect(entry.image_width, entry.title).toBeGreaterThan(0);
+            expect(entry.image_height, entry.title).toBeGreaterThan(0);
+        }
+    });
+
     it('exposes the shared logos map keyed by logoKey', () => {
         expect(service.logos['voya']?.src).toContain('assets/images/org-logos/');
         expect(service.logos['voya']?.alt).toBeTruthy();

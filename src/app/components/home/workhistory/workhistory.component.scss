@@ -36,14 +36,6 @@
         .workhistory-box {
             display: table-cell;
             vertical-align: middle;
-            .feature-workhistory {
-                font-size: 13px;
-                font-weight: normal;
-                color: $Primary;
-                font-family: $CodeFont;
-                margin-top: 10px;
-                padding-top: 0;
-            }
             .workhistory-title {
                 font-size: 28px;
                 margin: 0 0 10px;
@@ -56,8 +48,7 @@
             // a shadow that steps up a level on hover/focus like an M3 card.
             .workhistory-description-box {
                 box-shadow: $Elevation1;
-                -webkit-transition: box-shadow 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-                transition: box-shadow 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+                transition: box-shadow 0.25s $EasingSite;
                 position: relative;
                 z-index: 2;
                 padding: 25px;
@@ -73,12 +64,7 @@
             .workhistory-skills {
                 position: relative;
                 z-index: 2;
-                display: -webkit-box;
-                display: -webkit-flex;
-                display: -ms-flexbox;
                 display: flex;
-                -webkit-flex-wrap: wrap;
-                -ms-flex-wrap: wrap;
                 flex-wrap: wrap;
                 padding: 0;
                 margin: 25px 0 10px;
@@ -121,10 +107,12 @@
     }
     .img-feature-workhistory {
         width: 100%;
+        // With the width and height attributes, holds the image's space while it loads.
+        height: auto;
     }
 }
 
-@media (min-width: 768px) and (max-width: 1300px) {
+@include between(tablet, desktop-wide) {
     .img-feature-workhistory-container {
         width: 50%;
     }
@@ -134,7 +122,7 @@
     }
 }
 
-@media (min-width: 768px) {
+@include up(tablet) {
 
     .workhistory-info-right,
     .workhistory-info-left {
@@ -142,7 +130,7 @@
     }
 }
 
-@media (max-width: 768px) {
+@include down(tablet) {
     .img-feature-workhistory-container {
         display: none;
     }
@@ -220,7 +208,7 @@
 /* Track */
 
  ::-webkit-scrollbar-track {
-    box-shadow: inset 0 0 5px #8892b0;
+    box-shadow: inset 0 0 5px $OnSurfaceVariant;
     border-radius: 3px;
 }
 

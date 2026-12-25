@@ -1,10 +1,12 @@
+@use "./../../../../variables.scss" as *;
+
 // Desktop only: below 992px (the width the rest of the site treats as
 // desktop) this renders nothing and the banner keeps its falling logos.
 :host {
     display: none;
 }
 
-@media (min-width: 992px) {
+@include up(desktop) {
     :host {
         display: block;
         position: absolute;
