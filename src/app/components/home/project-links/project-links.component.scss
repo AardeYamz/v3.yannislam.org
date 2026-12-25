@@ -1,151 +1,151 @@
 @use "./../../../../variables.scss" as *;
 
 .project-links-box {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding-bottom: 0;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-bottom: 0;
 }
 
 // The last section on the page keeps the usual space above the footer.
 :host:last-child .project-links-box {
-    padding-bottom: 90px;
+  padding-bottom: 90px;
 }
 
 // Matches the subsection headings WorkHistoryComponent draws beside it.
 .project-links-title {
-    font-size: 22px;
-    margin-bottom: 40px;
+  font-size: 22px;
+  margin-bottom: 40px;
 
-    .n-section-title {
-        font-size: 15px;
-    }
+  .n-section-title {
+    font-size: 15px;
+  }
+
+  &:after {
+    width: 150px;
+  }
+
+  // .section-title never wraps, and "Previous Versions of This Site" is wider
+  // than a small phone: wrap it there and drop the rule beside it.
+  @include down(phone-medium) {
+    white-space: normal;
 
     &:after {
-        width: 150px;
+      display: none;
     }
-
-    // .section-title never wraps, and "Previous Versions of This Site" is wider
-    // than a small phone: wrap it there and drop the rule beside it.
-    @include down(phone-medium) {
-        white-space: normal;
-
-        &:after {
-            display: none;
-        }
-    }
+  }
 }
 
 .project-links-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: 24px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 // The item, not the card, lifts, so the live link on top of the card moves with it.
 .project-link-item {
-    position: relative;
-    transition: transform 0.25s $MotionEasingStandard;
+  position: relative;
+  transition: transform 0.25s $MotionEasingStandard;
 
-    &:hover,
-    &:has(:focus-visible) {
-        transform: translateY(-6px);
+  &:hover,
+  &:has(:focus-visible) {
+    transform: translateY(-6px);
 
-        .project-link-card {
-            box-shadow: $Elevation2;
-        }
-
-        .project-link-title {
-            color: $Primary;
-        }
+    .project-link-card {
+      box-shadow: $Elevation2;
     }
+
+    .project-link-title {
+      color: $Primary;
+    }
+  }
 }
 
 // M3 elevated card, as the work-history description boxes are, lifting on
 // hover and keyboard focus.
 .project-link-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    padding: 25px;
-    background-color: $SurfaceContainer;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 25px;
+  background-color: $SurfaceContainer;
+  color: $OnSurfaceVariant;
+  border-radius: $ShapeMedium;
+  box-shadow: $Elevation1;
+  transition: box-shadow 0.25s $MotionEasingStandard;
+
+  &:hover,
+  &:focus-visible {
     color: $OnSurfaceVariant;
-    border-radius: $ShapeMedium;
-    box-shadow: $Elevation1;
-    transition: box-shadow 0.25s $MotionEasingStandard;
+  }
 
-    &:hover,
-    &:focus-visible {
-        color: $OnSurfaceVariant;
-    }
-
-    &:focus-visible {
-        outline: 2px solid $Primary;
-        outline-offset: 2px;
-    }
+  &:focus-visible {
+    outline: 2px solid $Primary;
+    outline-offset: 2px;
+  }
 }
 
 .project-link-live {
-    position: absolute;
-    // The card's padding: level with the icon.
-    top: 25px;
-    right: 25px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 12px;
-    border: 1px solid $Primary;
-    border-radius: $ShapeFull;
-    font-family: $CodeFont;
-    font-size: 13px;
+  position: absolute;
+  // The card's padding: level with the icon.
+  top: 25px;
+  right: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border: 1px solid $Primary;
+  border-radius: $ShapeFull;
+  font-family: $CodeFont;
+  font-size: 13px;
+  color: $Primary;
+
+  &:hover {
     color: $Primary;
+    text-decoration: underline;
+  }
 
-    &:hover {
-        color: $Primary;
-        text-decoration: underline;
-    }
-
-    &:focus-visible {
-        outline: 2px solid $Primary;
-        outline-offset: 2px;
-    }
+  &:focus-visible {
+    outline: 2px solid $Primary;
+    outline-offset: 2px;
+  }
 }
 
 .project-link-icon {
-    align-self: flex-start;
-    margin-bottom: 20px;
-    font-size: 28px;
-    color: $Primary;
+  align-self: flex-start;
+  margin-bottom: 20px;
+  font-size: 28px;
+  color: $Primary;
 }
 
 .project-link-title {
-    font-size: 24px;
-    color: $OnSurface;
-    transition: color 0.25s $MotionEasingStandard;
+  font-size: 24px;
+  color: $OnSurface;
+  transition: color 0.25s $MotionEasingStandard;
 }
 
 .project-link-description {
-    flex: 1;
-    font-size: 18px;
+  flex: 1;
+  font-size: 18px;
 }
 
 .project-link-domain {
-    @include mono-eyebrow(13px);
+  @include mono-eyebrow(13px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .project-link-card {
-        transition: none;
-    }
+  .project-link-card {
+    transition: none;
+  }
 
-    .project-link-item {
-        transition: none;
+  .project-link-item {
+    transition: none;
 
-        &:hover,
-        &:has(:focus-visible) {
-            transform: none;
-        }
+    &:hover,
+    &:has(:focus-visible) {
+      transform: none;
     }
+  }
 }

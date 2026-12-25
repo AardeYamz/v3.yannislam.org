@@ -8,10 +8,9 @@ import { isPlatformBrowser } from '@angular/common';
 // no longer does N synchronous `document.documentElement.scrollHeight`
 // reads (a forced layout) on every single scroll event.
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ScrollService {
-
   // Domino (Angular's server-side DOM emulation) provides a `window`
   // stand-in during prerendering, but scroll APIs aren't meaningfully
   // implemented there, so this whole service is a no-op on the server —
@@ -61,6 +60,8 @@ export class ScrollService {
   };
 
   private readonly recomputeMaxScroll = () => {
-    this.maxScroll.set(Math.max(document.documentElement.scrollHeight - window.innerHeight, 0));
+    this.maxScroll.set(
+      Math.max(document.documentElement.scrollHeight - window.innerHeight, 0),
+    );
   };
 }

@@ -22,10 +22,7 @@
   "dataGroups": [
     {
       "name": "images-and-fonts",
-      "urls": [
-        "/assets/images/**",
-        "/assets/fonts/**"
-      ],
+      "urls": ["/assets/images/**", "/assets/fonts/**"],
       "cacheConfig": {
         "strategy": "performance",
         "maxSize": 100,

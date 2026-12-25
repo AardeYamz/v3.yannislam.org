@@ -6,183 +6,184 @@
 // docs/proposal-condense-color-tokens.md). Each value is that mode's surface colour at about 90%, except the default
 // mode's, which is deliberately the older, bluer navy (#0a192f).
 :root {
-    --color-card-overlay: rgba(10, 25, 47, 0.89);
+  --color-card-overlay: rgba(10, 25, 47, 0.89);
 }
 
 :root[data-theme="light"] {
-    --color-card-overlay: rgba(244, 241, 234, 0.92);
+  --color-card-overlay: rgba(244, 241, 234, 0.92);
 }
 
 :root[data-theme="dark"] {
-    --color-card-overlay: rgba(5, 7, 12, 0.92);
+  --color-card-overlay: rgba(5, 7, 12, 0.92);
 }
 
 html {
-    // LoadingScreenComponent toggles body { overflow: hidden } while its
-    // overlay is up; without a reserved gutter that removes and re-adds
-    // the scrollbar, shifting the viewport (and every element in this
-    // centred Bootstrap container) ~15px horizontally on both edges of
-    // the boot animation.
-    scrollbar-gutter: stable;
+  // LoadingScreenComponent toggles body { overflow: hidden } while its
+  // overlay is up; without a reserved gutter that removes and re-adds
+  // the scrollbar, shifting the viewport (and every element in this
+  // centred Bootstrap container) ~15px horizontally on both edges of
+  // the boot animation.
+  scrollbar-gutter: stable;
 }
 
 body {
-    margin: 0;
-    width: 100%;
-    min-height: 100%;
-    overflow-x: hidden;
-    -moz-osx-font-smoothing: grayscale;
-    -webkit-font-smoothing: antialiased;
-    background-color: $Surface;
-    color: $OnSurfaceVariant;
-    line-height: 1.3;
-    font-family: $MainFont;
-    font-size: 20px;
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  background-color: $Surface;
+  color: $OnSurfaceVariant;
+  line-height: 1.3;
+  font-family: $MainFont;
+  font-size: 20px;
 }
 
 app-root {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 router-outlet + * {
-    flex: 1 0 auto;
-    width: 100%;
+  flex: 1 0 auto;
+  width: 100%;
 }
 
 app-footer {
-    flex-shrink: 0;
-    width: 100%;
+  flex-shrink: 0;
+  width: 100%;
 }
 
 .section-box {
-    padding: 90px 0;
+  padding: 90px 0;
 }
 
 @include down(tablet) {
-    .section-box {
-        padding: 60px 0;
-    }
+  .section-box {
+    padding: 60px 0;
+  }
 }
 
 @include down(phone) {
-    .section-box {
-        padding: 40px 0;
-    }
+  .section-box {
+    padding: 40px 0;
+  }
 }
 
 .section {
-    background: $Surface;
+  background: $Surface;
 }
 
 .code-font {
-    font-family: $CodeFont;
-
+  font-family: $CodeFont;
 }
 
 .e-font {
-    font-family: $MainFont;
+  font-family: $MainFont;
 }
 
 .section-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  white-space: nowrap;
+  font-size: 32px;
+  font-weight: 600;
+  color: $OnSurface;
+  font-family: $MainFont;
+  margin: 0 0 10px 0;
+
+  .n-section-title {
+    @include mono-eyebrow(20px);
+    margin-right: 10px;
     position: relative;
-    display: flex;
-    align-items: center;
-    width: 100%;
-    white-space: nowrap;
-    font-size: 32px;
-    font-weight: 600;
-    color: $OnSurface;
-    font-family: $MainFont;
-    margin: 0 0 10px 0;
+    bottom: 4px;
+  }
 
-    .n-section-title {
-        @include mono-eyebrow(20px);
-        margin-right: 10px;
-        position: relative;
-        bottom: 4px;
-    }
-
-    &:after {
-        content: '';
-        display: block;
-        height: 1px;
-        width: 300px;
-        background-color: $Outline;
-        position: relative;
-        top: -5px;
-        margin-left: 20px;
-    }
+  &:after {
+    content: "";
+    display: block;
+    height: 1px;
+    width: 300px;
+    background-color: $Outline;
+    position: relative;
+    top: -5px;
+    margin-left: 20px;
+  }
 }
-
-
 
 // M3 outlined button: pill shape, primary-colored outline/label, and a
 // primary-tinted state layer instead of the old hardcoded teal hover fill
 // (which didn't match this site's orange accent at all).
 .main-btn {
-    position: relative;
-    color: $Primary;
-    background-color: transparent;
-    // $Outline (aliases a near-background tone in every mode) leaves this
-    // at ~1.2:1 contrast against the page background in light mode —
-    // well under WCAG's 3:1 non-text minimum, so the button read as
-    // floating text with no visible affordance until hovered. $Primary
-    // keeps the pill shape and state layer while actually being visible.
-    border: 1px solid $Primary;
-    border-radius: $ShapeFull;
-    font-size: 13px;
-    font-family: $CodeFont;
-    line-height: 1;
-    text-decoration: none;
-    cursor: pointer;
-    transition: border-color 0.25s $EasingSite, color 0.25s $EasingSite;
-    padding: 1.25rem 1.75rem;
+  position: relative;
+  color: $Primary;
+  background-color: transparent;
+  // $Outline (aliases a near-background tone in every mode) leaves this
+  // at ~1.2:1 contrast against the page background in light mode —
+  // well under WCAG's 3:1 non-text minimum, so the button read as
+  // floating text with no visible affordance until hovered. $Primary
+  // keeps the pill shape and state layer while actually being visible.
+  border: 1px solid $Primary;
+  border-radius: $ShapeFull;
+  font-size: 13px;
+  font-family: $CodeFont;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.25s $EasingSite,
+    color 0.25s $EasingSite;
+  padding: 1.25rem 1.75rem;
 
-    @include md-state-layer($Primary, $ShapeFull);
+  @include md-state-layer($Primary, $ShapeFull);
 
-    &:focus-visible {
-        outline: 2px solid $Primary;
-        outline-offset: 2px;
-    }
+  &:focus-visible {
+    outline: 2px solid $Primary;
+    outline-offset: 2px;
+  }
 
-    &:focus:not(:focus-visible) {
-        outline: none;
-    }
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
 a {
-    text-decoration: none;
+  text-decoration: none;
 
-    &:hover {
-        text-decoration: none;
-        color: $Primary;
-    }
+  &:hover {
+    text-decoration: none;
+    color: $Primary;
+  }
 }
 
 .underline {
-    text-decoration: none;
-    display: inline-block;
-    position: relative;
-    color: $Primary !important;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  color: $Primary !important;
 }
 
 .underline:after {
-    bottom: 3px;
-    content: "";
-    display: block;
-    height: 1px;
-    left: 50%;
-    position: absolute;
-    background: $Primary;
-    transition: width 0.3s ease 0s, left 0.3s ease 0s;
-    width: 0%;
+  bottom: 3px;
+  content: "";
+  display: block;
+  height: 1px;
+  left: 50%;
+  position: absolute;
+  background: $Primary;
+  transition:
+    width 0.3s ease 0s,
+    left 0.3s ease 0s;
+  width: 0%;
 }
 
 .underline:hover:after {
-    width: 100%;
-    left: 0;
+  width: 100%;
+  left: 0;
 }
 
 // Bootstrap's own .container snaps to a handful of fixed max-widths per
@@ -196,7 +197,7 @@ a {
 // viewport width continuously, capped so it doesn't get unreasonably wide
 // on an ultra-wide monitor.
 .container {
-    max-width: min(94vw, 1800px) !important;
+  max-width: min(94vw, 1800px) !important;
 }
 
 // footer-left-bar/footer-right-bar (the social-icon column and the
@@ -214,65 +215,57 @@ a {
 // 100vw-220px above ~3667px, by which point the 1800px cap is already
 // smaller than either.
 @include up(tablet) {
-    .container {
-        max-width: min(1800px, calc(100vw - 220px)) !important;
-    }
+  .container {
+    max-width: min(1800px, calc(100vw - 220px)) !important;
+  }
 }
 
 @include down(tablet) {
-    .section-title {
-        font-size: 24px;
-    }
+  .section-title {
+    font-size: 24px;
+  }
 }
-
 
 @include down(desktop) {
+  .banner h2,
+  .banner h3,
+  .big-title {
+    font-size: 70px !important;
+  }
 
-    .banner h2,
-    .banner h3,
-    .big-title {
-        font-size: 70px !important;
-    }
-
-    .big-subtitle {
-        font-size: 14px !important;
-    }
+  .big-subtitle {
+    font-size: 14px !important;
+  }
 }
 
 @include down(tablet) {
-
-    .banner h2,
-    .banner h3,
-    .big-title {
-        font-size: 60px !important;
-    }
-
+  .banner h2,
+  .banner h3,
+  .big-title {
+    font-size: 60px !important;
+  }
 }
 
 @include down(phone) {
-
-    .banner h2,
-    .banner h3,
-    .big-title {
-        font-size: 50px !important;
-    }
-
+  .banner h2,
+  .banner h3,
+  .big-title {
+    font-size: 50px !important;
+  }
 }
 
 @include down(phone-small) {
-
-    .banner h2,
-    .banner h3,
-    .big-title {
-        font-size: 40px !important;
-    }
+  .banner h2,
+  .banner h3,
+  .big-title {
+    font-size: 40px !important;
+  }
 }
 
-
 @include down(phone) {
-    body {
-        font-size: 18px;
-    }
+  body {
+    font-size: 18px;
+  }
 }
 
 // The logo's scroll-driven rotation (logoRotationDeg in
@@ -285,7 +278,7 @@ a {
 // edges. Shrinking the logo specifically in that state restores a real
 // buffer around it, at every breakpoint's own scale.
 .nav-shadow .navbar-brand img {
-    width: 42px;
+  width: 42px;
 }
 
 // Scale typography and the nav bar up on large/ultra-wide displays: the
@@ -300,144 +293,144 @@ a {
 // per-component style budget, so the nav-bar rules live here rather than
 // there — see docs/changes/20260811-225106-material-design-3-tokens.md.)
 @include up(large) {
-    body {
-        font-size: 22px;
-    }
+  body {
+    font-size: 22px;
+  }
 
-    .section-title {
-        font-size: 38px;
+  .section-title {
+    font-size: 38px;
 
-        .n-section-title {
-            font-size: 22px;
-        }
+    .n-section-title {
+      font-size: 22px;
     }
+  }
 
-    .banner h2,
-    .banner h3,
-    .big-title {
-        font-size: 100px !important;
-    }
+  .banner h2,
+  .banner h3,
+  .big-title {
+    font-size: 100px !important;
+  }
 
-    .on-top {
-        height: 120px !important;
-    }
+  .on-top {
+    height: 120px !important;
+  }
 
-    .nav-shadow {
-        height: 88px !important;
-    }
+  .nav-shadow {
+    height: 88px !important;
+  }
 
-    .navbar-brand img {
-        width: 64px !important;
-    }
+  .navbar-brand img {
+    width: 64px !important;
+  }
 
-    .nav-shadow .navbar-brand img {
-        width: 54px !important;
-    }
+  .nav-shadow .navbar-brand img {
+    width: 54px !important;
+  }
 
-    .nav-right {
-        gap: 22px !important;
-    }
+  .nav-right {
+    gap: 22px !important;
+  }
 
-    .main-navbar .nav-link {
-        font-size: 15px !important;
-    }
+  .main-navbar .nav-link {
+    font-size: 15px !important;
+  }
 
-    .main-navbar .nav-number {
-        font-size: 14px !important;
-    }
+  .main-navbar .nav-number {
+    font-size: 14px !important;
+  }
 
-    .theme-toggle {
-        width: 54px !important;
-        height: 54px !important;
-        font-size: 23px !important;
-    }
+  .theme-toggle {
+    width: 54px !important;
+    height: 54px !important;
+    font-size: 23px !important;
+  }
 
-    .main-btn {
-        font-size: 15px;
-        padding: 1.5rem 2.25rem;
-    }
+  .main-btn {
+    font-size: 15px;
+    padding: 1.5rem 2.25rem;
+  }
 
-    // Paired with .main-navbar .nav-link's scaling above, same ratio.
-    .footer-credits {
-        font-size: 14px !important;
-    }
+  // Paired with .main-navbar .nav-link's scaling above, same ratio.
+  .footer-credits {
+    font-size: 14px !important;
+  }
 
-    .footer-right-bar a {
-        font-size: 16px !important;
-    }
+  .footer-right-bar a {
+    font-size: 16px !important;
+  }
 
-    .footer-left-bar i {
-        font-size: 22px !important;
-    }
+  .footer-left-bar i {
+    font-size: 22px !important;
+  }
 }
 
 @include up(ultrawide) {
-    body {
-        font-size: 24px;
-    }
+  body {
+    font-size: 24px;
+  }
 
-    .section-title {
-        font-size: 44px;
+  .section-title {
+    font-size: 44px;
 
-        .n-section-title {
-            font-size: 24px;
-        }
+    .n-section-title {
+      font-size: 24px;
     }
+  }
 
-    .banner h2,
-    .banner h3,
-    .big-title {
-        font-size: 120px !important;
-    }
+  .banner h2,
+  .banner h3,
+  .big-title {
+    font-size: 120px !important;
+  }
 
-    .on-top {
-        height: 140px !important;
-    }
+  .on-top {
+    height: 140px !important;
+  }
 
-    .nav-shadow {
-        height: 100px !important;
-    }
+  .nav-shadow {
+    height: 100px !important;
+  }
 
-    .navbar-brand img {
-        width: 72px !important;
-    }
+  .navbar-brand img {
+    width: 72px !important;
+  }
 
-    .nav-shadow .navbar-brand img {
-        width: 60px !important;
-    }
+  .nav-shadow .navbar-brand img {
+    width: 60px !important;
+  }
 
-    .nav-right {
-        gap: 26px !important;
-    }
+  .nav-right {
+    gap: 26px !important;
+  }
 
-    .main-navbar .nav-link {
-        font-size: 17px !important;
-    }
+  .main-navbar .nav-link {
+    font-size: 17px !important;
+  }
 
-    .main-navbar .nav-number {
-        font-size: 16px !important;
-    }
+  .main-navbar .nav-number {
+    font-size: 16px !important;
+  }
 
-    .theme-toggle {
-        width: 60px !important;
-        height: 60px !important;
-        font-size: 26px !important;
-    }
+  .theme-toggle {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 26px !important;
+  }
 
-    .main-btn {
-        font-size: 17px;
-        padding: 1.75rem 2.75rem;
-    }
+  .main-btn {
+    font-size: 17px;
+    padding: 1.75rem 2.75rem;
+  }
 
-    .footer-credits {
-        font-size: 16px !important;
-    }
+  .footer-credits {
+    font-size: 16px !important;
+  }
 
-    .footer-right-bar a {
-        font-size: 18px !important;
-    }
+  .footer-right-bar a {
+    font-size: 18px !important;
+  }
 
-    .footer-left-bar i {
-        font-size: 25px !important;
-    }
+  .footer-left-bar i {
+    font-size: 25px !important;
+  }
 }

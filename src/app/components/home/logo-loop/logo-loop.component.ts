@@ -7,7 +7,8 @@ import logoGeometry from 'src/generated/logo-geometry.json';
 // `line` polygon: pulled in by half the stroke, which puts the stroke's outer edge on the logo's real edge and keeps
 // the outlined mark the size of the filled one with equal gaps. The stroke width is the geometry's `stroke` too (set on
 // the polygons in the template), so the two cannot disagree.
-const PIECES: readonly { fill: string; points: string }[] = logoGeometry.pieces.map(p => ({ fill: p.fill, points: p.line }));
+const PIECES: readonly { fill: string; points: string }[] =
+  logoGeometry.pieces.map((p) => ({ fill: p.fill, points: p.line }));
 
 interface Piece {
   index: number;
@@ -21,7 +22,7 @@ interface Piece {
 }
 
 const BASE_PIECES: Piece[] = PIECES.map((p, index) => {
-  const pts = p.points.split(' ').map(xy => xy.split(',').map(Number));
+  const pts = p.points.split(' ').map((xy) => xy.split(',').map(Number));
   const xs = pts.map(([x]) => x);
   const ys = pts.map(([, y]) => y);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2;
@@ -30,7 +31,7 @@ const BASE_PIECES: Piece[] = PIECES.map((p, index) => {
 });
 
 const PIECE_LIST: readonly Piece[] = [...BASE_PIECES]
-  .sort((a, b) => (a.cx + a.cy) - (b.cx + b.cy))
+  .sort((a, b) => a.cx + a.cy - (b.cx + b.cy))
   .map((p, rank) => ({ ...p, rank }))
   .sort((a, b) => a.index - b.index);
 
@@ -38,7 +39,7 @@ const PIECE_LIST: readonly Piece[] = [...BASE_PIECES]
   selector: 'app-logo-loop',
   templateUrl: './logo-loop.component.html',
   styleUrls: ['./logo-loop.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LogoLoopComponent {
   private themeService = inject(ThemeService);
@@ -50,9 +51,12 @@ export class LogoLoopComponent {
   // one flat colour for light/dark (same rule as the loading screen).
   pieceFill(piece: Piece): string {
     switch (this.themeService.mode()) {
-      case 'light': return '#000000';
-      case 'dark': return '#ffffff';
-      default: return piece.fill;
+      case 'light':
+        return '#000000';
+      case 'dark':
+        return '#ffffff';
+      default:
+        return piece.fill;
     }
   }
 }

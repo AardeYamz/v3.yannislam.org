@@ -1,240 +1,235 @@
 @use "./../../../../variables.scss" as *;
 .subsection-title {
-    font-size: 22px;
+  font-size: 22px;
 
-    .n-section-title {
-        font-size: 15px;
-    }
+  .n-section-title {
+    font-size: 15px;
+  }
 
-    &:after {
-        width: 150px;
-    }
+  &:after {
+    width: 150px;
+  }
 }
 
 .workhistory {
-    .workhistory-container {
-        margin: 75px auto;
-        // The carousel/photo column is a fixed 600px and the info column is
-        // only ever 50% of *this* container (not the section), so once
-        // .container tracks the viewport instead of Bootstrap's 1320px cap
-        // (see .container in styles.scss) a wide window left this row
-        // packed to the left with a large gap on the right. 1320px matches
-        // the width these proportions were originally tuned against.
-        max-width: 1320px;
-        .workhistory-info-left {
-            width: 50%;
-            margin-right: -57px;
-            margin-left: 0px;
-            display: table;
-        }
-        .workhistory-info-right {
-            width: 50%;
-            margin-left: -57px;
-            margin-right: 0px;
-            display: table;
-        }
-        .workhistory-box {
-            display: table-cell;
-            vertical-align: middle;
-            .workhistory-title {
-                font-size: 28px;
-                margin: 0 0 10px;
-                color: $OnSurface;
-            }
-            .workhistory-subtitle {
-                color: $Primary;
-            }
-            // M3 elevated card: surface-container fill, medium corner, and
-            // a shadow that steps up a level on hover/focus like an M3 card.
-            .workhistory-description-box {
-                box-shadow: $Elevation1;
-                transition: box-shadow 0.25s $EasingSite;
-                position: relative;
-                z-index: 2;
-                padding: 25px;
-                background-color: $SurfaceContainer;
-                color: $OnSurfaceVariant;
-                font-size: 19px;
-                border-radius: $ShapeMedium;
-
-                &:hover, &:focus-within {
-                    box-shadow: $Elevation2;
-                }
-            }
-            .workhistory-skills {
-                position: relative;
-                z-index: 2;
-                display: flex;
-                flex-wrap: wrap;
-                padding: 0;
-                margin: 25px 0 10px;
-                list-style: none;
-                li {
-                    margin-right: 0;
-                    font-family: $CodeFont;
-                    font-size: 13px;
-                    color: $OnSurfaceVariant;
-                    margin-bottom: 7px;
-                    white-space: nowrap;
-                    .skills{
-                      padding-bottom: 5px;
-                    }
-                }
-            }
-            .workhistory-links {
-                margin-top: 10px;
-                .workhistory-link {
-                    color: inherit;
-                }
-                app-icon {
-                    font-size: 22px;
-                }
-            }
-        }
+  .workhistory-container {
+    margin: 75px auto;
+    // The carousel/photo column is a fixed 600px and the info column is
+    // only ever 50% of *this* container (not the section), so once
+    // .container tracks the viewport instead of Bootstrap's 1320px cap
+    // (see .container in styles.scss) a wide window left this row
+    // packed to the left with a large gap on the right. 1320px matches
+    // the width these proportions were originally tuned against.
+    max-width: 1320px;
+    .workhistory-info-left {
+      width: 50%;
+      margin-right: -57px;
+      margin-left: 0px;
+      display: table;
     }
+    .workhistory-info-right {
+      width: 50%;
+      margin-left: -57px;
+      margin-right: 0px;
+      display: table;
+    }
+    .workhistory-box {
+      display: table-cell;
+      vertical-align: middle;
+      .workhistory-title {
+        font-size: 28px;
+        margin: 0 0 10px;
+        color: $OnSurface;
+      }
+      .workhistory-subtitle {
+        color: $Primary;
+      }
+      // M3 elevated card: surface-container fill, medium corner, and
+      // a shadow that steps up a level on hover/focus like an M3 card.
+      .workhistory-description-box {
+        box-shadow: $Elevation1;
+        transition: box-shadow 0.25s $EasingSite;
+        position: relative;
+        z-index: 2;
+        padding: 25px;
+        background-color: $SurfaceContainer;
+        color: $OnSurfaceVariant;
+        font-size: 19px;
+        border-radius: $ShapeMedium;
+
+        &:hover,
+        &:focus-within {
+          box-shadow: $Elevation2;
+        }
+      }
+      .workhistory-skills {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0;
+        margin: 25px 0 10px;
+        list-style: none;
+        li {
+          margin-right: 0;
+          font-family: $CodeFont;
+          font-size: 13px;
+          color: $OnSurfaceVariant;
+          margin-bottom: 7px;
+          white-space: nowrap;
+          .skills {
+            padding-bottom: 5px;
+          }
+        }
+      }
+      .workhistory-links {
+        margin-top: 10px;
+        .workhistory-link {
+          color: inherit;
+        }
+        app-icon {
+          font-size: 22px;
+        }
+      }
+    }
+  }
 }
 
 // Visible at any width >= 768px, hidden below that, where
 // .workhistory-info-right/-left's background-image takes over instead (see
 // the max-width: 768px block below).
 .img-feature-workhistory-container {
-    width: 600px;
-    display: table;
-    height: -webkit-fill-available;
-    .img-feature-workhistory-box {
-        display: table-cell;
-        vertical-align: middle;
-    }
-    .img-feature-workhistory {
-        width: 100%;
-        // With the width and height attributes, holds the image's space while it loads.
-        height: auto;
-    }
+  width: 600px;
+  display: table;
+  height: -webkit-fill-available;
+  .img-feature-workhistory-box {
+    display: table-cell;
+    vertical-align: middle;
+  }
+  .img-feature-workhistory {
+    width: 100%;
+    // With the width and height attributes, holds the image's space while it loads.
+    height: auto;
+  }
 }
 
 @include between(tablet, desktop-wide) {
-    .img-feature-workhistory-container {
-        width: 50%;
-    }
-    .workhistory-info-right,
-    .workhistory-info-left {
-        width: 50%;
-    }
+  .img-feature-workhistory-container {
+    width: 50%;
+  }
+  .workhistory-info-right,
+  .workhistory-info-left {
+    width: 50%;
+  }
 }
 
 @include up(tablet) {
-
-    .workhistory-info-right,
-    .workhistory-info-left {
-        background-image: none !important;
-    }
+  .workhistory-info-right,
+  .workhistory-info-left {
+    background-image: none !important;
+  }
 }
 
 @include down(tablet) {
-    .img-feature-workhistory-container {
-        display: none;
+  .img-feature-workhistory-container {
+    display: none;
+  }
+  .workhistory {
+    .workhistory-container {
+      height: 100% !important;
+      margin: 33px 0 !important;
+      .workhistory-info-left {
+        width: 100%;
+      }
+      .workhistory-info-right {
+        width: 100%;
+      }
+      .workhistory-description-box {
+        padding: 0px !important;
+        box-shadow: none !important;
+        position: relative;
+        z-index: 2;
+        padding: 25px;
+        background-color: transparent !important;
+        color: $OnSurfaceVariant;
+        font-size: 19px;
+        border-radius: $ShapeMedium;
+      }
+      .workhistory-info-right,
+      .workhistory-info-left {
+        display: block !important;
+        margin: 0px !important;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        border-radius: $ShapeMedium;
+        .workhistory-box {
+          display: block;
+        }
+      }
     }
-    .workhistory {
-        .workhistory-container {
-            height: 100% !important;
-            margin: 33px 0 !important;
-            .workhistory-info-left {
-                width: 100%;
-            }
-            .workhistory-info-right {
-                width: 100%;
-            }
-            .workhistory-description-box {
-                padding: 0px !important;
-                box-shadow: none !important;
-                position: relative;
-                z-index: 2;
-                padding: 25px;
-                background-color: transparent !important;
-                color: $OnSurfaceVariant;
-                font-size: 19px;
-                border-radius: $ShapeMedium;
-            }
-            .workhistory-info-right,
-            .workhistory-info-left {
-                display: block !important;
-                margin: 0px !important;
-                background-size: cover;
-                background-position: center;
-                background-repeat: no-repeat;
-                border-radius: $ShapeMedium;
-                .workhistory-box {
-                    display: block;
-                }
-            }
-        }
-        .workhistory-info-right,
-        .workhistory-info-left {
-            padding: 0px;
-        }
-        .text-right,
-        .text-left {
-            text-align: center !important;
-        }
-        .justify-content-end {
-            justify-content: center !important;
-        }
-        .justify-content-start {
-            justify-content: center !important;
-        }
-
-
-        .workhistory-info-right .workhistory-box,
-        .workhistory-info-left .workhistory-box {
-            padding: 20px;
-            background: var(--color-card-overlay);
-        }
+    .workhistory-info-right,
+    .workhistory-info-left {
+      padding: 0px;
     }
+    .text-right,
+    .text-left {
+      text-align: center !important;
+    }
+    .justify-content-end {
+      justify-content: center !important;
+    }
+    .justify-content-start {
+      justify-content: center !important;
+    }
+
+    .workhistory-info-right .workhistory-box,
+    .workhistory-info-left .workhistory-box {
+      padding: 20px;
+      background: var(--color-card-overlay);
+    }
+  }
 }
 
 .img-container {
-    overflow: auto;
-    border-radius: $ShapeMedium;
+  overflow: auto;
+  border-radius: $ShapeMedium;
 }
-
 
 /* width */
 
 ::-webkit-scrollbar {
-    width: 7px;
+  width: 7px;
 }
-
 
 /* Track */
 
- ::-webkit-scrollbar-track {
-    box-shadow: inset 0 0 5px $OnSurfaceVariant;
-    border-radius: 3px;
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px $OnSurfaceVariant;
+  border-radius: 3px;
 }
-
 
 /* Handle */
 
- ::-webkit-scrollbar-thumb {
-    background: $Primary;
-    border-radius: 3px;
+::-webkit-scrollbar-thumb {
+  background: $Primary;
+  border-radius: 3px;
 }
-
 
 /* Handle on hover */
 
 ::-webkit-scrollbar-thumb:hover {
-    background: $Primary;
+  background: $Primary;
 }
 
 .text-left {
-    text-align: left;
-    z-index: 1; 
-    position: relative;
+  text-align: left;
+  z-index: 1;
+  position: relative;
 }
 
 .text-right {
-    text-align: right;
-    z-index: 1;
-    position: relative;
+  text-align: right;
+  z-index: 1;
+  position: relative;
 }

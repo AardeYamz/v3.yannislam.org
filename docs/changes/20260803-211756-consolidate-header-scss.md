@@ -23,6 +23,7 @@ template, in case a class was wired up conditionally or from a service.
 ## What was removed
 
 ### 1. `.cv-btn` (two declarations, `.menu-responsive li .cv-btn` and a
+
 top-level `.main-navbar .cv-btn`)
 
 No element in `header.component.html` — in any commit in the file's
@@ -36,6 +37,7 @@ file. (The `downloadResume()`/`ResumeService` TypeScript itself is out of
 scope for a `.scss`-only cleanup and was left alone.)
 
 ### 2. `.flag-text`, `.arrow-language`, `.arrow-active`, and the two
+
 `::ng-deep .dropdown-toggle` / `::ng-deep .dropdown-menu.show` rules
 
 These are styles for a language-switcher dropdown (flag icon, arrow
@@ -50,6 +52,7 @@ templates too, this was checked especially carefully — but the header
 has no child components that could render these classes either.
 
 ### 3. Redundant `-webkit-box-pack` / `-webkit-box-align` declarations
+
 (in `.main-navbar aside` and `.main-navbar aside nav`)
 
 These are properties from the old 2009 `display: -webkit-box` flexbox
@@ -62,13 +65,13 @@ Confirmed empirically too: this component renders identically with or
 without these two declarations at every breakpoint tested (see
 Verification).
 
-## What was *not* touched (considered and rejected)
+## What was _not_ touched (considered and rejected)
 
 - **`.menu-wrapper`'s `top/left/right/bottom: 0` and `z-index: 11`** — a
   `getComputedStyle()` check in a real browser session shows
   `.menu-wrapper` is `position: static`, which means these inset/z-index
   properties currently have no effect (inset properties only apply to
-  positioned elements). They *look* dead by the same reasoning as the
+  positioned elements). They _look_ dead by the same reasoning as the
   `-webkit-box-*` properties above, but removing "currently inert"
   properties from a rule that's still actively used for other properties
   (`width`, `height`, `cursor`) is a different, less certain kind of
@@ -92,11 +95,11 @@ Verification).
 
 ## Before / after
 
-| | Before | After |
-|---|---|---|
-| Source file length | 386 lines / 10,027 bytes | 337 lines / 9,077 bytes |
-| Compiled component style size (`anyComponentStyle` budget check) | 5.52 kB | 4.74 kB |
-| Budget status (`maximumWarning: 5kb`) | **Exceeded by 519 bytes** | Within budget (≈260 bytes of headroom) |
+|                                                                  | Before                    | After                                  |
+| ---------------------------------------------------------------- | ------------------------- | -------------------------------------- |
+| Source file length                                               | 386 lines / 10,027 bytes  | 337 lines / 9,077 bytes                |
+| Compiled component style size (`anyComponentStyle` budget check) | 5.52 kB                   | 4.74 kB                                |
+| Budget status (`maximumWarning: 5kb`)                            | **Exceeded by 519 bytes** | Within budget (≈260 bytes of headroom) |
 
 `npx ng build` (production configuration) now completes with no
 `header.component.scss exceeded maximum budget` warning at all.

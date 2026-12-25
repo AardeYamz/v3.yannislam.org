@@ -9,11 +9,11 @@ import { ProjectLinkSection } from 'src/app/services/site-config/site-config.mod
 // each with a hover preview. Used for both the active projects and the
 // previous versions of this site (see projects.component.html).
 @Component({
-    selector: 'app-project-links',
-    imports: [AosDirective, LinkPreviewDirective, IconComponent],
-    templateUrl: './project-links.component.html',
-    styleUrls: ['./project-links.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+  selector: 'app-project-links',
+  imports: [AosDirective, LinkPreviewDirective, IconComponent],
+  templateUrl: './project-links.component.html',
+  styleUrls: ['./project-links.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectLinksComponent {
   readonly section = input.required<ProjectLinkSection>();

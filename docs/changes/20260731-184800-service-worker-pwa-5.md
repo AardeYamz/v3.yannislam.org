@@ -31,17 +31,19 @@ that are worth recording since they'd trip up a re-run:
   re-running `npm install`.
 
 What the schematic did correctly, left as-is:
+
 - `angular.json`: added `"serviceWorker": "ngsw-config.json"` to the
   production build configuration.
 - `package.json`: added the `@angular/service-worker` dependency (see
   above for the version pin).
 - `src/app/app.module.ts`: added `ServiceWorkerModule.register('ngsw-worker.js',
-  { enabled: !isDevMode(), registrationStrategy: 'registerWhenStable:30000' })`
+{ enabled: !isDevMode(), registrationStrategy: 'registerWhenStable:30000' })`
   to `AppModule`'s `imports` (only reformatted, no logic changes, to drop
   some stray blank lines the schematic's code-mod left behind).
 - Generated `ngsw-config.json`, rewritten — see below.
 
 What the schematic got wrong for this repo, and was reverted/replaced:
+
 - **`src/index.html`**: the schematic re-serialized the entire `<head>`
   through its HTML parser, collapsing several multi-line `<meta>` tags onto
   one line and turning `async` into `async=""` — pure noise, no functional
@@ -142,24 +144,14 @@ the app shell and the large binary assets under `src/assets/images/` and
       "name": "app",
       "installMode": "prefetch",
       "resources": {
-        "files": [
-          "/favicon.ico",
-          "/index.csr.html",
-          "/index.html",
-          "/manifest.webmanifest",
-          "/*.css",
-          "/*.js"
-        ]
+        "files": ["/favicon.ico", "/index.csr.html", "/index.html", "/manifest.webmanifest", "/*.css", "/*.js"]
       }
     }
   ],
   "dataGroups": [
     {
       "name": "images-and-fonts",
-      "urls": [
-        "/assets/images/**",
-        "/assets/fonts/**"
-      ],
+      "urls": ["/assets/images/**", "/assets/fonts/**"],
       "cacheConfig": {
         "strategy": "freshness",
         "maxSize": 100,
@@ -183,33 +175,34 @@ references.
 
 **Images and fonts — moved out of `assetGroups` entirely, into a
 `freshness`-strategy `dataGroup`.** The task called for "lazy install mode
-+ a freshness/short-`maxAge` strategy" for these; in practice those two
-don't compose the way that phrasing suggests, so this went with whichever
-of the two actually delivers on the "don't serve a stale image/font after
-a deploy" goal. Angular's service worker checks `assetGroups` before
-`dataGroups` on every fetch (`ngsw-worker.js`'s `AppVersion.handleFetch`) —
-if a URL matches an `assetGroup` pattern, that group's own (hash-manifest-driven,
-all-or-nothing-per-version) caching handles it and the request never
-reaches `dataGroups` at all. `assetGroups` don't support `cacheConfig`
-(`strategy`/`maxAge`/`timeout`) — that's a `dataGroups`-only concept. So an
-`assetGroup` (even `installMode: "lazy"`) covering the same
-`/assets/images/**` and `/assets/fonts/**` paths as a `freshness`
-`dataGroup` would make the `dataGroup` entry dead code for every file the
-`assetGroup` already claims — freshness would never actually apply.
-Dropping the `assetGroup` for these paths and relying solely on the
-`dataGroup` gets a stronger version of what "lazy" was meant to provide
-(nothing here is prefetched at install; it's fetched purely on demand) and
-makes the `freshness` strategy the one that's actually live: each request
-tries the network first (up to the `3s` timeout), only falling back to a
-cached copy if the network doesn't respond in time, and any cached copy is
-evicted after `1h` (`maxAge`) regardless. That means a new photo or font
-file pushed in a deploy is visible on next load without the visiting
-browser needing to detect a whole new app version first — the tradeoff
-being one network round-trip per image/font on every visit (bounded to
-`3s` before falling back to cache), rather than an unconditional cache hit.
-`maxSize: 100` bounds how many distinct images/fonts get held in this
-cache at once (LRU eviction beyond that), since unlike the hash-versioned
-app shell, nothing here is cleaned up by an app-version boundary.
+
+- a freshness/short-`maxAge` strategy" for these; in practice those two
+  don't compose the way that phrasing suggests, so this went with whichever
+  of the two actually delivers on the "don't serve a stale image/font after
+  a deploy" goal. Angular's service worker checks `assetGroups` before
+  `dataGroups` on every fetch (`ngsw-worker.js`'s `AppVersion.handleFetch`) —
+  if a URL matches an `assetGroup` pattern, that group's own (hash-manifest-driven,
+  all-or-nothing-per-version) caching handles it and the request never
+  reaches `dataGroups` at all. `assetGroups` don't support `cacheConfig`
+  (`strategy`/`maxAge`/`timeout`) — that's a `dataGroups`-only concept. So an
+  `assetGroup` (even `installMode: "lazy"`) covering the same
+  `/assets/images/**` and `/assets/fonts/**` paths as a `freshness`
+  `dataGroup` would make the `dataGroup` entry dead code for every file the
+  `assetGroup` already claims — freshness would never actually apply.
+  Dropping the `assetGroup` for these paths and relying solely on the
+  `dataGroup` gets a stronger version of what "lazy" was meant to provide
+  (nothing here is prefetched at install; it's fetched purely on demand) and
+  makes the `freshness` strategy the one that's actually live: each request
+  tries the network first (up to the `3s` timeout), only falling back to a
+  cached copy if the network doesn't respond in time, and any cached copy is
+  evicted after `1h` (`maxAge`) regardless. That means a new photo or font
+  file pushed in a deploy is visible on next load without the visiting
+  browser needing to detect a whole new app version first — the tradeoff
+  being one network round-trip per image/font on every visit (bounded to
+  `3s` before falling back to cache), rather than an unconditional cache hit.
+  `maxSize: 100` bounds how many distinct images/fonts get held in this
+  cache at once (LRU eviction beyond that), since unlike the hash-versioned
+  app shell, nothing here is cleaned up by an app-version boundary.
 
 The prior default catch-all `assets` group (matching every
 `svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2` file anywhere
@@ -240,7 +233,7 @@ left for a separate group to cover.
 ## Verification
 
 - `npx ng build --configuration production` — succeeds. `dist/
-  v3.yannislam.org/browser/` contains `ngsw-worker.js` and `ngsw.json`
+v3.yannislam.org/browser/` contains `ngsw-worker.js` and `ngsw.json`
   alongside the existing hashed bundles and `manifest.webmanifest`.
   Inspected the generated `ngsw.json`: the `app` asset group's `urls` list
   is exactly the hashed JS/CSS bundles + shell files (`favicon.ico`,

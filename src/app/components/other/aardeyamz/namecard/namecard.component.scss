@@ -15,99 +15,101 @@
 // #203); the stacked layout below no longer hides those points at all.
 // Cursor stays default for the same reason — there is nothing to click.
 .namecard {
-    .namecard-accordion {
-        display: flex;
-        flex-direction: row;
-        align-items: stretch;
-        gap: 20px;
-        min-height: 460px;
-        width: 100%;
+  .namecard-accordion {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 20px;
+    min-height: 460px;
+    width: 100%;
+  }
+
+  .namecard-item {
+    position: relative;
+    flex: 1 1 0;
+    // A real floor rather than 0: at flex-grow: 3 on the hovered card,
+    // the other two split what's left at flex-grow: 1 each — plenty of
+    // room most of the time, but with min-width: 0 there was nothing
+    // stopping them from being squeezed well past comfortable if the
+    // row itself is narrow, wrapping their text tightly against the
+    // padding. This caps how far a collapsed sibling can shrink so its
+    // text always keeps some breathing room.
+    min-width: 190px;
+    overflow: hidden;
+    border-radius: $ShapeLarge;
+    background-color: $SurfaceContainer;
+    // M3 elevated card: level1 at rest, level3 while it's the
+    // hovered/expanded card in the row.
+    box-shadow: $Elevation1;
+    transition:
+      flex-grow 0.5s $EasingAccelerate,
+      box-shadow 0.25s ease;
+
+    @include md-state-layer($Primary, $ShapeLarge);
+
+    // Was flex-grow: 3 — with only two siblings splitting the leftover
+    // space, that grew the hovered card enough to crowd both of them
+    // against their new min-width floor above instead of just one.
+    &:hover {
+      flex-grow: 2;
+      box-shadow: $Elevation3;
     }
+  }
 
-    .namecard-item {
-        position: relative;
-        flex: 1 1 0;
-        // A real floor rather than 0: at flex-grow: 3 on the hovered card,
-        // the other two split what's left at flex-grow: 1 each — plenty of
-        // room most of the time, but with min-width: 0 there was nothing
-        // stopping them from being squeezed well past comfortable if the
-        // row itself is narrow, wrapping their text tightly against the
-        // padding. This caps how far a collapsed sibling can shrink so its
-        // text always keeps some breathing room.
-        min-width: 190px;
-        overflow: hidden;
-        border-radius: $ShapeLarge;
-        background-color: $SurfaceContainer;
-        // M3 elevated card: level1 at rest, level3 while it's the
-        // hovered/expanded card in the row.
-        box-shadow: $Elevation1;
-        transition: flex-grow 0.5s $EasingAccelerate, box-shadow 0.25s ease;
+  .namecard-item-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    height: 100%;
+    min-width: 220px;
+    padding: 2rem 1.75rem;
+    box-sizing: border-box;
+  }
 
-        @include md-state-layer($Primary, $ShapeLarge);
+  .namecard-header {
+    width: 100%;
+  }
 
-        // Was flex-grow: 3 — with only two siblings splitting the leftover
-        // space, that grew the hovered card enough to crowd both of them
-        // against their new min-width floor above instead of just one.
-        &:hover {
-            flex-grow: 2;
-            box-shadow: $Elevation3;
-        }
-    }
+  .namecard-title {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: $Emphasis;
+    transition: font-size 0.5s $EasingAccelerate;
+  }
 
-    .namecard-item-inner {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        height: 100%;
-        min-width: 220px;
-        padding: 2rem 1.75rem;
-        box-sizing: border-box;
-    }
+  .namecard-description {
+    font-size: 15px;
+    color: $Primary;
+    transition: font-size 0.5s $EasingAccelerate;
+  }
 
-    .namecard-header {
-        width: 100%;
-    }
+  .namecard-item:hover .namecard-title {
+    font-size: 26px;
+  }
 
-    .namecard-title {
-        margin: 0 0 10px;
-        font-size: 20px;
+  .namecard-item:hover .namecard-description {
+    font-size: 20px;
+  }
+
+  .namecard-skills {
+    width: 100%;
+    padding: 0 0 0 1.1em;
+    margin: 20px 0 0 0;
+    list-style-type: disc;
+
+    li {
+      font-size: 12px;
+      color: $Emphasis;
+      line-height: 1.75;
+      margin-bottom: 8px;
+      font-family: $CodeFont;
+
+      &::marker {
         color: $Emphasis;
-        transition: font-size 0.5s $EasingAccelerate;
+      }
     }
-
-    .namecard-description {
-        font-size: 15px;
-        color: $Primary;
-        transition: font-size 0.5s $EasingAccelerate;
-    }
-
-    .namecard-item:hover .namecard-title {
-        font-size: 26px;
-    }
-
-    .namecard-item:hover .namecard-description {
-        font-size: 20px;
-    }
-
-    .namecard-skills {
-        width: 100%;
-        padding: 0 0 0 1.1em;
-        margin: 20px 0 0 0;
-        list-style-type: disc;
-
-        li {
-            font-size: 12px;
-            color: $Emphasis;
-            line-height: 1.75;
-            margin-bottom: 8px;
-            font-family: $CodeFont;
-
-            &::marker {
-                color: $Emphasis;
-            }
-        }
-    }
+  }
 }
 
 // Below this width there isn't enough room for the horizontal row's
@@ -129,29 +131,28 @@
 // and reveal the rest on hover/focus, which a touch screen cannot do at all
 // and which made each box a tab stop for keyboard users; the boxes are no
 // longer focusable (see the top of this file), so nothing is hidden here.
-@include down(nav){
-    .namecard{
-        .namecard-accordion {
-            flex-direction: column;
-            height: auto;
-            min-height: 0;
-        }
-
-        .namecard-item {
-            flex: none;
-            min-height: 0;
-            overflow: visible;
-        }
-
-        .namecard-item-inner {
-            min-width: unset;
-            width: 100%;
-            height: auto;
-        }
-
+@include down(nav) {
+  .namecard {
+    .namecard-accordion {
+      flex-direction: column;
+      height: auto;
+      min-height: 0;
     }
+
+    .namecard-item {
+      flex: none;
+      min-height: 0;
+      overflow: visible;
+    }
+
+    .namecard-item-inner {
+      min-width: unset;
+      width: 100%;
+      height: auto;
+    }
+  }
 }
 
 .text-center {
-    text-align: center;
+  text-align: center;
 }
