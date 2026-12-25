@@ -58,15 +58,12 @@ test.describe('home sections', () => {
 
       // Below 768px (workhistory.component.scss) the org image becomes a
       // CSS background-image on the info card via LogoFallbackBgDirective
-      // instead of a foreground <img> — neither the carousel's copy nor the
-      // static thumbnail is visible there, by design.
+      // instead of a foreground <img> — the thumbnail is not visible there, by
+      // design.
       if (!isMobile) {
-        // Each entry also carries an owl-carousel copy of the same image,
-        // which stays hidden until the carousel widget finishes initializing
-        // — the static thumbnail is the reliable one to assert on. It is
-        // loading="lazy": Firefox only fetches it near the viewport (Chromium
-        // starts far earlier), and until then it has no size and reads as
-        // hidden, so scroll to it first, as a visitor would.
+        // The thumbnail is loading="lazy": Firefox only fetches it near the
+        // viewport (Chromium starts far earlier), and until then it has no
+        // size and reads as hidden, so scroll to it first, as a visitor would.
         const thumb = entry.locator('.img-feature-workhistory-container img.img-feature-workhistory');
         await thumb.scrollIntoViewIfNeeded();
         await expect(thumb).toBeVisible();
