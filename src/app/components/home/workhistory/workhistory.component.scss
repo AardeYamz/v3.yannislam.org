@@ -110,18 +110,11 @@
   }
 }
 
-// .owl-carousel-o (multiple images -- see #visual in the .html) and
-// .img-feature-workhistory-container (a single image) are now mutually
-// exclusive per entry instead of both always being in the DOM with CSS
-// picking which one to show at which breakpoint, so they share the same
-// responsive visibility: visible at any width >= 768px, hidden below that
-// (where .workhistory-info-right/-left's background-image takes over
-// instead -- see the max-width: 768px block below).
-.owl-carousel-o,
+// Visible at any width >= 768px, hidden below that, where
+// .workhistory-info-right/-left's background-image takes over instead (see
+// the max-width: 768px block below).
 .img-feature-workhistory-container {
   width: 600px;
-}
-.img-feature-workhistory-container {
   display: table;
   height: -webkit-fill-available;
   .img-feature-workhistory-box {
@@ -134,7 +127,6 @@
 }
 
 @media (min-width: 768px) and (max-width: 1300px) {
-  .owl-carousel-o,
   .img-feature-workhistory-container {
     width: 50%;
   }
@@ -152,7 +144,6 @@
 }
 
 @media (max-width: 768px) {
-  .owl-carousel-o,
   .img-feature-workhistory-container {
     display: none;
   }
@@ -213,23 +204,9 @@
   }
 }
 
-::ng-deep .owl-theme .owl-dots .owl-dot.active span,
-::ng-deep .owl-theme .owl-dots .owl-dot:hover span {
-  background-color: white !important;
-}
-
-::ng-deep .owl-theme .owl-dots .owl-dot span {
-  background: #ffffff33;
-}
-
 .img-container {
-  width: 400px;
   overflow: auto;
   border-radius: $ShapeMedium;
-}
-
-.img-container-auto {
-  width: auto;
 }
 
 /* width */

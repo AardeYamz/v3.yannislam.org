@@ -1,10 +1,20 @@
+import { TestBed } from '@angular/core/testing';
+import { PLATFORM_ID } from '@angular/core';
 import { RESUME_URL, ResumeService } from './resume.service';
 
 describe('ResumeService', () => {
   let service: ResumeService;
 
+  const create = (platform: string) => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [{ provide: PLATFORM_ID, useValue: platform }],
+    });
+    return TestBed.inject(ResumeService);
+  };
+
   beforeEach(() => {
-    service = new ResumeService('browser' as any);
+    service = create('browser');
   });
 
   describe('open()', () => {
@@ -22,7 +32,7 @@ describe('ResumeService', () => {
 
     it('does nothing during server-side rendering', () => {
       vi.spyOn(window, 'open').mockReturnValue(null);
-      const serverService = new ResumeService('server' as any);
+      const serverService = create('server');
 
       serverService.open();
 
