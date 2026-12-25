@@ -16,13 +16,14 @@ function escapeHtml(value: string): string {
 export class LinkifyPipe implements PipeTransform {
   private sanitizer = inject(DomSanitizer);
 
-
   transform(text: string): SafeHtml {
     const parts = (text ?? '').split(URL_PATTERN);
     const html = parts
-      .map((part, i) => i % 2 === 1
-        ? `<a href="${escapeHtml(part)}" target="_blank" rel="noopener noreferrer">${escapeHtml(part)}</a>`
-        : escapeHtml(part))
+      .map((part, i) =>
+        i % 2 === 1
+          ? `<a href="${escapeHtml(part)}" target="_blank" rel="noopener noreferrer">${escapeHtml(part)}</a>`
+          : escapeHtml(part),
+      )
       .join('');
     return this.sanitizer.bypassSecurityTrustHtml(html);
   }

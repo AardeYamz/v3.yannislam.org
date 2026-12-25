@@ -20,7 +20,9 @@ describe('SeoService', () => {
     twitterUrl.setAttribute('name', 'twitter:url');
     twitterUrl.setAttribute('content', 'https://yannislam.org');
     document.head.appendChild(twitterUrl);
-    TestBed.configureTestingModule({ providers: [provideRouter([{ path: '**', children: [] }])] });
+    TestBed.configureTestingModule({
+      providers: [provideRouter([{ path: '**', children: [] }])],
+    });
   });
 
   afterEach(() => {
@@ -30,9 +32,15 @@ describe('SeoService', () => {
 
   it('maps router URLs to canonical URLs', () => {
     expect(SeoService.canonicalFor('/')).toBe('https://yannislam.org');
-    expect(SeoService.canonicalFor('/projects')).toBe('https://yannislam.org/projects');
-    expect(SeoService.canonicalFor('/projects/highschool?x=1#top')).toBe('https://yannislam.org/projects/highschool');
-    expect(SeoService.canonicalFor('/aardeyamz/')).toBe('https://yannislam.org/aardeyamz');
+    expect(SeoService.canonicalFor('/projects')).toBe(
+      'https://yannislam.org/projects',
+    );
+    expect(SeoService.canonicalFor('/projects/highschool?x=1#top')).toBe(
+      'https://yannislam.org/projects/highschool',
+    );
+    expect(SeoService.canonicalFor('/aardeyamz/')).toBe(
+      'https://yannislam.org/aardeyamz',
+    );
   });
 
   it('updates the canonical, og:url and twitter:url on navigation', async () => {
@@ -41,10 +49,18 @@ describe('SeoService', () => {
 
     expect(link.getAttribute('href')).toBe('https://yannislam.org/projects');
     const meta = TestBed.inject(Meta);
-    expect(meta.getTag("property='og:url'")?.content).toBe('https://yannislam.org/projects');
-    expect(meta.getTag("name='twitter:url'")?.content).toBe('https://yannislam.org/projects');
+    expect(meta.getTag("property='og:url'")?.content).toBe(
+      'https://yannislam.org/projects',
+    );
+    expect(meta.getTag("name='twitter:url'")?.content).toBe(
+      'https://yannislam.org/projects',
+    );
     // Exactly one twitter:url, and it is the name-based element index.html has.
-    expect(document.querySelectorAll("meta[name='twitter:url']").length).toBe(1);
-    expect(document.querySelectorAll("meta[property='twitter:url']").length).toBe(0);
+    expect(document.querySelectorAll("meta[name='twitter:url']").length).toBe(
+      1,
+    );
+    expect(
+      document.querySelectorAll("meta[property='twitter:url']").length,
+    ).toBe(0);
   });
 });

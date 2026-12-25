@@ -23,16 +23,17 @@ jobs:
   ci:
     permissions:
       contents: read
-      pull-requests: write    # ci.yml's nested branch-limit job asks for it (checked at start)
-      security-events: write  # zizmor uploads SARIF to code scanning
+      pull-requests: write # ci.yml's nested branch-limit job asks for it (checked at start)
+      security-events: write # zizmor uploads SARIF to code scanning
       actions: read
-      id-token: write         # ci.yml's nested sync-prs job asks for it, even when off
-    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@c99cdbb8e9c43c0b5c3030d56dac72f0f99b401e # v1.26.0
+      id-token: write # ci.yml's nested sync-prs job asks for it, even when off
+    uses: AardeYamz/infra-workflows/.github/workflows/ci.yml@763d77afdc1dc4f80a73686a782c904e489506eb # v1.26.2
     with:
+      prettier: true
       d2: true
       dependency-review: true
       dependency-review-severity: high
-      runs-on: ubuntu-26.04  # public repo: GitHub-hosted runner
+      runs-on: ubuntu-26.04 # public repo: GitHub-hosted runner
 
   # Fails while the repo has more than 40 branches and comments which to delete. Its own job, so that it alone can write
   # to the PR; it checks out nothing. Required check: branch-limit / Branch limit.
@@ -40,5 +41,5 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       contents: read
-      pull-requests: write   # comments which branches to delete
-    uses: AardeYamz/infra-workflows/.github/workflows/branch-limit.yml@c99cdbb8e9c43c0b5c3030d56dac72f0f99b401e # v1.26.0
+      pull-requests: write # comments which branches to delete
+    uses: AardeYamz/infra-workflows/.github/workflows/branch-limit.yml@763d77afdc1dc4f80a73686a782c904e489506eb # v1.26.2

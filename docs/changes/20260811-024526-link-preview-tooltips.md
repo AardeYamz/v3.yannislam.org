@@ -47,11 +47,11 @@ directives sharing one service:
 - **Footer** — `@for (social of socials; ...)` in `footer.component.html`
   is a normal Angular template; Angular compiles it, so a directive with a
   bound `@Input()` works directly: `[appLinkPreview]="{ icon: 'fab ' +
-  social.icon, title: social.name, url: social.url }"`.
+social.icon, title: social.name, url: social.url }"`.
 - **Banner** — `banner.component.html` renders `data.banner.blurb[i]` via
   `[innerHTML]`, a raw HTML string from `config.json`. Angular never
   compiles that markup — it's inert HTML dropped into the DOM — so
-  directives/host bindings placed on elements *inside* it can't attach at
+  directives/host bindings placed on elements _inside_ it can't attach at
   all. `appLinkPreviewDelegate` instead sits on the real, Angular-rendered
   container around it (`.banner-description`) and does plain-DOM event
   delegation (`mouseover`/`mouseout`/`focusin`/`focusout`, all of which
@@ -97,8 +97,8 @@ directives sharing one service:
 ## Files touched
 
 - New: `src/app/directives/link-preview/{link-preview-card.ts,
-  link-preview.service.ts, link-preview.directive.ts,
-  link-preview-delegate.directive.ts}` + one spec file per unit.
+link-preview.service.ts, link-preview.directive.ts,
+link-preview-delegate.directive.ts}` + one spec file per unit.
 - New: `src/link-preview.scss`.
 - `angular.json` — registered `src/link-preview.scss` in the build `styles`
   array.
@@ -112,7 +112,7 @@ directives sharing one service:
 - `src/app/components/general/footer/footer.component.spec.ts` — added
   `LinkPreviewDirective` to the TestBed's `imports`; without it, Angular's
   strict-templates compiler throws `NG0303: Can't bind to 'appLinkPreview'
-  since it isn't a known property of 'a'` even though the plain app build
+since it isn't a known property of 'a'` even though the plain app build
   is unaffected (`FooterComponent`'s real `@NgModule`, `GeneralModule`,
   already imports it) — the isolated spec's `TestBed.configureTestingModule`
   doesn't pull in `GeneralModule`, so it needs its own explicit import.
@@ -156,7 +156,7 @@ serve` never prerenders anything, so it can't stand in for this):
   (light-mode) theme, correctly positioned above the hovered element.
 - One non-issue surfaced during testing worth recording: an early test that
   chained `scrollIntoViewIfNeeded()` immediately before `hover()` sometimes
-  showed the *previous* link's content with the card not visible. Isolating
+  showed the _previous_ link's content with the card not visible. Isolating
   the mouse move (no scroll immediately before) reproduced the correct
   behavior every time — Playwright's `.hover()` moves the pointer along a
   realistic path from its current position, which can genuinely cross
@@ -206,11 +206,11 @@ Verified against a local test server: a `X-Frame-Options: DENY` response
 resolved in ~50ms locally vs. ~145ms for a deliberately-delayed real page -
 looked like a clean, usable signal.
 
-That result doesn't hold up once real network latency is added to *both*
+That result doesn't hold up once real network latency is added to _both_
 sides of the comparison, though, which a second local test made concrete:
 delaying the blocked response by a simulated 180ms round trip (still far
 below real internet latency to LinkedIn et al.) pushed its resolution time
-past 200ms too - because the block happens via an HTTP response *header*,
+past 200ms too - because the block happens via an HTTP response _header_,
 which still requires the full DNS+TLS+request/response round trip before
 the browser can even see it. "Blocked" and "real-but-quick" become
 genuinely hard to tell apart once both need the same network trip. There's
@@ -258,9 +258,9 @@ the higher bar before that cuts it off.
 ### Verification
 
 Full Karma/Jasmine suite: 143 specs, all passing (`ng build` also still
-completes cleanly). The succeed/fail *classification logic* is covered by
-mocked-timing unit tests as above; the underlying *browser behavior it
-depends on* (does a real `X-Frame-Options: DENY` response actually resolve
+completes cleanly). The succeed/fail _classification logic_ is covered by
+mocked-timing unit tests as above; the underlying _browser behavior it
+depends on_ (does a real `X-Frame-Options: DENY` response actually resolve
 `load` fast, does a real allowed page actually resolve it slow) was
 validated against a local Node test server standing in for both cases, not
 against the actual internet - this sandbox's network egress proxy 403s

@@ -22,26 +22,28 @@
  * actually experience. A desktop-only gate would have reported "all good".
  */
 
-const isDesktop = process.env.LH_PRESET === 'desktop';
+const isDesktop = process.env.LH_PRESET === "desktop";
 const PORT = 4200;
 const origin = process.env.LH_ORIGIN;
 
 // Trailing slashes are deliberate. http-server 302s /projects -> /projects/,
 // and that redirect hop costs a "Avoid multiple page redirects" penalty that
 // production does not have, because Vercel serves these as clean URLs.
-const paths = ['/', '/projects/', '/projects/highschool/', '/aardeyamz/'];
+const paths = ["/", "/projects/", "/projects/highschool/", "/aardeyamz/"];
 
 module.exports = {
   ci: {
     collect: {
       // LH_ORIGIN points a run at a deployed site instead (the weekly
       // production job); otherwise serve the built bundle.
-      ...(origin ? {} : {
-        // Not `-s`: LHCI needs the startup banner to detect readiness.
-        startServerCommand: `npx http-server dist/v3.yannislam.org/browser -p ${PORT}`,
-        startServerReadyPattern: 'Available on',
-        startServerReadyTimeout: 60000,
-      }),
+      ...(origin
+        ? {}
+        : {
+            // Not `-s`: LHCI needs the startup banner to detect readiness.
+            startServerCommand: `npx http-server dist/v3.yannislam.org/browser -p ${PORT}`,
+            startServerReadyPattern: "Available on",
+            startServerReadyTimeout: 60000,
+          }),
       url: paths.map((p) => `${origin || `http://localhost:${PORT}`}${p}`),
       // Lighthouse on a shared CI runner is noisy; LHCI takes the median of
       // these runs. Do not drop this to 1 to save time — a single run swings
@@ -50,8 +52,8 @@ module.exports = {
       settings: {
         // Lighthouse's *default* is mobile (slow 4G + 4x CPU slowdown);
         // 'desktop' opts out of that throttling.
-        ...(isDesktop ? { preset: 'desktop' } : {}),
-        chromeFlags: '--no-sandbox --disable-gpu --disable-dev-shm-usage',
+        ...(isDesktop ? { preset: "desktop" } : {}),
+        chromeFlags: "--no-sandbox --disable-gpu --disable-dev-shm-usage",
         // Keep storage reset on (the default). This build registers a
         // service worker (ngsw-worker.js); without a reset, runs 2 and 3
         // would be served from its cache and the median would be optimistic.
@@ -67,22 +69,25 @@ module.exports = {
         // 772 kB, stylesheet 124 kB, font 508 kB, total 3.34 MB) plus 7-10%.
         // Measure on a runner, not a sandbox with restricted egress: gtag.js
         // fails to load there and goes uncounted.
-        'resource-summary:script:size': ['error', { maxNumericValue: 850000 }],
-        'resource-summary:stylesheet:size': ['error', { maxNumericValue: 135000 }],
-        'resource-summary:font:size': ['error', { maxNumericValue: 550000 }],
-        'resource-summary:total:size': ['error', { maxNumericValue: 3600000 }],
+        "resource-summary:script:size": ["error", { maxNumericValue: 850000 }],
+        "resource-summary:stylesheet:size": [
+          "error",
+          { maxNumericValue: 135000 },
+        ],
+        "resource-summary:font:size": ["error", { maxNumericValue: 550000 }],
+        "resource-summary:total:size": ["error", { maxNumericValue: 3600000 }],
 
         // ------------------------------------------------------- DOM-derived
         // Also stable run-to-run. Measured: accessibility 0.94-0.99, best
         // practices 0.96, SEO 1.
-        'categories:accessibility': ['error', { minScore: 0.9 }],
-        'categories:seo': ['error', { minScore: 0.9 }],
-        'categories:best-practices': ['error', { minScore: 0.9 }],
-        'link-name': 'error',
-        'heading-order': 'error',
+        "categories:accessibility": ["error", { minScore: 0.9 }],
+        "categories:seo": ["error", { minScore: 0.9 }],
+        "categories:best-practices": ["error", { minScore: 0.9 }],
+        "link-name": "error",
+        "heading-order": "error",
 
         // Still failing: the colours come from the shared theme (yl-theme).
-        'color-contrast': 'warn',
+        "color-contrast": "warn",
 
         // Fixed: header.component.html's desktop nav used ngbNav purely for
         // its `.active`/`.nav-link` styling, with no [ngbNavOutlet] panel
@@ -93,23 +98,26 @@ module.exports = {
         // meaningless "active tab" on whichever menu item happened to be
         // first. See docs/changes/ for the write-up. Promoted to 'error' to
         // gate against this regressing.
-        'aria-valid-attr-value': 'error',
+        "aria-valid-attr-value": "error",
 
         // ---------------------------------------------------- timing-derived
         // Machine-dependent. Total blocking time measured at most 205 ms on the
         // runner, so it gates with wide headroom. Layout shift gates too: it was
         // about 1.0 on the lazy routes until the router waited for their chunk
         // before hydrating (see app.config.ts). Performance stays a warning.
-        'categories:performance': ['warn', { minScore: isDesktop ? 0.85 : 0.4 }],
-        'cumulative-layout-shift': ['error', { maxNumericValue: 0.25 }],
-        'total-blocking-time': ['error', { maxNumericValue: 600 }],
+        "categories:performance": [
+          "warn",
+          { minScore: isDesktop ? 0.85 : 0.4 },
+        ],
+        "cumulative-layout-shift": ["error", { maxNumericValue: 0.25 }],
+        "total-blocking-time": ["error", { maxNumericValue: 600 }],
       },
     },
 
     upload: {
-      target: 'filesystem',
-      outputDir: './lhci-report',
-      reportFilenamePattern: '%%PATHNAME%%-%%DATETIME%%.%%EXTENSION%%',
+      target: "filesystem",
+      outputDir: "./lhci-report",
+      reportFilenamePattern: "%%PATHNAME%%-%%DATETIME%%.%%EXTENSION%%",
     },
   },
 };

@@ -31,15 +31,15 @@ export default defineConfig({
   },
   projects: fullMatrix
     ? [
-      { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-      { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-      { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-      { name: 'mobile', use: { ...devices['Pixel 7'] } },
-    ]
+        { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+        { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+        { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+        { name: 'mobile', use: { ...devices['Pixel 7'] } },
+      ]
     : [
-      { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-      { name: 'mobile', use: { ...devices['Pixel 7'] } },
-    ],
+        { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+        { name: 'mobile', use: { ...devices['Pixel 7'] } },
+      ],
   webServer: {
     // The `?` at the end of --proxy makes http-server fall back to
     // index.html for unknown paths, which the Angular router needs for a

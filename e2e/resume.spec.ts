@@ -17,7 +17,9 @@ declare global {
 // commit one at all, since headless Chromium downloads PDFs rather than
 // rendering them. Recording the window.open() argument instead tests the
 // same contract (which URL the click opens) deterministically.
-async function recordOpenedUrls(page: import('@playwright/test').Page): Promise<void> {
+async function recordOpenedUrls(
+  page: import('@playwright/test').Page,
+): Promise<void> {
   await page.addInitScript(() => {
     window.__openedUrls = [];
     window.open = (url?: string | URL) => {
@@ -30,26 +32,38 @@ async function recordOpenedUrls(page: import('@playwright/test').Page): Promise<
 const clickResume = (page: import('@playwright/test').Page) =>
   page.getByRole('button', { name: 'resume' }).click();
 
-const openedUrl = async (page: import('@playwright/test').Page): Promise<string> => {
-  await expect.poll(() => page.evaluate(() => window.__openedUrls?.length ?? 0)).toBeGreaterThan(0);
+const openedUrl = async (
+  page: import('@playwright/test').Page,
+): Promise<string> => {
+  await expect
+    .poll(() => page.evaluate(() => window.__openedUrls?.length ?? 0))
+    .toBeGreaterThan(0);
   const urls = await page.evaluate(() => window.__openedUrls ?? []);
   return decodeURIComponent(urls[0]);
 };
 
 test.describe('resume', () => {
-  test('the banner resume button opens a new tab', async ({ page, context }) => {
+  test('the banner resume button opens a new tab', async ({
+    page,
+    context,
+  }) => {
     // Left un-stubbed on purpose: this is the one test that exercises the
     // real window.open, proving the call still happens inside the click
     // handler's stack rather than being treated as a blocked popup.
     await gotoAndSettle(page, '/');
 
-    const [popup] = await Promise.all([context.waitForEvent('page'), clickResume(page)]);
+    const [popup] = await Promise.all([
+      context.waitForEvent('page'),
+      clickResume(page),
+    ]);
 
     expect(popup).toBeTruthy();
     await popup.close();
   });
 
-  test('the tab it opens points at the published resume PDF', async ({ page }) => {
+  test('the tab it opens points at the published resume PDF', async ({
+    page,
+  }) => {
     await recordOpenedUrls(page);
     await gotoAndSettle(page, '/');
     await clickResume(page);

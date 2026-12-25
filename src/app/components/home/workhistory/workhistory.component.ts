@@ -1,4 +1,9 @@
-import { Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  inject,
+  input,
+} from '@angular/core';
 import { IconComponent } from 'src/app/icons/icon.component';
 import { WorkHistoryEntry } from 'src/app/services/site-config/site-config.model';
 import { AosDirective } from '../../../directives/aos/aos.directive';
@@ -9,18 +14,27 @@ import { SiteConfigService } from 'src/app/services/site-config/site-config.serv
 import { LinkifyPipe } from '../../../pipes/linkify/linkify.pipe';
 
 @Component({
-    selector: 'app-workhistory',
-    templateUrl: './workhistory.component.html',
-    styleUrls: ['./workhistory.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [AosDirective, LogoFallbackDirective, NgTemplateOutlet, LogoFallbackBackgroundDirective, LinkifyPipe, IconComponent]
+  selector: 'app-workhistory',
+  templateUrl: './workhistory.component.html',
+  styleUrls: ['./workhistory.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    AosDirective,
+    LogoFallbackDirective,
+    NgTemplateOutlet,
+    LogoFallbackBackgroundDirective,
+    LinkifyPipe,
+    IconComponent,
+  ],
 })
 export class WorkHistoryComponent {
   // Reused for both work/volunteering experience entries and college
   // project cards (see home.component.html / projects.component.html) --
   // genuinely either shape depending on which section renders it.
   private configService = inject(SiteConfigService);
-  get ui() { return this.configService.ui.workhistory; }
+  get ui() {
+    return this.configService.ui.workhistory;
+  }
 
   experienceList = input<WorkHistoryEntry[]>([]);
   sectionId = input('');
