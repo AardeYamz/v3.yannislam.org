@@ -481,10 +481,15 @@
         ]
       },
       "skills": [
-        "Java 与 SpringBoot",
-        "Azure 云与 Kubernetes",
+        "Java、Spring Boot 与 JPA",
+        "JavaScript、TypeScript 与 Python",
         "Angular 与 React JS",
-        "CyberArk Conjur",
+        "Azure、OpenShift 与 Kubernetes",
+        "Docker、Terraform 与 Ansible",
+        "Jenkins、GitHub Actions 与 Azure DevOps",
+        "Maven、JFrog 与 SonarQube",
+        "Redis",
+        "CyberArk Conjur 与 Snyk",
         "GitHub Copilot 与 AI 工具",
         "HTML 与 CSS",
         "Active Directory 与 ServiceNow"
@@ -523,7 +528,7 @@
     "designCredits": [
       {
         "name": "Lê Thanh Tuấn",
-        "url": "https://github.com/lethanhtuan939/Portfolio",
+        "url": "https://github.com/lethanhtuan939",
         "separator": "、"
       },
       {
@@ -732,7 +737,7 @@
           ]
         },
         {
-          "imgs": ["assets/images/projects/IMG_20160311_201710.jpg"],
+          "imgs": ["assets/images/projects/IMG_20160311_201710-1200.jpg"],
           "title": "山达基：探索未知",
           "timeframe": "国家历史日 - 2016年春季",
           "description": [
