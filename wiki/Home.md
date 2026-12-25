@@ -16,4 +16,4 @@ These pages summarise the docs kept in the repo ([README](https://github.com/Aar
 
 Licences: code is [MIT](https://github.com/AardeYamz/v3.yannislam.org/blob/main/LICENSE); page copy is [CC BY 4.0](https://github.com/AardeYamz/v3.yannislam.org/blob/main/LICENSE-CONTENT). Name, photos, logos and résumé are not covered by either.
 
-Lineage: forked from [Lê Thanh Tuấn's Portfolio](https://github.com/lethanhtuan939/Portfolio), based on [José Hernández's](https://github.com/andresjosehr/andresjosehr-portfolio), adapted from [Brittany Chiang's](https://github.com/bchiang7/v4).
+Lineage: forked from [Lê Thanh Tuấn](https://github.com/lethanhtuan939)'s Portfolio, based on [José Hernández's](https://github.com/andresjosehr/andresjosehr-portfolio), adapted from [Brittany Chiang's](https://github.com/bchiang7/v4).
