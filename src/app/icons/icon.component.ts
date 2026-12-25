@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { svgMarkup } from './icon-registry';
 
@@ -12,23 +18,25 @@ import { svgMarkup } from './icon-registry';
   selector: 'app-icon',
   standalone: true,
   template: '<span [innerHTML]="safeSvg()"></span>',
-  styles: [`
-    :host {
-      display: inline-flex;
-      width: 1em;
-      height: 1em;
-      vertical-align: -0.125em;
-      line-height: 1;
-    }
-    span {
-      display: contents;
-    }
-    ::ng-deep svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-  `],
+  styles: [
+    `
+      :host {
+        display: inline-flex;
+        width: 1em;
+        height: 1em;
+        vertical-align: -0.125em;
+        line-height: 1;
+      }
+      span {
+        display: contents;
+      }
+      ::ng-deep svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    `,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IconComponent {
@@ -39,5 +47,7 @@ export class IconComponent {
   // The registry only ever holds this app's own hardcoded, developer-authored
   // SVG markup (never user input), so trusting it here is the same class of
   // safe bypass the Angular docs describe for known-static content.
-  readonly safeSvg = computed<SafeHtml>(() => this.sanitizer.bypassSecurityTrustHtml(svgMarkup(this.name())));
+  readonly safeSvg = computed<SafeHtml>(() =>
+    this.sanitizer.bypassSecurityTrustHtml(svgMarkup(this.name())),
+  );
 }

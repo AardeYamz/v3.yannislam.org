@@ -1,75 +1,118 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Before any relative URL: gtag-init.js would otherwise load from under the route. -->
+    <base href="/" />
 
-<head>
-  <meta charset="utf-8">
-  <!-- Before any relative URL: gtag-init.js would otherwise load from under the route. -->
-  <base href="/">
-
-  <!-- Google tag (gtag.js) -->
-  <!-- Preconnect to the origins gtag.js needs: googletagmanager.com serves the
+    <!-- Google tag (gtag.js) -->
+    <!-- Preconnect to the origins gtag.js needs: googletagmanager.com serves the
        script itself, google-analytics.com is where it sends hit/collect
        requests once loaded — warming up both overlaps DNS/TCP/TLS setup with
        the rest of page load instead of starting only once the script parses. -->
-  <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-  <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
-  <!-- The ID below is inert: scripts/inject-env.js swaps it for the
+    <link
+      rel="preconnect"
+      href="https://www.googletagmanager.com"
+      crossorigin
+    />
+    <link
+      rel="preconnect"
+      href="https://www.google-analytics.com"
+      crossorigin
+    />
+    <!-- The ID below is inert: scripts/inject-env.js swaps it for the
        deployment's measurement ID after `ng build`. Off Vercel, and under
        `ng serve`, it stays as written, so nothing is reported. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <!-- A file, not an inline script, so the CSP needs no 'unsafe-inline'. -->
-  <script src="gtag-init.js"></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"
+    ></script>
+    <!-- A file, not an inline script, so the CSP needs no 'unsafe-inline'. -->
+    <script src="gtag-init.js"></script>
 
-  <!-- Primary Meta Tags -->
+    <!-- Primary Meta Tags -->
 
-  <title>Yannis Lam | Software Developer</title>
-  <meta name="title" content="Yannis Lam | Software Developer">
-  <meta name="description"
-    content="Portfolio of Yannis Lam, a software developer with a dual degree in Computer Science and Economics from UMass Amherst, specializing in web development and financial technology.">
-  <meta name="keywords"
-    content="Yannis Lam, Software Developer, Web Developer, Portfolio, Financial Technology, Fintech, UMass Amherst, Computer Science, Software Engineer">
-  <meta name="author" content="Yannis Lam">
-  <link rel="canonical" href="https://yannislam.org">
+    <title>Yannis Lam | Software Developer</title>
+    <meta name="title" content="Yannis Lam | Software Developer" />
+    <meta
+      name="description"
+      content="Portfolio of Yannis Lam, a software developer with a dual degree in Computer Science and Economics from UMass Amherst, specializing in web development and financial technology."
+    />
+    <meta
+      name="keywords"
+      content="Yannis Lam, Software Developer, Web Developer, Portfolio, Financial Technology, Fintech, UMass Amherst, Computer Science, Software Engineer"
+    />
+    <meta name="author" content="Yannis Lam" />
+    <link rel="canonical" href="https://yannislam.org" />
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://yannislam.org">
-  <meta property="og:title" content="Yannis Lam | Software Developer">
-  <meta property="og:description"
-    content="Portfolio of Yannis Lam, a software developer with a dual degree in Computer Science and Economics from UMass Amherst, specializing in web development and financial technology.">
-  <meta property="og:image" content="https://yannislam.org/assets/images/profiles/social-card.jpg">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yannislam.org" />
+    <meta property="og:title" content="Yannis Lam | Software Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Yannis Lam, a software developer with a dual degree in Computer Science and Economics from UMass Amherst, specializing in web development and financial technology."
+    />
+    <meta
+      property="og:image"
+      content="https://yannislam.org/assets/images/profiles/social-card.jpg"
+    />
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://yannislam.org">
-  <meta name="twitter:title" content="Yannis Lam | Software Developer">
-  <meta name="twitter:description"
-    content="Portfolio of Yannis Lam, a software developer with a dual degree in Computer Science and Economics from UMass Amherst, specializing in web development and financial technology.">
-  <meta name="twitter:image" content="https://yannislam.org/assets/images/profiles/social-card.jpg">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://yannislam.org" />
+    <meta name="twitter:title" content="Yannis Lam | Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Yannis Lam, a software developer with a dual degree in Computer Science and Economics from UMass Amherst, specializing in web development and financial technology."
+    />
+    <meta
+      name="twitter:image"
+      content="https://yannislam.org/assets/images/profiles/social-card.jpg"
+    />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- Preload the weight used by the banner name (h2, font-weight 600) —
+    <!-- Preload the weight used by the banner name (h2, font-weight 600) —
        the largest above-the-fold text and the page's likely LCP element. -->
-  <link rel="preload" href="assets/fonts/Calibre/Calibre-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- The banner greeting (h1) and header nav numbers use $CodeFont ->
+    <link
+      rel="preload"
+      href="assets/fonts/Calibre/Calibre-Semibold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- The banner greeting (h1) and header nav numbers use $CodeFont ->
        SF Mono; body copy uses Calibre Regular. Neither was discovered
        until styles.css parsed, so both were left to font-swap in late. -->
-  <link rel="preload" href="assets/fonts/SFMono/SFMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/Calibre/Calibre-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link
+      rel="preload"
+      href="assets/fonts/SFMono/SFMono-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/Calibre/Calibre-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
 
-  <!-- ThemeService swaps these two hrefs for favicon-black / favicon-white when the mode changes. -->
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="manifest.webmanifest">
+    <!-- ThemeService swaps these two hrefs for favicon-black / favicon-white when the mode changes. -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
 
-  <meta name="theme-color" content="#131f31">
-</head>
+    <meta name="theme-color" content="#131f31" />
+  </head>
 
-<body>
-  <app-root></app-root>
-  <noscript>Please enable JavaScript to continue using this application.</noscript>
-</body>
-
+  <body>
+    <app-root></app-root>
+    <noscript
+      >Please enable JavaScript to continue using this application.</noscript
+    >
+  </body>
 </html>

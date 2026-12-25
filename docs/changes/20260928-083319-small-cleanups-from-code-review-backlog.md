@@ -90,7 +90,7 @@ timeout, before ever falling back to cache.
   `sendAnalyticEvent()` call sites passed `(navTitle, "menu", "click")` -
   action and label effectively swapped relative to every other call site's
   `(action, category, label)` shape (e.g. `("click_send_mail", "banner",
-  "email")`). Normalized to `("click_nav", "menu", navTitle)`.
+"email")`). Normalized to `("click_nav", "menu", navTitle)`.
 - **`ResumeService.open()`**: added a `PLATFORM_ID`/`isPlatformBrowser`
   guard, consistent with the rest of the codebase's SSR-safety pattern, even
   though it's only ever invoked from a click handler in practice.

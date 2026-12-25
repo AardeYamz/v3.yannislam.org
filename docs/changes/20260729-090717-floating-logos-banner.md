@@ -28,15 +28,15 @@ theme-matched header logo. The distinct fill colors used across
 `clearcolor.svg`'s pieces became new single-color logo files, one flat color
 per file, same pattern as the existing black/gray/white:
 
-| File | Hex |
-| --- | --- |
+| File         | Hex       |
+| ------------ | --------- |
 | `yellow.svg` | `#fff200` |
-| `gold.svg` | `#ffc90e` |
-| `red.svg` | `#ed1c24` |
-| `lime.svg` | `#b5e61d` |
-| `green.svg` | `#22b14c` |
+| `gold.svg`   | `#ffc90e` |
+| `red.svg`    | `#ed1c24` |
+| `lime.svg`   | `#b5e61d` |
+| `green.svg`  | `#22b14c` |
 | `orange.svg` | `#ff7f27` |
-| `cream.svg` | `#efe4b0` |
+| `cream.svg`  | `#efe4b0` |
 
 `clearcolor.svg`'s cap piece (`#7f7f7f`) was skipped — it's a 1-unit-per-channel
 difference from the existing `gray.svg` (`#808080`), visually identical.
@@ -57,16 +57,16 @@ hero section, and a hit-testing pass (`document.elementFromPoint` at each
 logo's center) confirmed they were actually clickable/hoverable, not just
 painted — that surfaced a real bug: at `z-index: 1`, logos landing inside the
 header's own strip lost the hit-test to the header nav (`z-index: 9`), which
-was the *correct* outcome (header must stay clickable above decorative
+was the _correct_ outcome (header must stay clickable above decorative
 content) once confirmed with a controlled batch of fresh loads.
 
 ## 3. Continuous falling + guaranteed no-overlap + 100 logos
 
-Next ask: make the logos *keep* falling (not a one-shot drop that then sits
+Next ask: make the logos _keep_ falling (not a one-shot drop that then sits
 still), guarantee no two ever stack, and raise the count to 100. A real-time
 physics simulation with per-frame pairwise collision resolution was
 considered and rejected — at 100 fast-moving objects with independent random
-speeds, soft repulsion can only ever *reduce* overlap probability, not
+speeds, soft repulsion can only ever _reduce_ overlap probability, not
 guarantee zero. Instead, non-overlap was made a structural property of the
 layout:
 
@@ -75,7 +75,7 @@ layout:
   different lanes can never share an x-range.
 - Within a lane, logo-mates are evenly spaced (`phase = k * step`, no
   jitter) along a looping vertical **track** (`trackLength`) and all move at
-  the *same* lane speed. Identical speed + fixed phase spacing means the gap
+  the _same_ lane speed. Identical speed + fixed phase spacing means the gap
   between consecutive lane-mates never changes — nothing can catch up to and
   overlap the item ahead of it, including through the wraparound at the
   bottom of the loop, since the modulo arithmetic preserves spacing exactly.
@@ -90,7 +90,7 @@ expressions every frame would fight the imperative writes on every CD tick.
 **Bug found via automated overlap checking:** an initial pairwise
 bounding-box check (`getBoundingClientRect()` on every logo, every few
 hundred ms, across several fresh loads) found 3 apparent overlaps. Actual
-cause: `getBoundingClientRect()` on a *rotated* square returns its
+cause: `getBoundingClientRect()` on a _rotated_ square returns its
 axis-aligned bounding box, which is wider than the unrotated size — up to
 `size * (cos θ + sin θ)` of the rotation angle. Lanes had been sized for the
 raw `MAX_SIZE_PX`, not the worst-case rotated footprint, so two max-size,
@@ -104,9 +104,9 @@ multiple time samples.
 
 Feedback: the hover dodge "jumps too far." The original dodge set the
 displacement once (an instant jump to the full 80–150px offset in a single
-frame) and only eased the *return* to rest. Replaced with a target-pursuit
+frame) and only eased the _return_ to rest. Replaced with a target-pursuit
 model: `onDodge` sets a `dodgeTarget{X,Y}` away from the cursor; every frame,
-the *target* decays toward zero (`DODGE_TARGET_DECAY`) and the *rendered*
+the _target_ decays toward zero (`DODGE_TARGET_DECAY`) and the _rendered_
 position eases toward that decaying target (`DODGE_APPROACH`) — so both the
 outward nudge and the return are gradual, never an instant snap. Distance was
 also shrunk (30–60px, capped at 90px, down from 80–150px capped at 180px).
@@ -118,7 +118,7 @@ peak) instead of jumping straight to its maximum in one step.
 ## 5. Scoped down to just the banner section
 
 Feedback: "too much going on" — because the layer was `position: fixed`, it
-followed the viewport down through *every* section of the page while
+followed the viewport down through _every_ section of the page while
 scrolling, not just the hero. Moved the component from `GeneralModule` /
 `app.component.html` to `HomeModule` / `banner.component.html`, changed the
 host to `position: absolute` sized to `.banner`'s own box (reading the host's
@@ -155,17 +155,17 @@ passing at 0 on every run.
 
 ## Key constants (`floating-logos.component.ts`)
 
-| Constant | Value | Purpose |
-| --- | --- | --- |
-| `MIN_LOGO_COUNT` / `MAX_LOGO_COUNT` | 20 / 40 | Random logo count per load |
-| `MIN_SIZE_PX` / `MAX_SIZE_PX` | 22 / 48 | Random logo size |
-| `ROT_MAX_DEG` | 25 | Max tilt; also bounds the AABB-inflation math |
-| `LANE_GAP_PX` | 14 | Minimum gap between lanes/track positions |
-| `MIN_SPEED_PX_S` / `MAX_SPEED_PX_S` | 18 / 55 | Random fall speed per lane |
-| `DODGE_DISTANCE_MIN_PX` / `MAX_PX` | 30 / 60 | Hover-dodge target distance |
-| `DODGE_MAX_PX` | 90 | Clamp on accumulated dodge target |
-| `DODGE_APPROACH` | 0.12 | Per-frame ease-toward-target rate |
-| `DODGE_TARGET_DECAY` | 0.94 | Per-frame decay of the dodge target itself |
+| Constant                            | Value   | Purpose                                       |
+| ----------------------------------- | ------- | --------------------------------------------- |
+| `MIN_LOGO_COUNT` / `MAX_LOGO_COUNT` | 20 / 40 | Random logo count per load                    |
+| `MIN_SIZE_PX` / `MAX_SIZE_PX`       | 22 / 48 | Random logo size                              |
+| `ROT_MAX_DEG`                       | 25      | Max tilt; also bounds the AABB-inflation math |
+| `LANE_GAP_PX`                       | 14      | Minimum gap between lanes/track positions     |
+| `MIN_SPEED_PX_S` / `MAX_SPEED_PX_S` | 18 / 55 | Random fall speed per lane                    |
+| `DODGE_DISTANCE_MIN_PX` / `MAX_PX`  | 30 / 60 | Hover-dodge target distance                   |
+| `DODGE_MAX_PX`                      | 90      | Clamp on accumulated dodge target             |
+| `DODGE_APPROACH`                    | 0.12    | Per-frame ease-toward-target rate             |
+| `DODGE_TARGET_DECAY`                | 0.94    | Per-frame decay of the dodge target itself    |
 
 Also respects `prefers-reduced-motion`: falls back to a single static render
 at each logo's phase position, with the fall loop and hover-dodge both

@@ -28,12 +28,12 @@ npm run test:e2e:report     # last run's HTML report
 
 Locally Playwright starts (or reuses) `ng serve`. In CI it serves the `build` job's `dist/v3.yannislam.org/browser` output through a static server with SPA fallback, as Vercel does.
 
-| Spec | Covers |
-|---|---|
-| `smoke` | Boot sequence, `<title>`, no console errors or failed same-origin requests on any route |
-| `home-sections` | Each home section renders the content from `config.json` |
-| `navigation` | Scroll-to-section and route clicks, hard loads, the `**` redirect, back/forward |
-| `theme` | The `default → light → dark` cycle, persistence, `prefers-color-scheme` |
+| Spec                                                             | Covers                                                                                                             |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `smoke`                                                          | Boot sequence, `<title>`, no console errors or failed same-origin requests on any route                            |
+| `home-sections`                                                  | Each home section renders the content from `config.json`                                                           |
+| `navigation`                                                     | Scroll-to-section and route clicks, hard loads, the `**` redirect, back/forward                                    |
+| `theme`                                                          | The `default → light → dark` cycle, persistence, `prefers-color-scheme`                                            |
 | `projects`, `resume`, `footer-and-links`, `responsive`, `assets` | Project pages, résumé download, footer and external links (`@external`, weekly only), mobile layout, asset loading |
 
 When adding a spec, never `waitForTimeout()` past the loading screen: use `gotoAndSettle()` from `e2e/fixtures.ts`, which waits for the header nav, blocks analytics requests, stubs off-site images and isolates the service worker.

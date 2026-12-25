@@ -21,42 +21,48 @@
 // ...) plus whatever the server output adds. All of them come from the same
 // src/index.html template and carry the same placeholder, so a direct load of
 // any non-root route needs this walk to have GA actually wired up.
-const fs = require('node:fs');
-const path = require('node:path');
+const fs = require("node:fs");
+const path = require("node:path");
 
-const DIST_DIR = path.join(__dirname, '..', 'dist', 'v3.yannislam.org', 'browser');
+const DIST_DIR = path.join(
+  __dirname,
+  "..",
+  "dist",
+  "v3.yannislam.org",
+  "browser",
+);
 
 // Vercel sets VERCEL=1 for every build it runs — preview and production
 // alike. Both are real deployments served to the public, so an unresolvable
 // analytics ID there is a configuration error worth stopping the build over,
 // not something to paper over with a default.
-const IS_DEPLOY_BUILD = process.env.VERCEL === '1';
+const IS_DEPLOY_BUILD = process.env.VERCEL === "1";
 
 // Deliberate opt-out for a deployment that wants no analytics at all
 // (e.g. a fork). Without it, such a project could not be deployed: the build
 // would fail every time for want of an env var it never intended to set.
-const ALLOW_MISSING_ANALYTICS = process.env.ALLOW_MISSING_ANALYTICS === '1';
+const ALLOW_MISSING_ANALYTICS = process.env.ALLOW_MISSING_ANALYTICS === "1";
 
 // Not a real GA4 property, and the value src/index.html ships. gtag.js still
 // loads and initialises, but against an ID that matches no property, so no
 // hits are collected anywhere.
-const GA_PLACEHOLDER = 'G-XXXXXXXXXX';
+const GA_PLACEHOLDER = "G-XXXXXXXXXX";
 
 // env: process.env var to read, pattern: what a usable value must look like,
 // hint: shown when it doesn't, placeholder: the inert value in src/index.html
 // that a usable value replaces (and that stays when the var is unset).
 const REPLACEMENTS = [
   {
-    env: 'GOOGLE_ANALYTICS_ID',
+    env: "GOOGLE_ANALYTICS_ID",
     pattern: /^G-[A-Z0-9]+$/,
-    hint: 'a GA4 measurement ID looks like G-ABC123XYZ',
+    hint: "a GA4 measurement ID looks like G-ABC123XYZ",
     placeholder: GA_PLACEHOLDER,
   },
 ];
 
 // The Vercel project's variable is named GOOGLE_ANALYTICS (no _ID suffix), so
 // accept it as an alias for GOOGLE_ANALYTICS_ID.
-const ENV_ALIASES = { GOOGLE_ANALYTICS_ID: ['GOOGLE_ANALYTICS'] };
+const ENV_ALIASES = { GOOGLE_ANALYTICS_ID: ["GOOGLE_ANALYTICS"] };
 
 // Dashboard-pasted values often carry stray whitespace or quotes, which would
 // silently break the gtag.js URL; trim them and reject anything that isn't a
@@ -68,12 +74,12 @@ const ENV_ALIASES = { GOOGLE_ANALYTICS_ID: ['GOOGLE_ANALYTICS'] };
 function resolveValue({ env, pattern, hint, placeholder }) {
   const names = [env, ...(ENV_ALIASES[env] || [])];
   const source = names.find((name) => process.env[name]);
-  const raw = (process.env[source] || '').trim().replace(/^["']|["']$/g, '');
+  const raw = (process.env[source] || "").trim().replace(/^["']|["']$/g, "");
 
   if (!source) {
     return {
       value: placeholder,
-      problem: `${names.join(' and ')} ${names.length > 1 ? 'are' : 'is'} not set`,
+      problem: `${names.join(" and ")} ${names.length > 1 ? "are" : "is"} not set`,
     };
   }
   if (!raw) {
@@ -107,7 +113,7 @@ function findHtmlFiles(dir) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...findHtmlFiles(fullPath));
-    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+    } else if (entry.isFile() && entry.name.endsWith(".html")) {
       results.push(fullPath);
     }
   }
@@ -150,21 +156,23 @@ function main() {
 
     if (fatal) {
       console.error(
-        '[inject-env] Refusing to finish a deployment build without a usable ' +
-          'analytics ID. Set it in the Vercel project (Settings → Environment ' +
-          'Variables) and redeploy, or set ALLOW_MISSING_ANALYTICS=1 to deploy ' +
-          'without analytics on purpose.',
+        "[inject-env] Refusing to finish a deployment build without a usable " +
+          "analytics ID. Set it in the Vercel project (Settings → Environment " +
+          "Variables) and redeploy, or set ALLOW_MISSING_ANALYTICS=1 to deploy " +
+          "without analytics on purpose.",
       );
       process.exit(1);
     }
   }
 
   for (const filePath of htmlFiles) {
-    const html = fs.readFileSync(filePath, 'utf8');
+    const html = fs.readFileSync(filePath, "utf8");
     fs.writeFileSync(filePath, substituteHtml(html, resolved));
   }
 
-  console.log(`[inject-env] Injected environment values into ${htmlFiles.length} HTML file(s)`);
+  console.log(
+    `[inject-env] Injected environment values into ${htmlFiles.length} HTML file(s)`,
+  );
 }
 
 if (require.main === module) {

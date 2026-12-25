@@ -11,7 +11,7 @@ duplicated animation code across components, and splits the rarely-visited
 Seven components each carried their own copy of:
 
 ```ts
-import * as jsonData from '../../../../assets/config.json';
+import * as jsonData from "../../../../assets/config.json";
 // ...
 data: any = jsonData;
 ```
@@ -39,7 +39,7 @@ import of `config.json` in the app. `providedIn: 'root'`, following the same
 pattern as the existing `ThemeService`/`AnalyticsService`:
 
 ```ts
-@Injectable({ providedIn: 'root' })
+@Injectable({ providedIn: "root" })
 export class SiteConfigService {
   readonly data: any = siteConfig;
   readonly menu: any[] = this.data.siteMenu;
@@ -61,7 +61,7 @@ to change; components that only needed a slice (`menu`, `experiences`,
 by `bannerTrigger`, `animateMenu`, and `animateFooter`:
 
 ```ts
-export function fadeStaggerAnimation(name: string, fromTransform: string): AnimationTriggerMetadata
+export function fadeStaggerAnimation(name: string, fromTransform: string): AnimationTriggerMetadata;
 ```
 
 Each component now declares its trigger in one line, e.g.

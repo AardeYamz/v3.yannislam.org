@@ -96,7 +96,8 @@ updates:
       # TypeScript's supported range is dictated by the Angular compiler, not
       # by what's latest on npm — `~6.0.3` in package.json is intentional.
       - dependency-name: "typescript"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types:
+          ["version-update:semver-major", "version-update:semver-minor"]
 
   # ----------------------------------------------------- github-actions ---
   # The workflows pin actions down to the patch (actions/checkout@v4.1.7),
