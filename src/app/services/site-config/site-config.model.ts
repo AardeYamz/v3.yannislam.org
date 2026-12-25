@@ -191,7 +191,7 @@ export interface UiStrings {
     themeToggleTitle: string;
     // "{mode}" is replaced with the matching themeModes entry.
     themeToggleAriaLabel: string;
-    themeModes: Record<"default" | "light" | "dark", string>;
+    themeModes: Record<'default' | 'light' | 'dark', string>;
     openMenu: string;
     closeMenu: string;
     // Label of the single flag button that opens the language menu.
@@ -209,7 +209,12 @@ export interface UiStrings {
   projects: { viewButton: string; backToProjects: string };
   namecard: { title: string };
   workhistory: { viewProject: string; viewDemo: string };
-  contact: { preTitle: string; title: string; paragraph: string; button: string };
+  contact: {
+    preTitle: string;
+    title: string;
+    paragraph: string;
+    button: string;
+  };
   footer: { designedBy: string; emailAriaLabel: string; disclaimer: string };
 }
 

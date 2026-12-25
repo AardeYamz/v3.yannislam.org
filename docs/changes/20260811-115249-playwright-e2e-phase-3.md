@@ -23,7 +23,7 @@ Five new spec files, all reusing the existing `e2e/fixtures.ts` helpers
   college and 4 high-school entries rendering by title, each entry showing a
   timeframe and at least one description paragraph, and every entry with a
   `link` rendering an anchor with that `href`, `target="_blank"` and a
-  `rel` containing `noopener`. Deliberately does *not* re-cover the
+  `rel` containing `noopener`. Deliberately does _not_ re-cover the
   `/projects` ↔ `/projects/highschool` routing or the "`/projects` doesn't
   render the high-school list" rule — `navigation.spec.ts` already owns
   those.
@@ -72,16 +72,15 @@ anchors with `target="_blank"` and no `rel`, while every external link in
 assertion to match the markup, the markup was brought in line:
 
 ```html
-<a class="mx-3" style='color: inherit' [href]="exp['link']"
-  target="_blank" rel="noopener noreferrer">
+<a class="mx-3" style="color: inherit" [href]="exp['link']" target="_blank" rel="noopener noreferrer"></a>
 ```
 
-`nofollow` was intentionally *not* added — the footer uses it when crediting
+`nofollow` was intentionally _not_ added — the footer uses it when crediting
 other people's work, whereas these are the site owner's own project sources.
 Modern browsers imply `noopener` for `target="_blank"` anyway, so this is
 belt-and-braces rather than a live vulnerability.
 
-The footer's *social* links (`.footer-left-bar`, `.footer-mobile-socials`)
+The footer's _social_ links (`.footer-left-bar`, `.footer-mobile-socials`)
 also carry `target="_blank"` with no `rel`. Left alone here: adding
 `nofollow` to the owner's own profiles is an SEO judgment call, not a test
 concern, and `footer-and-links.spec.ts` asserts only `target` on them.
@@ -111,14 +110,14 @@ regression in this repo, so those tests can never redden a pull request.
 `resume.spec.ts` originally read the URL straight off the popup:
 
 ```ts
-const [popup] = await Promise.all([context.waitForEvent('page'), click]);
+const [popup] = await Promise.all([context.waitForEvent("page"), click]);
 expect(decodeURIComponent(popup.url())).toMatch(RESUME_URL_PATTERN);
 ```
 
 That passed locally and failed all three tests in CI with
 `Received string: ""`. Two things combine to make it racy:
 
-1. `context.waitForEvent('page')` resolves the moment the tab is *created*,
+1. `context.waitForEvent('page')` resolves the moment the tab is _created_,
    before it has committed a navigation, so `popup.url()` is still empty.
 2. The target is a PDF, and headless Chromium downloads PDFs rather than
    rendering them — so the popup may never commit a navigation at all and
@@ -129,13 +128,16 @@ The local/CI split was the browser binary, not luck: Playwright launches
 100% of the time when the shell is used and not at all under full Chromium.
 
 Three of the four tests now record the `window.open()` argument via an
-`addInitScript` stub, which tests the same contract — *which URL the click
-opens* — with no dependency on how the browser treats a PDF target:
+`addInitScript` stub, which tests the same contract — _which URL the click
+opens_ — with no dependency on how the browser treats a PDF target:
 
 ```ts
 await page.addInitScript(() => {
   window.__openedUrls = [];
-  window.open = (url?: string | URL) => { window.__openedUrls?.push(String(url)); return null; };
+  window.open = (url?: string | URL) => {
+    window.__openedUrls?.push(String(url));
+    return null;
+  };
 });
 ```
 

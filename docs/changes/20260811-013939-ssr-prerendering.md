@@ -83,9 +83,7 @@ standalone components):
 The schematic's default `app.routes.server.ts` was a single catch-all:
 
 ```ts
-export const serverRoutes: ServerRoute[] = [
-  { path: '**', renderMode: RenderMode.Prerender }
-];
+export const serverRoutes: ServerRoute[] = [{ path: "**", renderMode: RenderMode.Prerender }];
 ```
 
 That's functionally close to what's needed (it does resolve every route the
@@ -96,11 +94,11 @@ prerendered. Replaced it with an explicit list mirroring
 
 ```ts
 export const serverRoutes: ServerRoute[] = [
-  { path: '', renderMode: RenderMode.Prerender },
-  { path: 'projects', renderMode: RenderMode.Prerender },
-  { path: 'projects/highschool', renderMode: RenderMode.Prerender },
-  { path: 'aardeyamz', renderMode: RenderMode.Prerender },
-  { path: '**', renderMode: RenderMode.Prerender },
+  { path: "", renderMode: RenderMode.Prerender },
+  { path: "projects", renderMode: RenderMode.Prerender },
+  { path: "projects/highschool", renderMode: RenderMode.Prerender },
+  { path: "aardeyamz", renderMode: RenderMode.Prerender },
+  { path: "**", renderMode: RenderMode.Prerender },
 ];
 ```
 
@@ -113,7 +111,7 @@ intent and is what should be kept in sync going forward.
 
 Node has no `window`/`localStorage`/`document`/`IntersectionObserver`. Angular's
 server renderer (`@angular/platform-server`) fills in `window`/`document`
-via a bundled emulation library (Domino) so those two globals *exist*
+via a bundled emulation library (Domino) so those two globals _exist_
 during prerendering, but Domino only emulates DOM structure, not real
 browser behavior — it has no layout engine and doesn't implement
 `matchMedia`, `IntersectionObserver`, `getComputedStyle`,
@@ -156,11 +154,11 @@ prerendering:
 - **`floating-logos.component.ts`** (found via a broader grep for
   `window`/`document`/observer usage beyond the four files called out
   up-front, not itself in the original list) — already had `typeof window
-  !== 'undefined'` guards in a couple of places, but that's not sufficient
+!== 'undefined'` guards in a couple of places, but that's not sufficient
   under Domino: **`window` itself is defined server-side**, so that check
   passes, and the guarded code then calls `window.matchMedia(...)` (not
   implemented) and, in `ngAfterViewInit()`, `layoutLanes()` →
-  `getBoundingClientRect()` (also not implemented) *before* the
+  `getBoundingClientRect()` (also not implemented) _before_ the
   `typeof window` check even ran. Replaced with a proper `PLATFORM_ID`-derived
   `isBrowser` flag set once in the constructor, and moved the prerender-unsafe
   calls (including `layoutLanes()`) behind it.
@@ -170,7 +168,7 @@ prerendering:
   of the home route. This is third-party code, not something to patch
   in-repo, so instead of guarding internals, the component itself is
   conditionally rendered: `@if (isBrowser) { <ngx-typed-js>… } @else { <h3
-  class="typing">{{ data.banner.typeSection[0] }}</h3> }` — the server gets
+class="typing">{{ data.banner.typeSection[0] }}</h3> }` — the server gets
   a static first line of the rotating text (still real, indexable content),
   the browser gets the full animated version.
 
@@ -234,7 +232,7 @@ inspecting the generated static output directly:
 - Each contains `ng-server-context="ssg"` on `<app-root>`, confirming it
   came from the static-prerender path (not client hydration output).
 - The home route's HTML contains the actual banner copy (`"I am a Full
-  Stack Software Developer"`, the first `typeSection` string — the
+Stack Software Developer"`, the first `typeSection` string — the
   server-side fallback described above), and `app-header` markup is
   present and populated (confirming the loading-screen guard correctly
   lets the header render server-side instead of staying hidden forever).
@@ -277,7 +275,7 @@ without a follow-up look.** What changed on disk:
   handled entirely client-side.
 - After: `ng build` produces `dist/v3.yannislam.org/browser/` (now with
   **one real, populated `index.html` per known route**, in matching
-  subfolders) *and* a separate `dist/v3.yannislam.org/server/` (a Node/Express
+  subfolders) _and_ a separate `dist/v3.yannislam.org/server/` (a Node/Express
   bundle, `server.mjs`, runnable via the new `serve:ssr:v3.yannislam.org`
   script).
 
@@ -292,11 +290,11 @@ was verified here (no Vercel deploy was performed as part of this task):
 
 1. **Known routes now resolve to their own real prerendered file** (an
    improvement — `/projects` serves actual project content directly
-   instead of the SPA shell), *if* Vercel's static/clean-URL serving picks
+   instead of the SPA shell), _if_ Vercel's static/clean-URL serving picks
    up `projects/index.html` for a request to `/projects` the way it does
    for other static builds. This should be checked against an actual
    deploy, not assumed.
-2. **Unknown/unlisted paths** still need *something* to fall back to
+2. **Unknown/unlisted paths** still need _something_ to fall back to
    (currently the client router's own `path: '**', redirectTo: '/'`) —
    confirm Vercel's zero-config Angular detection still applies that
    fallback given the presence of `@angular/ssr`, `server.ts`, and
@@ -363,8 +361,8 @@ first one per session.
 
 **Root cause.** The server-side skip paths added above (`LoadingScreenComponent`
 emitting `finished` immediately, which flips `AppComponent.headerReady` to
-`true` so the header mounts) only run *during prerendering* — they don't
-tell the *client* that this already happened. `headerReady` and
+`true` so the header mounts) only run _during prerendering_ — they don't
+tell the _client_ that this already happened. `headerReady` and
 `LoadingScreenComponent.hidden` are both plain fields that start at their
 un-animated defaults (`false`) on every client bootstrap, hydrating or not.
 For a hydrating client, that default is simply wrong: it doesn't match
@@ -374,23 +372,23 @@ visible result was the loading screen re-asserting its "not finished yet"
 state and running the whole animation again from scratch, over an
 already-live page.
 
-**First attempt (overcorrected, then reverted):** made the *client* match
+**First attempt (overcorrected, then reverted):** made the _client_ match
 what the server rendered — `wasServerPrerendered()` (`src/app/utils/hydration.ts`,
 still used elsewhere below) checks for `ng-server-context` on `<app-root>`,
 and both components used it to jump straight to the "already finished"
 state on a hydrating client, same as the server. This did stop the flash,
 but as a side effect it also meant the boot animation stopped playing for
-*any* real visitor — production always prerenders, so "hydrating a
+_any_ real visitor — production always prerenders, so "hydrating a
 prerendered page" was every real page load, not an edge case. Reported
 back (screenshot showed the loading screen never appearing at all), and
 that's a real regression: the animation is a deliberate piece of the
 site's identity, not just an artifact of not-yet-being-SSR'd.
 
-**Actual fix — make the *server* stop skipping to "finished", instead of
+**Actual fix — make the _server_ stop skipping to "finished", instead of
 making the client skip its animation.** `LoadingScreenComponent.hidden`
 now stays at its plain `false` default on the server too (no more forcing
 it to `true`/emitting `finished` there) — server and every real client
-boot (cold *or* hydrating) all agree on the same starting point, so
+boot (cold _or_ hydrating) all agree on the same starting point, so
 there's nothing for hydration to reconcile, and the real animation just
 plays once, normally, for everyone, exactly like a non-SSR boot always
 worked. `AppComponent.headerReady` still needs its own immediate-`true`
@@ -405,7 +403,7 @@ reveals it.
 **A second, independent contributor found while verifying the fix:**
 `FloatingLogosComponent`'s SSR guard (above) means server-rendered HTML
 never gets a `transform` on any of its ~20-40 decorative logo elements —
-`layoutLanes()` only *computes* each one's lane position, the actual
+`layoutLanes()` only _computes_ each one's lane position, the actual
 `style.transform` write happens in `render()`, which the original code
 only ever called from inside the `requestAnimationFrame` loop's first
 tick. Confirmed directly in the built output: every `.floating-logo`
@@ -425,7 +423,7 @@ non-prerendered loads alike.
 revealed the logos landing in a dead-straight horizontal line instead of
 a scatter — also reported back with a screenshot. `layoutLanes()` assigns
 each logo `phase = k * step` (`k` = its index within its column), fully
-deterministic and with no randomized offset between *different* columns.
+deterministic and with no randomized offset between _different_ columns.
 At `elapsedS = 0` that means every column's `k=0` item sits at the exact
 same relative y (`phase - size`) as every other column's `k=0` item —
 they'd always have lined up this way at t=0, it just used to be
@@ -458,7 +456,7 @@ navigation, reading `getComputedStyle(overlay).visibility` (not just the
 One methodology note worth recording: an earlier pass at this same
 verification used a naive `rawHtml.includes('loading-screen--hidden')`
 check on the raw server response and got a false positive (`true`) that
-looked like the old bug was still there. That string is *always* present
+looked like the old bug was still there. That string is _always_ present
 in the response regardless of whether the class is applied to anything —
 it's also the CSS rule's own selector, inlined in a `<style>` block that
 exists on every load. The actual signal (confirmed via
@@ -491,7 +489,7 @@ static-HTML view of `index.html`, though still live in the DOM by the time
 any real browser (including JS-executing crawlers) inspected it. Once
 `app.routes.server.ts` started prerendering `AppComponent` at build time,
 `ngOnInit()` runs during prerendering too, and its output is what got
-serialized into the static file. `Meta.addTags()` *adds* tags rather than
+serialized into the static file. `Meta.addTags()` _adds_ tags rather than
 replacing existing ones by name, so the `description`/`keywords` already in
 `index.html`'s `<head>` weren't overwritten in place — a second, weaker pair
 was appended alongside them. `setTitle()` does replace (there's only ever

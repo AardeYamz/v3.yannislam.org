@@ -44,11 +44,11 @@ only in which of the two came first and which `workhistory-info-left`
 
 ```html
 @if (idx % 2 == 0) {
-  <ng-container *ngTemplateOutlet="visual; context: { exp, idx }"></ng-container>
-  <ng-container *ngTemplateOutlet="info; context: { exp, idx }"></ng-container>
+<ng-container *ngTemplateOutlet="visual; context: { exp, idx }"></ng-container>
+<ng-container *ngTemplateOutlet="info; context: { exp, idx }"></ng-container>
 } @else {
-  <ng-container *ngTemplateOutlet="info; context: { exp, idx }"></ng-container>
-  <ng-container *ngTemplateOutlet="visual; context: { exp, idx }"></ng-container>
+<ng-container *ngTemplateOutlet="info; context: { exp, idx }"></ng-container>
+<ng-container *ngTemplateOutlet="visual; context: { exp, idx }"></ng-container>
 }
 ```
 

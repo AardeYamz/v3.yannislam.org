@@ -28,12 +28,10 @@ site-wide header.
 ```html
 <ul ngbNav #nav="ngbNav" class="menu-ul">
   @for (menuItem of menu ; track menuItem; let i = $index) {
-    <li [ngbNavItem]="i" ngbNavItem (click)='...'>
-      <a ngbNavLink (click)='navigate(menuItem)' [class.nav-link-active]="...">
-        ...
-      </a>
-      <ng-template ngbNavContent>{{menuItem?.navContent}}</ng-template>
-    </li>
+  <li [ngbNavItem]="i" ngbNavItem (click)="...">
+    <a ngbNavLink (click)="navigate(menuItem)" [class.nav-link-active]="..."> ... </a>
+    <ng-template ngbNavContent>{{menuItem?.navContent}}</ng-template>
+  </li>
   }
 </ul>
 ```
@@ -76,8 +74,7 @@ the item happens to be `active`. Since our header never set
 by ngbNav's default, so its link always rendered:
 
 ```html
-<a id="ngb-nav-0" role="tab" aria-selected="true" aria-disabled="false"
-   aria-controls="ngb-nav-0-panel">
+<a id="ngb-nav-0" role="tab" aria-selected="true" aria-disabled="false" aria-controls="ngb-nav-0-panel"></a>
 ```
 
 `#ngb-nav-0-panel` never existed anywhere in the DOM — axe's
@@ -107,15 +104,14 @@ panel to control, so no tab/tabpanel ARIA role applies:
 ```html
 <ul class="menu-ul nav">
   @for (menuItem of menu ; track menuItem; let i = $index) {
-    <li class="nav-item" (click)='analyticsService.sendAnalyticEvent(menuItem?.navTitle, "menu", "click")'>
-      <a class="nav-link" (click)='navigate(menuItem)'
-        [class.nav-link-active]="!!menuItem?.scrollSection && activeSection() === menuItem.scrollSection">
-        @if (menuItem?.navNumber) {
-          <span class='nav-number'>{{menuItem?.navNumber}}</span>
-        }
-        <span class="nav-text">{{menuItem?.navTitle}}</span>
-      </a>
-    </li>
+  <li class="nav-item" (click)='analyticsService.sendAnalyticEvent(menuItem?.navTitle, "menu", "click")'>
+    <a class="nav-link" (click)="navigate(menuItem)" [class.nav-link-active]="!!menuItem?.scrollSection && activeSection() === menuItem.scrollSection">
+      @if (menuItem?.navNumber) {
+      <span class="nav-number">{{menuItem?.navNumber}}</span>
+      }
+      <span class="nav-text">{{menuItem?.navTitle}}</span>
+    </a>
+  </li>
   }
 </ul>
 ```
@@ -162,10 +158,10 @@ interactions. `build-test.yml`'s `e2e` jobs did, and both failed:
 
 - `e2e/responsive.spec.ts:23` — `.nav-right ul.menu-ul` expected
   `toBeHidden()` at mobile width, found visible. Direct fallout of `nav
-  .nav` no longer matching.
+.nav` no longer matching.
 - `e2e/navigation.spec.ts:59` — clicking "← Back to Projects" timed
   out: `<div class="container"> from <app-header> subtree intercepts
-  pointer events`. The desktop `.container`, no longer flex-laid-out by
+pointer events`. The desktop `.container`, no longer flex-laid-out by
   `.nav`, grew and started overlapping page content below the header,
   eating clicks meant for the page.
 

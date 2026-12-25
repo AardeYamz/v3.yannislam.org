@@ -6,7 +6,10 @@ import { LogoFallbackBackgroundDirective } from './logo-fallback-background.dire
 @Component({
   standalone: true,
   imports: [LogoFallbackBackgroundDirective],
-  template: `<div [appLogoFallbackBg]="src" [appLogoFallbackBgOrg]="'Chinese Baptist Church of Greater Boston'"></div>`,
+  template: `<div
+    [appLogoFallbackBg]="src"
+    [appLogoFallbackBgOrg]="'Chinese Baptist Church of Greater Boston'"
+  ></div>`,
 })
 class HostComponent {
   src = 'data:,';
@@ -49,7 +52,9 @@ describe('LogoFallbackBackgroundDirective', () => {
     // no fakeAsync/zone.js needed.
     await Promise.resolve();
 
-    expect(div().style.backgroundImage).toContain('https://example.com/logo.png');
+    expect(div().style.backgroundImage).toContain(
+      'https://example.com/logo.png',
+    );
   });
 
   it('falls back to a generated full-name SVG background when the image fails to load', async () => {
@@ -58,7 +63,11 @@ describe('LogoFallbackBackgroundDirective', () => {
     fixture.detectChanges();
     await Promise.resolve();
 
-    expect(div().style.backgroundImage).toContain('data:image/svg+xml;charset=utf-8,');
-    expect(decodeURIComponent(div().style.backgroundImage)).toContain('Chinese Baptist');
+    expect(div().style.backgroundImage).toContain(
+      'data:image/svg+xml;charset=utf-8,',
+    );
+    expect(decodeURIComponent(div().style.backgroundImage)).toContain(
+      'Chinese Baptist',
+    );
   });
 });

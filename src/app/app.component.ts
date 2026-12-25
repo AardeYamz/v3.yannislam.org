@@ -1,4 +1,12 @@
-import { Component, OnInit, ChangeDetectionStrategy, PLATFORM_ID, afterNextRender, effect, inject } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  ChangeDetectionStrategy,
+  PLATFORM_ID,
+  afterNextRender,
+  effect,
+  inject,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { inject as injectVercelAnalytics } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
@@ -12,18 +20,22 @@ import { SeoService } from 'src/app/services/seo/seo.service';
 import { LoadingScreenComponent } from 'src/app/components/general/loading-screen/loading-screen.component';
 
 @Component({
-    selector: 'app-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterOutlet, HeaderComponent, FooterComponent, LoadingScreenComponent]
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    RouterOutlet,
+    HeaderComponent,
+    FooterComponent,
+    LoadingScreenComponent,
+  ],
 })
 export class AppComponent implements OnInit {
   private platformId = inject(PLATFORM_ID);
   private languageService = inject(LanguageService);
   private configService = inject(SiteConfigService);
   private seo = inject(SeoService);
-
 
   // Header is kept out of the DOM (see app.component.html's `@if`) until the
   // loading screen finishes: it mounts underneath that opaque, full-screen

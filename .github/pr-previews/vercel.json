@@ -4,10 +4,26 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/", "destination": "/pulls/", "permanent": false },
-    { "source": "/pr-:n(\\d+)", "destination": "/pull/:n/", "permanent": false },
-    { "source": "/pr-:n(\\d+)/", "destination": "/pull/:n/", "permanent": false },
-    { "source": "/pr-:n(\\d+)/:path+/", "destination": "/pull/:n/:path+/", "permanent": false },
-    { "source": "/pr-:n(\\d+)/:path+", "destination": "/pull/:n/:path+", "permanent": false }
+    {
+      "source": "/pr-:n(\\d+)",
+      "destination": "/pull/:n/",
+      "permanent": false
+    },
+    {
+      "source": "/pr-:n(\\d+)/",
+      "destination": "/pull/:n/",
+      "permanent": false
+    },
+    {
+      "source": "/pr-:n(\\d+)/:path+/",
+      "destination": "/pull/:n/:path+/",
+      "permanent": false
+    },
+    {
+      "source": "/pr-:n(\\d+)/:path+",
+      "destination": "/pull/:n/:path+",
+      "permanent": false
+    }
   ],
   "headers": [
     {
@@ -17,7 +33,10 @@
         { "key": "Referrer-Policy", "value": "no-referrer" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     }
   ]

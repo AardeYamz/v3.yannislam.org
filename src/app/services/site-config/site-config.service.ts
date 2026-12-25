@@ -32,7 +32,7 @@ interface Edition {
 // one re-renders when the language is switched. Components must therefore
 // read these through getters, not copy them into fields once.
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SiteConfigService {
   private readonly languageService = inject(LanguageService);
@@ -48,17 +48,33 @@ export class SiteConfigService {
     return edition;
   }
 
-  get data(): SiteConfig { return this.edition.data; }
-  get logos(): Record<string, Logo> { return this.edition.logos; }
+  get data(): SiteConfig {
+    return this.edition.data;
+  }
+  get logos(): Record<string, Logo> {
+    return this.edition.logos;
+  }
   // AardeYamz is an easter egg route: it stays in config.json (and is still
   // reachable by navigating to /aardeyamz directly) but is marked "hidden"
   // so it's filtered out of the rendered nav.
-  get menu(): MenuItem[] { return this.edition.menu; }
-  get experiences(): Experiences { return this.edition.experiences; }
-  get contacts(): Contact[] { return this.edition.contacts; }
-  get projects(): ProjectsConfig { return this.edition.projects; }
-  get footer(): FooterConfig { return this.edition.footer; }
-  get ui(): UiStrings { return this.edition.data.ui; }
+  get menu(): MenuItem[] {
+    return this.edition.menu;
+  }
+  get experiences(): Experiences {
+    return this.edition.experiences;
+  }
+  get contacts(): Contact[] {
+    return this.edition.contacts;
+  }
+  get projects(): ProjectsConfig {
+    return this.edition.projects;
+  }
+  get footer(): FooterConfig {
+    return this.edition.footer;
+  }
+  get ui(): UiStrings {
+    return this.edition.data.ui;
+  }
 
   private buildEdition(data: SiteConfig): Edition {
     const logos = data.logos;
@@ -66,7 +82,11 @@ export class SiteConfigService {
       data,
       logos,
       menu: data.siteMenu.filter((item) => !item.hidden),
-      experiences: this.resolveLogoKeys(data.about.experiences, logos, data.logoAbout),
+      experiences: this.resolveLogoKeys(
+        data.about.experiences,
+        logos,
+        data.logoAbout,
+      ),
       contacts: data.about.contact,
       projects: this.resolveLogoKeys(data.projects, logos, data.logoAbout),
       footer: data.footer,
@@ -84,14 +104,22 @@ export class SiteConfigService {
   // object graph is the kind of surprise that breaks HMR and makes tests
   // depend on run order. A one-time deep clone at startup is cheap for data
   // this size.
-  private resolveLogoKeys<T>(value: T, logos: Record<string, Logo>, logoAbout?: Record<string, string>): T {
+  private resolveLogoKeys<T>(
+    value: T,
+    logos: Record<string, Logo>,
+    logoAbout?: Record<string, string>,
+  ): T {
     if (Array.isArray(value)) {
-      return value.map((item) => this.resolveLogoKeys(item, logos, logoAbout)) as T;
+      return value.map((item) =>
+        this.resolveLogoKeys(item, logos, logoAbout),
+      ) as T;
     }
     if (value && typeof value === 'object') {
       const resolved = Object.fromEntries(
-        Object.entries(value as Record<string, unknown>)
-          .map(([key, child]) => [key, this.resolveLogoKeys(child, logos, logoAbout)])
+        Object.entries(value as Record<string, unknown>).map(([key, child]) => [
+          key,
+          this.resolveLogoKeys(child, logos, logoAbout),
+        ]),
       ) as T;
 
       const logoKey = (resolved as { logoKey?: unknown }).logoKey;
@@ -100,9 +128,15 @@ export class SiteConfigService {
         // An entry's own "about" wins; otherwise use the blurb shared by
         // every entry with this logoKey ("logoAbout"), so e.g. the three
         // Voya roles don't each repeat the company description.
-        const about = (resolved as { about?: unknown }).about ?? logoAbout?.[logoKey];
+        const about =
+          (resolved as { about?: unknown }).about ?? logoAbout?.[logoKey];
         if (logo) {
-          return { ...resolved, imgs: [logo.src], image_alt: logo.alt, ...(about !== undefined && { about }) };
+          return {
+            ...resolved,
+            imgs: [logo.src],
+            image_alt: logo.alt,
+            ...(about !== undefined && { about }),
+          };
         }
       }
       return resolved;

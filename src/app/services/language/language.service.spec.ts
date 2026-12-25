@@ -1,6 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 
-import { LANGUAGE_STORAGE_KEY, LanguageService, detectLanguage } from './language.service';
+import {
+  LANGUAGE_STORAGE_KEY,
+  LanguageService,
+  detectLanguage,
+} from './language.service';
 import { SiteConfigService } from '../site-config/site-config.service';
 
 describe('LanguageService', () => {
@@ -36,7 +40,10 @@ describe('LanguageService', () => {
     service.applyToDocument('zh', { title: '林恩力', description: '作品集' });
     expect(document.documentElement.lang).toBe('zh-Hans');
     expect(document.title).toBe('林恩力');
-    service.applyToDocument('en', { title: 'Yannis Lam', description: 'Portfolio' });
+    service.applyToDocument('en', {
+      title: 'Yannis Lam',
+      description: 'Portfolio',
+    });
     expect(document.documentElement.lang).toBe('en');
   });
 
@@ -51,7 +58,9 @@ describe('LanguageService', () => {
     expect(detectLanguage(['en-US', 'en'], 'America/New_York')).toBe('en');
     expect(detectLanguage(['en-US'], 'Asia/Shanghai')).toBe('zh');
     expect(detectLanguage(['zh-CN'], 'America/New_York')).toBe('zh');
-    expect(detectLanguage(['en-US', 'zh-CN'], 'America/Los_Angeles')).toBe('zh');
+    expect(detectLanguage(['en-US', 'zh-CN'], 'America/Los_Angeles')).toBe(
+      'zh',
+    );
     expect(detectLanguage([], '')).toBe('en');
   });
 });

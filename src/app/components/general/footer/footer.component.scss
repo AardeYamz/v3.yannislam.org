@@ -1,278 +1,281 @@
-@use "./../../../../variables.scss"  as *;
+@use "./../../../../variables.scss" as *;
 
 footer {
-    color: $Secondary;
+  color: $Secondary;
 
-    .footer-left-bar:after,
-    .footer-right-bar:after {
-        content: '';
-        display: block;
-        width: 1px;
-        height: 90px;
-        margin: 0 auto;
-        background-color: $Secondary;
-    }
+  .footer-left-bar:after,
+  .footer-right-bar:after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 90px;
+    margin: 0 auto;
+    background-color: $Secondary;
+  }
 
-    .footer-left-bar li,
-    .footer-right-bar li {
-        list-style: none;
-    }
+  .footer-left-bar li,
+  .footer-right-bar li {
+    list-style: none;
+  }
 
-    // The fixed side bars fade + slide away once the page is scrolled to
-    // the bottom (see FooterComponent.atBottom) and the collapsed contact
-    // row below (.footer-bottom-contact) takes their place inline within
-    // the footer, matching the mobile layout.
+  // The fixed side bars fade + slide away once the page is scrolled to
+  // the bottom (see FooterComponent.atBottom) and the collapsed contact
+  // row below (.footer-bottom-contact) takes their place inline within
+  // the footer, matching the mobile layout.
+  .footer-left-bar,
+  .footer-right-bar {
+    transition:
+      opacity 0.4s cubic-bezier(0.645, 0.045, 0.355, 1),
+      transform 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+
+  .footer-sides-collapsed {
     .footer-left-bar,
     .footer-right-bar {
-        transition: opacity 0.4s cubic-bezier(0.645, 0.045, 0.355, 1),
-            transform 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+    }
+  }
+
+  .footer-left-bar {
+    position: fixed;
+    bottom: -16px;
+    left: 51px;
+    padding: 0;
+
+    // No border-radius on the link itself: a rounded, hit-testable
+    // element gets its own corners excluded from hit-testing by this
+    // engine (confirmed via elementFromPoint) regardless of overflow —
+    // rounding lives on the (non-interactive) state-layer pseudo
+    // instead. Safe here since the link has no visible fill of its own
+    // to round.
+    a {
+      position: relative;
+      display: inline-flex;
+      padding: 6px;
+
+      @include md-state-layer($Primary, $ShapeFull);
     }
 
-    .footer-sides-collapsed {
-        .footer-left-bar,
-        .footer-right-bar {
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(16px);
-        }
+    app-icon {
+      font-size: 19px;
+      color: $OnSurfaceVariant;
+      &:hover,
+      &:focus {
+        color: $Primary;
+      }
     }
 
-    .footer-left-bar {
-        position: fixed;
-        bottom: -16px;
-        left: 51px;
-        padding: 0;
+    li {
+      margin: 20px 0px;
 
-        // No border-radius on the link itself: a rounded, hit-testable
-        // element gets its own corners excluded from hit-testing by this
-        // engine (confirmed via elementFromPoint) regardless of overflow —
-        // rounding lives on the (non-interactive) state-layer pseudo
-        // instead. Safe here since the link has no visible fill of its own
-        // to round.
-        a {
-            position: relative;
-            display: inline-flex;
-            padding: 6px;
+      &:last-of-type {
+        margin-bottom: 33px;
+      }
+    }
+  }
 
-            @include md-state-layer($Primary, $ShapeFull);
-        }
+  .footer-right-bar {
+    position: fixed;
+    bottom: 0px;
+    right: 41px;
+    padding: 0;
 
-        app-icon {
-            font-size: 19px;
-            color: $OnSurfaceVariant;
-            &:hover,
-            &:focus {
-                color: $Primary;
-            }
-        }
-
-        li {
-            margin: 20px 0px;
-
-            &:last-of-type {
-                margin-bottom: 33px;
-            }
-        }
+    li {
+      transform: rotate(90deg);
     }
 
-    .footer-right-bar {
-        position: fixed;
-        bottom: 0px;
-        right: 41px;
-        padding: 0;
+    a {
+      position: relative;
+      font-family: $CodeFont;
+      font-size: 14px;
+      -webkit-letter-spacing: 0.1em;
+      -moz-letter-spacing: 0.1em;
+      -ms-letter-spacing: 0.1em;
+      letter-spacing: 0.1em;
+      -webkit-writing-mode: vertical-rl;
+      -ms-writing-mode: tb-rl;
+      writing-mode: vertical-rl;
+      margin: 20px auto;
+      padding: 10px;
+      color: $OnSurfaceVariant;
 
-        li {
-            transform: rotate(90deg);
-        }
+      @include md-state-layer($Primary, $ShapeSmall);
 
-        a {
-            position: relative;
-            font-family: $CodeFont;
-            font-size: 14px;
-            -webkit-letter-spacing: 0.1em;
-            -moz-letter-spacing: 0.1em;
-            -ms-letter-spacing: 0.1em;
-            letter-spacing: 0.1em;
-            -webkit-writing-mode: vertical-rl;
-            -ms-writing-mode: tb-rl;
-            writing-mode: vertical-rl;
-            margin: 20px auto;
-            padding: 10px;
-            color: $OnSurfaceVariant;
+      &:hover,
+      &:focus {
+        color: $Primary;
+      }
+    }
+  }
 
-            @include md-state-layer($Primary, $ShapeSmall);
+  .footer-mobile-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    margin-top: -40px;
 
-            &:hover,
-            &:focus {
-                color: $Primary;
-            }
-        }
+    .footer-mobile-email {
+      font-family: $CodeFont;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: $Secondary;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        color: $Primary;
+      }
     }
 
-    .footer-mobile-contact {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 24px;
-        margin-top: -40px;
+    .footer-mobile-socials {
+      display: flex;
+      gap: 24px;
+      padding: 0;
+      margin: 0;
 
-        .footer-mobile-email {
-            font-family: $CodeFont;
-            font-size: 12px;
-            letter-spacing: 0.1em;
-            color: $Secondary;
-            text-decoration: none;
+      li {
+        list-style: none;
+      }
 
-            &:hover,
-            &:focus {
-                color: $Primary;
-            }
+      app-icon {
+        font-size: 19px;
+        color: $Secondary;
+
+        &:hover,
+        &:focus {
+          color: $Primary;
         }
+      }
+    }
+  }
 
-        .footer-mobile-socials {
-            display: flex;
-            gap: 24px;
-            padding: 0;
-            margin: 0;
+  // Desktop-only counterpart to .footer-mobile-contact: invisible by
+  // default (the fixed side bars handle contact links at that width), and
+  // faded in -- with the side bars fading out in tandem, see
+  // .footer-sides-collapsed above -- once FooterComponent.atBottom flips
+  // true. The row always occupies its space and only fades/slides: growing
+  // it with max-height made the page taller while the visitor was at the
+  // bottom, which pushed the row below the fold (and could flip atBottom
+  // back), so the side bars vanished without the row ever appearing.
+  .footer-bottom-contact {
+    align-items: center;
+    justify-content: center;
+    margin-top: 24px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
 
-            li {
-                list-style: none;
-            }
-
-            app-icon {
-                font-size: 19px;
-                color: $Secondary;
-
-                &:hover,
-                &:focus {
-                    color: $Primary;
-                }
-            }
-        }
+    &-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    // Desktop-only counterpart to .footer-mobile-contact: invisible by
-    // default (the fixed side bars handle contact links at that width), and
-    // faded in -- with the side bars fading out in tandem, see
-    // .footer-sides-collapsed above -- once FooterComponent.atBottom flips
-    // true. The row always occupies its space and only fades/slides: growing
-    // it with max-height made the page taller while the visitor was at the
-    // bottom, which pushed the row below the fold (and could flip atBottom
-    // back), so the side bars vanished without the row ever appearing.
-    .footer-bottom-contact {
-        align-items: center;
-        justify-content: center;
-        margin-top: 24px;
+    // The mail link lives in this same list as the social icons (see
+    // footer.component.html) so the collapsed row reads as one uniform
+    // strip of icons rather than text-plus-icons.
+    .footer-bottom-socials {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0;
+      margin: 0;
+
+      li {
+        list-style: none;
+      }
+
+      app-icon {
+        font-size: 19px;
+        color: $Secondary;
+
+        &:hover,
+        &:focus {
+          color: $Primary;
+        }
+      }
+    }
+
+    // At rest the mail icon looks identical to the social icons beside
+    // it; hovering/focusing it expands a label with the full address
+    // instead of permanently spending width on text the way the
+    // mobile-only .footer-mobile-email link does.
+    .footer-bottom-email {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+
+      .footer-bottom-email-text {
+        display: inline-block;
+        max-width: 0;
+        margin-left: 0;
+        overflow: hidden;
+        white-space: nowrap;
         opacity: 0;
-        transform: translateY(16px);
-        transition: opacity 0.3s ease,
-            transform 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
-
-        &-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        // The mail link lives in this same list as the social icons (see
-        // footer.component.html) so the collapsed row reads as one uniform
-        // strip of icons rather than text-plus-icons.
-        .footer-bottom-socials {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            padding: 0;
-            margin: 0;
-
-            li {
-                list-style: none;
-            }
-
-            app-icon {
-                font-size: 19px;
-                color: $Secondary;
-
-                &:hover,
-                &:focus {
-                    color: $Primary;
-                }
-            }
-        }
-
-        // At rest the mail icon looks identical to the social icons beside
-        // it; hovering/focusing it expands a label with the full address
-        // instead of permanently spending width on text the way the
-        // mobile-only .footer-mobile-email link does.
-        .footer-bottom-email {
-            display: inline-flex;
-            align-items: center;
-            text-decoration: none;
-
-            .footer-bottom-email-text {
-                display: inline-block;
-                max-width: 0;
-                margin-left: 0;
-                overflow: hidden;
-                white-space: nowrap;
-                opacity: 0;
-                font-family: $CodeFont;
-                font-size: 12px;
-                letter-spacing: 0.1em;
-                color: $Secondary;
-                transition: max-width 0.35s cubic-bezier(0.645, 0.045, 0.355, 1),
-                    margin-left 0.35s cubic-bezier(0.645, 0.045, 0.355, 1),
-                    opacity 0.25s ease;
-            }
-
-            &:hover,
-            &:focus {
-                .footer-bottom-email-text {
-                    max-width: 220px;
-                    margin-left: 8px;
-                    opacity: 1;
-                }
-            }
-        }
-    }
-
-    .footer-disclaimer {
-        line-height: 1.4;
-        opacity: 0.8;
-        padding: 0 16px;
-    }
-
-    .footer-credits {
         font-family: $CodeFont;
         font-size: 12px;
-        line-height: 1;
+        letter-spacing: 0.1em;
+        color: $Secondary;
+        transition:
+          max-width 0.35s cubic-bezier(0.645, 0.045, 0.355, 1),
+          margin-left 0.35s cubic-bezier(0.645, 0.045, 0.355, 1),
+          opacity 0.25s ease;
+      }
 
-        padding: 40px 0 50px;
-
-        @media (max-width: 768px) {
-            padding: 16px 0 20px;
+      &:hover,
+      &:focus {
+        .footer-bottom-email-text {
+          max-width: 220px;
+          margin-left: 8px;
+          opacity: 1;
         }
-
-        a {
-            // Not $OnSurfaceVariant (the MD3 token this rule used to map
-            // to): in light mode it's only 1.64:1 against this block's own
-            // $Secondary text color, well under the 3:1 a link needs when
-            // (like here) it isn't underlined and relies on color alone to
-            // read as a link — flagged by axe's link-in-text-block rule.
-            // $Secondary matches the surrounding text's own color exactly,
-            // which axe doesn't flag; the link still reads as distinct
-            // in practice via the hover/focus color change below.
-            color: $Secondary;
-            -webkit-transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-            transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
-            transition-property: all;
-            transition-duration: 0.25s;
-            transition-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
-            transition-delay: 0s;
-            text-decoration: none;
-
-            &:hover,
-            &:focus {
-                color: $Primary;
-            }
-        }
+      }
     }
+  }
+
+  .footer-disclaimer {
+    line-height: 1.4;
+    opacity: 0.8;
+    padding: 0 16px;
+  }
+
+  .footer-credits {
+    font-family: $CodeFont;
+    font-size: 12px;
+    line-height: 1;
+
+    padding: 40px 0 50px;
+
+    @media (max-width: 768px) {
+      padding: 16px 0 20px;
+    }
+
+    a {
+      // Not $OnSurfaceVariant (the MD3 token this rule used to map
+      // to): in light mode it's only 1.64:1 against this block's own
+      // $Secondary text color, well under the 3:1 a link needs when
+      // (like here) it isn't underlined and relies on color alone to
+      // read as a link — flagged by axe's link-in-text-block rule.
+      // $Secondary matches the surrounding text's own color exactly,
+      // which axe doesn't flag; the link still reads as distinct
+      // in practice via the hover/focus color change below.
+      color: $Secondary;
+      -webkit-transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+      transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+      transition-property: all;
+      transition-duration: 0.25s;
+      transition-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+      transition-delay: 0s;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        color: $Primary;
+      }
+    }
+  }
 }

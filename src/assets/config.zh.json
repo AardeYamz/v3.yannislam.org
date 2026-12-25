@@ -184,9 +184,7 @@
         "list": [
           {
             "logoKey": "voya",
-            "link": [
-              "https://www.voya.com/"
-            ],
+            "link": ["https://www.voya.com/"],
             "organization": "Voya Financial",
             "title": "软件开发工程师",
             "subTitle": "软件开发工程师，后台应用开发",
@@ -220,12 +218,7 @@
               "重构 Participant Web Java 应用（my.voya.com），清理未使用的接口以减少技术债务",
               "协调应用开发与 DevOps 团队，集成先进的 CI/CD 流水线"
             ],
-            "skills": [
-              "Azure 平台",
-              "Angular",
-              "CI/CD 流水线",
-              "GitHub"
-            ]
+            "skills": ["Azure 平台", "Angular", "CI/CD 流水线", "GitHub"]
           },
           {
             "logoKey": "voya",
@@ -239,17 +232,11 @@
               "通过实际开发工作，熟练掌握 Apex、SOQL、SOSL 和 Visualforce",
               "在完整的软件开发生命周期中接触敏捷与 Scrum 方法"
             ],
-            "skills": [
-              "Salesforce.com CRM 平台",
-              "SOQL 与 SOSL",
-              "单元测试"
-            ]
+            "skills": ["Salesforce.com CRM 平台", "SOQL 与 SOSL", "单元测试"]
           },
           {
             "logoKey": "umassResLife",
-            "link": [
-              "https://www.umass.edu/living/"
-            ],
+            "link": ["https://www.umass.edu/living/"],
             "organization": "马萨诸塞大学住宿生活部",
             "title": "朋辈导师",
             "timeframe": "2021年1月 - 2021年5月",
@@ -259,11 +246,7 @@
               "针对疫情特殊情况，就学术资源、社交融入和住宿生活方面的挑战提供指导。",
               "与宿舍助理和朋辈导师团队合作，举办教育讲座并营造包容的社区氛围。"
             ],
-            "skills": [
-              "朋辈辅导",
-              "社区支持",
-              "危机沟通"
-            ]
+            "skills": ["朋辈辅导", "社区支持", "危机沟通"]
           },
           {
             "logoKey": "manningCICS",
@@ -280,18 +263,11 @@
               "每周协助管理 100 名学生的课堂、批改作业，并主持每周答疑时间，讲解 SQL 与数据管理基础",
               "开发新的课程材料，包括 SQL 数据库和基于 Python 的自动评分程序"
             ],
-            "skills": [
-              "教学",
-              "SQL",
-              "关系型数据库",
-              "学生参与"
-            ]
+            "skills": ["教学", "SQL", "关系型数据库", "学生参与"]
           },
           {
             "logoKey": "manningCICS",
-            "link": [
-              "https://sites.google.com/view/cics256/home"
-            ],
+            "link": ["https://sites.google.com/view/cics256/home"],
             "organization": "曼宁信息与计算机科学学院",
             "title": "本科助教 - CICS 256",
             "subTitle": "本科课程助理 - CICS 256 / 290M",
@@ -302,18 +278,11 @@
               "为 35 名学生的班级每周带领物理、电子学和 Arduino 编程实验",
               "批改两个班级共 75 名学生的每周实验报告"
             ],
-            "skills": [
-              "Arduino",
-              "Raspberry Pi",
-              "电路",
-              "物理计算"
-            ]
+            "skills": ["Arduino", "Raspberry Pi", "电路", "物理计算"]
           },
           {
             "logoKey": "braintreePS",
-            "link": [
-              "https://www.braintreeschools.org/"
-            ],
+            "link": ["https://www.braintreeschools.org/"],
             "organization": "布伦特里公立学校",
             "title": "大学实习生兼替补技术员",
             "subTitle": "技术与问责办公室",
@@ -336,9 +305,7 @@
           },
           {
             "logoKey": "braintreePS",
-            "link": [
-              "https://www.braintreeschools.org/"
-            ],
+            "link": ["https://www.braintreeschools.org/"],
             "organization": "布伦特里公立学校",
             "title": "学生技术员",
             "subTitle": "技术与问责办公室",
@@ -348,18 +315,11 @@
               "使用 DISM 和 WinPE 将 400 台惠普电脑从 Windows 7 升级到 Windows 10，并将 30 台 iMac 从 OS X El Capitan 迁移到 macOS High Sierra",
               "整理库存存储系统，并协助全学区 200 多台爱普生（EPSON）投影仪的安装"
             ],
-            "skills": [
-              "Chromebook 维修",
-              "DISM 与 WinPE",
-              "库存",
-              "帮助台"
-            ]
+            "skills": ["Chromebook 维修", "DISM 与 WinPE", "库存", "帮助台"]
           },
           {
             "logoKey": "homeDepot",
-            "link": [
-              "https://www.homedepot.com/"
-            ],
+            "link": ["https://www.homedepot.com/"],
             "organization": "家得宝（Home Depot）",
             "title": "客户订单专员",
             "timeframe": "2018年5月 - 2018年9月",
@@ -369,17 +329,11 @@
               "高效解决客户在购买、退货和产品推荐方面的各种复杂咨询",
               "确保库存准确无误，并优化服务台运营以应对高客流量"
             ],
-            "skills": [
-              "客户服务",
-              "解决问题",
-              "运营管理"
-            ]
+            "skills": ["客户服务", "解决问题", "运营管理"]
           },
           {
             "logoKey": "projectRise",
-            "link": [
-              "https://www.thayer.org/projectrise"
-            ],
+            "link": ["https://www.thayer.org/projectrise"],
             "organization": "波士顿 Project RISE",
             "title": "数学教师兼营地辅导员",
             "subTitle": "数学教师（6 - 10 年级）",
@@ -390,11 +344,7 @@
               "每周四天，每天带领五节 50 分钟的数学课，内容涵盖算术到三角学",
               "建立并上线了“projectriseboston.org”网站（此后已更新），并制作了一支 5 分钟的宣传片展示营地体验"
             ],
-            "skills": [
-              "教学",
-              "Wix",
-              "网页开发"
-            ]
+            "skills": ["教学", "Wix", "网页开发"]
           }
         ]
       },
@@ -403,9 +353,7 @@
           "logoKey": "umassAmherst",
           "organization": "马萨诸塞大学阿默斯特分校，联邦荣誉学院",
           "timeframe": "2017年9月 - 2021年5月",
-          "link": [
-            "https://www.cics.umass.edu/"
-          ],
+          "link": ["https://www.cics.umass.edu/"],
           "title": "计算机科学（理学学士）",
           "tab": "CICS 理学士",
           "description": [
@@ -419,9 +367,7 @@
           "logoKey": "umassAmherst",
           "organization": "马萨诸塞大学阿默斯特分校，联邦荣誉学院",
           "timeframe": "2017年9月 - 2021年5月",
-          "link": [
-            "https://www.umass.edu/economics/"
-          ],
+          "link": ["https://www.umass.edu/economics/"],
           "title": "经济学（文学学士）",
           "tab": "经济学文学士",
           "description": [
@@ -434,9 +380,7 @@
           "logoKey": "braintreePS",
           "organization": "布伦特里高中",
           "timeframe": "2013年9月 - 2017年6月",
-          "link": [
-            "https://www.braintreeschools.org/"
-          ],
+          "link": ["https://www.braintreeschools.org/"],
           "title": "高中毕业文凭",
           "tab": "高中",
           "description": [
@@ -462,11 +406,7 @@
               "经会友选举担任波士顿华人浸信教会堂务委员，先后负责英语堂及青少年部（2022-24）、总务（2024-25）和书记（2025-26）工作。",
               "与各堂会领袖、执事和教牧同工一同协调事工活动、预算和行政事务。"
             ],
-            "skills": [
-              "教会领导",
-              "预算协调",
-              "事工规划"
-            ]
+            "skills": ["教会领导", "预算协调", "事工规划"]
           },
           {
             "logoKey": "epicMovement",
@@ -481,11 +421,7 @@
               "主导线上社群建设活动，在前所未有的组织挑战中维持成员的参与和属灵成长。",
               "在分散的领导架构下统筹战略规划、预算分配和协作决策。"
             ],
-            "skills": [
-              "战略领导",
-              "社群建设",
-              "变革管理"
-            ]
+            "skills": ["战略领导", "社群建设", "变革管理"]
           },
           {
             "logoKey": "craigsDoors",
@@ -498,11 +434,7 @@
               "参与备餐和供餐工作，为弱势社区成员提供每日援助。",
               "在使命驱动的环境中，与多元的志愿者和工作人员团队合作。"
             ],
-            "skills": [
-              "社区服务",
-              "餐饮服务",
-              "团队协作"
-            ]
+            "skills": ["社区服务", "餐饮服务", "团队协作"]
           },
           {
             "logoKey": "umassAmherst",
@@ -516,11 +448,7 @@
               "在毕业典礼期间为毕业生、家人和贵宾提供引导和后勤支持。",
               "为 2019 届毕业生创造难忘的人生里程碑体验。"
             ],
-            "skills": [
-              "活动统筹",
-              "沟通",
-              "学生参与"
-            ]
+            "skills": ["活动统筹", "沟通", "学生参与"]
           },
           {
             "logoKey": "fbcAmherst",
@@ -533,11 +461,7 @@
               "负责每两周一次的聚会和特别活动的后勤、预算和参与者协调。",
               "在不断壮大的青年事工中建立并维持有意义的社群参与。"
             ],
-            "skills": [
-              "活动策划",
-              "社群建设",
-              "领导力"
-            ]
+            "skills": ["活动策划", "社群建设", "领导力"]
           },
           {
             "logoKey": "ariseYouth",
@@ -552,11 +476,7 @@
               "根据青少年的成长特点带领灵修活动、查经和小组讨论。",
               "制作媒体内容记录退修会体验，加强社群参与和校友联系。"
             ],
-            "skills": [
-              "青少年辅导",
-              "领导力",
-              "文化胜任力"
-            ]
+            "skills": ["青少年辅导", "领导力", "文化胜任力"]
           }
         ]
       },
@@ -742,9 +662,7 @@
       "headingText": "大学项目",
       "list": [
         {
-          "imgs": [
-            "assets/images/projects/OLS Regression Plot.png"
-          ],
+          "imgs": ["assets/images/projects/OLS Regression Plot.png"],
           "title": "马萨诸塞州薪资影响因素分析",
           "timeframe": "毕业论文 - 2021",
           "description": [
@@ -753,9 +671,7 @@
           ]
         },
         {
-          "imgs": [
-            "assets/images/projects/DBTBT.png"
-          ],
+          "imgs": ["assets/images/projects/DBTBT.png"],
           "title": "DBTBT.com",
           "timeframe": "2019年秋季",
           "description": [
@@ -765,9 +681,7 @@
           "link": "https://github.com/cdaher3/DBTBT"
         },
         {
-          "imgs": [
-            "assets/images/projects/20191020_053757.jpg"
-          ],
+          "imgs": ["assets/images/projects/20191020_053757.jpg"],
           "title": "Raspberry Pi Python 延时摄影控制器",
           "timeframe": "HackUMass VII - 2019年10月",
           "description": [
@@ -776,9 +690,7 @@
           "link": "https://github.com/dergoose/hackumass2019"
         },
         {
-          "imgs": [
-            "assets/images/projects/IMG_6074.JPG"
-          ],
+          "imgs": ["assets/images/projects/IMG_6074.JPG"],
           "title": "Arduino 智能窗户",
           "timeframe": "2018年秋季",
           "description": [
@@ -787,9 +699,7 @@
           "link": "https://sites.google.com/umass.edu/smartblinds/about"
         },
         {
-          "imgs": [
-            "assets/images/projects/IMG_1246.JPG"
-          ],
+          "imgs": ["assets/images/projects/IMG_1246.JPG"],
           "title": "ZebRed 电脑组装",
           "timeframe": "2016年6月 - 至今",
           "description": [
@@ -798,9 +708,7 @@
           "link": "https://pcpartpicker.com/user/Aardeyamz/saved/whJdFT"
         },
         {
-          "imgs": [
-            "assets/images/projects/20181013_141834.jpg"
-          ],
+          "imgs": ["assets/images/projects/20181013_141834.jpg"],
           "title": "Arduino 安防系统",
           "timeframe": "HackUMass VI - 2018年10月",
           "description": [
@@ -816,9 +724,7 @@
       "headingText": "高中项目",
       "list": [
         {
-          "imgs": [
-            "assets/images/projects/IMG_9104.JPG"
-          ],
+          "imgs": ["assets/images/projects/IMG_9104.JPG"],
           "title": "沙漠女王：众王之母",
           "timeframe": "国家历史日 - 2017年春季",
           "description": [
@@ -826,9 +732,7 @@
           ]
         },
         {
-          "imgs": [
-            "assets/images/projects/IMG_20160311_201710.jpg"
-          ],
+          "imgs": ["assets/images/projects/IMG_20160311_201710.jpg"],
           "title": "山达基：探索未知",
           "timeframe": "国家历史日 - 2016年春季",
           "description": [
@@ -836,9 +740,7 @@
           ]
         },
         {
-          "imgs": [
-            "assets/images/projects/IMG_20150314_120402.jpg"
-          ],
+          "imgs": ["assets/images/projects/IMG_20150314_120402.jpg"],
           "title": "寻找 MH370：卫星数据分析",
           "timeframe": "科学展览 - 2015年春季",
           "description": [
@@ -846,9 +748,7 @@
           ]
         },
         {
-          "imgs": [
-            "assets/images/projects/IMG_1787.JPG"
-          ],
+          "imgs": ["assets/images/projects/IMG_1787.JPG"],
           "title": "被妄想蒙蔽：塞勒姆法庭制度",
           "timeframe": "国家历史日 - 2015年春季",
           "description": [

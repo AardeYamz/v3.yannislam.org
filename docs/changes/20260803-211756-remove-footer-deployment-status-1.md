@@ -9,18 +9,16 @@ directly to `FooterComponent`:
 
 ```ts
 deploymentStatus = {
-    lastUpdate: '2026-08-01',
-    testsPassing: '80/96 (83.3%)',
-    buildStatus: '✅ Success'
+  lastUpdate: "2026-08-01",
+  testsPassing: "80/96 (83.3%)",
+  buildStatus: "✅ Success",
 };
 ```
 
 and rendered it in the footer template on every single page:
 
 ```html
-<div class="mt-2 deployment-status" style="font-size: 0.85rem; color: #999;">
-    {{deploymentStatus.buildStatus}} | Tests: {{deploymentStatus.testsPassing}} | Last Updated: {{deploymentStatus.lastUpdate}}
-</div>
+<div class="mt-2 deployment-status" style="font-size: 0.85rem; color: #999;">{{deploymentStatus.buildStatus}} | Tests: {{deploymentStatus.testsPassing}} | Last Updated: {{deploymentStatus.lastUpdate}}</div>
 ```
 
 Two problems, independent of each other:

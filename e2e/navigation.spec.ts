@@ -2,8 +2,15 @@ import { test, expect, gotoAndSettle } from './fixtures';
 import config from '../src/assets/config.json';
 
 const visibleMenuItems = config.siteMenu.filter((item) => !item.hidden);
-const scrollableMenuItems = visibleMenuItems.filter((item) => item.scrollSection);
-const routeMenuItems = visibleMenuItems.filter((item) => !item.scrollSection && item.siteLocation.startsWith('/') && !item.siteLocation.startsWith('/#'));
+const scrollableMenuItems = visibleMenuItems.filter(
+  (item) => item.scrollSection,
+);
+const routeMenuItems = visibleMenuItems.filter(
+  (item) =>
+    !item.scrollSection &&
+    item.siteLocation.startsWith('/') &&
+    !item.siteLocation.startsWith('/#'),
+);
 
 test.describe('navigation', () => {
   // The desktop nav links are hidden below 1050px in favor of the hamburger
@@ -15,15 +22,25 @@ test.describe('navigation', () => {
   });
 
   for (const item of scrollableMenuItems) {
-    test(`clicking "${item.navTitle}" scrolls #${item.scrollSection} into view`, async ({ page }) => {
-      await page.locator('.nav-right ul.menu-ul').getByText(item.navTitle, { exact: true }).click();
+    test(`clicking "${item.navTitle}" scrolls #${item.scrollSection} into view`, async ({
+      page,
+    }) => {
+      await page
+        .locator('.nav-right ul.menu-ul')
+        .getByText(item.navTitle, { exact: true })
+        .click();
       await expect(page.locator(`#${item.scrollSection}`)).toBeInViewport();
     });
   }
 
   for (const item of routeMenuItems) {
-    test(`clicking "${item.navTitle}" navigates to ${item.siteLocation}`, async ({ page }) => {
-      await page.locator('.nav-right ul.menu-ul').getByText(item.navTitle, { exact: true }).click();
+    test(`clicking "${item.navTitle}" navigates to ${item.siteLocation}`, async ({
+      page,
+    }) => {
+      await page
+        .locator('.nav-right ul.menu-ul')
+        .getByText(item.navTitle, { exact: true })
+        .click();
       await expect(page).toHaveURL(item.siteLocation);
     });
   }
@@ -37,23 +54,41 @@ test.describe('navigation', () => {
 
   test('direct hard navigation renders /projects', async ({ page }) => {
     await gotoAndSettle(page, '/projects');
-    await expect(page.locator(`#${config.projects.sectionId}`)).toContainText(config.projects.headingText);
-    await expect(page.locator(`#${config.projects.college.sectionId}`)).toBeVisible();
+    await expect(page.locator(`#${config.projects.sectionId}`)).toContainText(
+      config.projects.headingText,
+    );
+    await expect(
+      page.locator(`#${config.projects.college.sectionId}`),
+    ).toBeVisible();
   });
 
-  test('direct hard navigation renders /projects/highschool', async ({ page }) => {
+  test('direct hard navigation renders /projects/highschool', async ({
+    page,
+  }) => {
     await gotoAndSettle(page, '/projects/highschool');
-    await expect(page.locator(`#${config.projects.highschool.sectionId}`)).toContainText(config.projects.highschool.headingText);
+    await expect(
+      page.locator(`#${config.projects.highschool.sectionId}`),
+    ).toContainText(config.projects.highschool.headingText);
   });
 
-  test('/projects does not render the high-school project list', async ({ page }) => {
+  test('/projects does not render the high-school project list', async ({
+    page,
+  }) => {
     await gotoAndSettle(page, '/projects');
-    await expect(page.locator(`#${config.projects.highschool.sectionId}`)).toHaveCount(0);
+    await expect(
+      page.locator(`#${config.projects.highschool.sectionId}`),
+    ).toHaveCount(0);
   });
 
-  test('"View High School Projects" link navigates forward, "Back to Projects" returns', async ({ page }) => {
+  test('"View High School Projects" link navigates forward, "Back to Projects" returns', async ({
+    page,
+  }) => {
     await gotoAndSettle(page, '/projects');
-    await page.getByRole('link', { name: `View ${config.projects.highschool.headingText}` }).click();
+    await page
+      .getByRole('link', {
+        name: `View ${config.projects.highschool.headingText}`,
+      })
+      .click();
     await expect(page).toHaveURL('/projects/highschool');
 
     await page.getByRole('link', { name: '← Back to Projects' }).click();
@@ -65,8 +100,14 @@ test.describe('navigation', () => {
     await expect(page.locator('.section.namecard')).toBeVisible();
   });
 
-  test('AardeYamz is an easter egg: reachable directly but absent from the visible nav', async ({ page }) => {
-    await expect(page.locator('.nav-right ul.menu-ul').getByText('AardeYamz', { exact: true })).toHaveCount(0);
+  test('AardeYamz is an easter egg: reachable directly but absent from the visible nav', async ({
+    page,
+  }) => {
+    await expect(
+      page
+        .locator('.nav-right ul.menu-ul')
+        .getByText('AardeYamz', { exact: true }),
+    ).toHaveCount(0);
   });
 
   test('unknown routes redirect to home', async ({ page }) => {

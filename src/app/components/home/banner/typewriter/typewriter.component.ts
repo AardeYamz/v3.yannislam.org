@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, PLATFORM_ID, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  OnInit,
+  PLATFORM_ID,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 const TYPE_SPEED_MS = 60;
@@ -61,8 +71,9 @@ export class TypewriterComponent implements OnInit {
       return;
     }
 
-    const prefersReducedMotion = this.isBrowser
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion =
+      this.isBrowser &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (this.isBrowser && !prefersReducedMotion) {
       // Types the first string out from empty, same as typed.js did.
@@ -75,14 +86,26 @@ export class TypewriterComponent implements OnInit {
     }
   }
 
-  private step(strings: string[], stringIndex: number, charIndex: number, phase: Phase): void {
+  private step(
+    strings: string[],
+    stringIndex: number,
+    charIndex: number,
+    phase: Phase,
+  ): void {
     const full = strings[stringIndex];
 
     if (phase === 'typing') {
       this.text.set(full.slice(0, charIndex));
-      this.timer = charIndex < full.length
-        ? setTimeout(() => this.step(strings, stringIndex, charIndex + 1, 'typing'), TYPE_SPEED_MS)
-        : setTimeout(() => this.step(strings, stringIndex, full.length, 'erasing'), PAUSE_AFTER_TYPE_MS);
+      this.timer =
+        charIndex < full.length
+          ? setTimeout(
+              () => this.step(strings, stringIndex, charIndex + 1, 'typing'),
+              TYPE_SPEED_MS,
+            )
+          : setTimeout(
+              () => this.step(strings, stringIndex, full.length, 'erasing'),
+              PAUSE_AFTER_TYPE_MS,
+            );
       return;
     }
 
@@ -90,11 +113,20 @@ export class TypewriterComponent implements OnInit {
     // Only erase back to what the next string shares with this one ("I am a "
     // / "我是一名"), then type on from there instead of retyping the prefix.
     const nextIndex = (stringIndex + 1) % strings.length;
-    const keep = nextIndex === stringIndex ? 0 : commonPrefixLength(full, strings[nextIndex]);
+    const keep =
+      nextIndex === stringIndex
+        ? 0
+        : commonPrefixLength(full, strings[nextIndex]);
     if (charIndex > keep) {
-      this.timer = setTimeout(() => this.step(strings, stringIndex, charIndex - 1, 'erasing'), BACK_SPEED_MS);
+      this.timer = setTimeout(
+        () => this.step(strings, stringIndex, charIndex - 1, 'erasing'),
+        BACK_SPEED_MS,
+      );
     } else {
-      this.timer = setTimeout(() => this.step(strings, nextIndex, keep, 'typing'), PAUSE_AFTER_ERASE_MS);
+      this.timer = setTimeout(
+        () => this.step(strings, nextIndex, keep, 'typing'),
+        PAUSE_AFTER_ERASE_MS,
+      );
     }
   }
 }

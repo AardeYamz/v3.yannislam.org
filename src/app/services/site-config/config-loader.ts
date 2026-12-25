@@ -5,7 +5,9 @@ import type { SiteConfig } from './site-config.model';
 // Only the English config ships in the main bundle. The translations are
 // separate lazy chunks, fetched when their language is first chosen, so a
 // visitor downloads one language and not all three.
-const loaded: Partial<Record<Language, SiteConfig>> = { en: config as SiteConfig };
+const loaded: Partial<Record<Language, SiteConfig>> = {
+  en: config as SiteConfig,
+};
 
 /** The config for `lang`, or English if that translation has not been loaded yet. */
 export function loadedConfig(lang: Language): SiteConfig {

@@ -13,7 +13,7 @@ on:
   schedule:
     # Mondays, 07:00 UTC — full browser matrix plus the external-link checks
     # in footer-and-links.spec.ts that are excluded from PR runs.
-    - cron: '0 7 * * 1'
+    - cron: "0 7 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -33,9 +33,9 @@ permissions:
 # advisories), and --prefer-offline lets the setup-node npm cache serve
 # packages without revalidating each one against the registry.
 env:
-  NPM_CONFIG_AUDIT: 'false'
-  NPM_CONFIG_FUND: 'false'
-  NPM_CONFIG_PREFER_OFFLINE: 'true'
+  NPM_CONFIG_AUDIT: "false"
+  NPM_CONFIG_FUND: "false"
+  NPM_CONFIG_PREFER_OFFLINE: "true"
 
 jobs:
   # A pull request that only touches documentation skips the build, and with it
@@ -97,7 +97,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+          cache: "npm"
 
       # The key carries the Node version: without it the two matrix legs write
       # one key at the same moment and one post-job save fails to reserve it
@@ -205,7 +205,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.x
-          cache: 'npm'
+          cache: "npm"
 
       - name: Cache Angular build artifacts
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -368,7 +368,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.x
-          cache: 'npm'
+          cache: "npm"
 
       # Vercel builds with npm 12, which warns about install scripts that
       # aren't covered by allowScripts; match it so those warnings (and any
@@ -418,7 +418,7 @@ jobs:
         with:
           name: lighthouse-report-${{ matrix.preset }}
           path: lhci-report/
-          retention-days: 1   # the account's artifact quota is small (#384)
+          retention-days: 1 # the account's artifact quota is small (#384)
 
   # The live site, weekly: the only run that sees real TTFB and CDN behaviour.
   # It records scores in the job summary and asserts nothing, so a slow edge
@@ -452,7 +452,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.x
-          cache: 'npm'
+          cache: "npm"
 
       - name: Install npm 12
         run: npm install --global npm@12.2.3 # zizmor: ignore[adhoc-packages] npm is the package manager itself, so no lockfile can supply it; exact version pinned
@@ -546,7 +546,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.x
-          cache: 'npm'
+          cache: "npm"
 
       # Vercel builds with npm 12, which warns about install scripts that
       # aren't covered by allowScripts; match it so those warnings (and any

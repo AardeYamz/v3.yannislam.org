@@ -1,4 +1,10 @@
-import { DOCUMENT, Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
+import {
+  DOCUMENT,
+  Injectable,
+  PLATFORM_ID,
+  inject,
+  signal,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { loadConfig } from '../site-config/config-loader';
@@ -25,7 +31,12 @@ const HOST_PREFIXES: Record<string, Language> = { 'zh.': 'zh' };
 // language list doesn't already say so. The time zone is the only "where are you"
 // signal available without an IP lookup or sending anything to a third party.
 const ZH_TIME_ZONES = new Set([
-  'Asia/Shanghai', 'Asia/Chongqing', 'Asia/Harbin', 'Asia/Urumqi', 'Asia/Kashgar', 'PRC',
+  'Asia/Shanghai',
+  'Asia/Chongqing',
+  'Asia/Harbin',
+  'Asia/Urumqi',
+  'Asia/Kashgar',
+  'PRC',
 ]);
 
 /**
@@ -33,7 +44,10 @@ const ZH_TIME_ZONES = new Set([
  * browser's language list wins, otherwise a Chinese-speaking region's time zone
  * does, otherwise English (so a visitor in the US gets English).
  */
-export function detectLanguage(languages: readonly string[], timeZone: string): Language {
+export function detectLanguage(
+  languages: readonly string[],
+  timeZone: string,
+): Language {
   if (languages.some((tag) => tag.toLowerCase().startsWith('zh'))) return 'zh';
   return ZH_TIME_ZONES.has(timeZone) ? 'zh' : 'en';
 }
@@ -81,16 +95,25 @@ export class LanguageService {
   }
 
   /** Keeps <html lang> and the title/description tags in step with the language. */
-  applyToDocument(lang: Language, ui: { title: string; description: string }): void {
+  applyToDocument(
+    lang: Language,
+    ui: { title: string; description: string },
+  ): void {
     if (!this.isBrowser) return;
     this.document.documentElement.lang = HTML_LANG[lang];
     this.title.setTitle(ui.title);
     this.meta.updateTag({ name: 'title', content: ui.title });
     this.meta.updateTag({ name: 'description', content: ui.description });
     this.meta.updateTag({ property: 'og:title', content: ui.title });
-    this.meta.updateTag({ property: 'og:description', content: ui.description });
+    this.meta.updateTag({
+      property: 'og:description',
+      content: ui.description,
+    });
     this.meta.updateTag({ property: 'twitter:title', content: ui.title });
-    this.meta.updateTag({ property: 'twitter:description', content: ui.description });
+    this.meta.updateTag({
+      property: 'twitter:description',
+      content: ui.description,
+    });
   }
 
   private resolveInitialLanguage(): Language {
@@ -103,7 +126,9 @@ export class LanguageService {
     if (LANGUAGES.includes(stored as Language)) return stored as Language;
 
     const host = window.location.hostname.toLowerCase();
-    const pinned = Object.entries(HOST_PREFIXES).find(([prefix]) => host.startsWith(prefix));
+    const pinned = Object.entries(HOST_PREFIXES).find(([prefix]) =>
+      host.startsWith(prefix),
+    );
     if (pinned) return pinned[1];
 
     let timeZone = '';
@@ -112,6 +137,11 @@ export class LanguageService {
     } catch {
       // No Intl time zone: fall back on the browser languages alone.
     }
-    return detectLanguage(navigator.languages?.length ? navigator.languages : [navigator.language ?? ''], timeZone);
+    return detectLanguage(
+      navigator.languages?.length
+        ? navigator.languages
+        : [navigator.language ?? ''],
+      timeZone,
+    );
   }
 }

@@ -1,4 +1,11 @@
-import { Directive, effect, ElementRef, inject, input, signal } from '@angular/core';
+import {
+  Directive,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { ThemeService } from 'src/app/services/theme/theme.service';
 import { buildFallbackLogoDataUri } from './logo-fallback';
 
@@ -18,7 +25,7 @@ export class LogoFallbackDirective {
   private el = inject<ElementRef<HTMLImageElement>>(ElementRef);
   private themeService = inject(ThemeService);
 
-  readonly organization = input('', { alias: "appLogoFallback" });
+  readonly organization = input('', { alias: 'appLogoFallback' });
 
   private readonly fellBack = signal(false);
 
@@ -26,7 +33,10 @@ export class LogoFallbackDirective {
     effect(() => {
       const color = this.themeService.accentColor();
       if (this.fellBack()) {
-        this.el.nativeElement.src = buildFallbackLogoDataUri(this.organization(), color);
+        this.el.nativeElement.src = buildFallbackLogoDataUri(
+          this.organization(),
+          color,
+        );
       }
     });
   }
@@ -36,6 +46,9 @@ export class LogoFallbackDirective {
       return;
     }
     this.fellBack.set(true);
-    this.el.nativeElement.src = buildFallbackLogoDataUri(this.organization(), this.themeService.accentColor());
+    this.el.nativeElement.src = buildFallbackLogoDataUri(
+      this.organization(),
+      this.themeService.accentColor(),
+    );
   }
 }

@@ -4,7 +4,12 @@ import zh from '../../../assets/config.zh.json';
 // config.zh.json must mirror config.json: same keys in the same places and the
 // same list lengths, so a component never meets a field in one language that
 // the other lacks. Only text differs; URLs and image paths stay identical.
-function compare(a: unknown, b: unknown, path: string, problems: string[]): void {
+function compare(
+  a: unknown,
+  b: unknown,
+  path: string,
+  problems: string[],
+): void {
   if (Array.isArray(a) || Array.isArray(b)) {
     if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) {
       problems.push(`${path}: list length differs`);
@@ -19,10 +24,19 @@ function compare(a: unknown, b: unknown, path: string, problems: string[]): void
     const keysA = Object.keys(a);
     const keysB = Object.keys(b);
     if (keysA.join() !== keysB.join()) {
-      problems.push(`${path}: keys differ (${keysA.join()} vs ${keysB.join()})`);
+      problems.push(
+        `${path}: keys differ (${keysA.join()} vs ${keysB.join()})`,
+      );
       return;
     }
-    keysA.forEach((key) => compare((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key], `${path}.${key}`, problems));
+    keysA.forEach((key) =>
+      compare(
+        (a as Record<string, unknown>)[key],
+        (b as Record<string, unknown>)[key],
+        `${path}.${key}`,
+        problems,
+      ),
+    );
   } else if (typeof a !== typeof b) {
     problems.push(`${path}: type differs`);
   }
@@ -40,8 +54,20 @@ describe('config.zh.json', () => {
       const found: string[] = [];
       JSON.stringify(config, (key, value) => {
         // A nav item's #anchor is translated (section ids are not), so compare only its path.
-        if (key === 'siteLocation') found.push(JSON.stringify(String(value).split('#')[0]));
-        else if (['src', 'url', 'link', 'demoLink', 'icon', 'imgs', 'scrollSection'].includes(key)) found.push(JSON.stringify(value));
+        if (key === 'siteLocation')
+          found.push(JSON.stringify(String(value).split('#')[0]));
+        else if (
+          [
+            'src',
+            'url',
+            'link',
+            'demoLink',
+            'icon',
+            'imgs',
+            'scrollSection',
+          ].includes(key)
+        )
+          found.push(JSON.stringify(value));
         return value;
       });
       return found;

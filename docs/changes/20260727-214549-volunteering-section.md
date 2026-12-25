@@ -51,7 +51,7 @@ An earlier pass had the component pick its own data via an `@Input() section: 'w
 
 The template already bound to these fields (`[id]="sectionId"`, `{{navNumber}}`, `{{headingText}}`, `experienceList` in the `@for`) from the earlier pass, so no template changes were needed here — only the `.ts` file lost its `sectionConfigs` map, the `WorkHistorySectionConfig` interface, the `section` input, the `jsonData` import, and `ngOnInit`.
 
-The decision of *which* data feeds each instance now lives entirely in the parent, `home.component.ts`, which just reads `config.json` and exposes it:
+The decision of _which_ data feeds each instance now lives entirely in the parent, `home.component.ts`, which just reads `config.json` and exposes it:
 
 ```ts
 export class HomeComponent {
@@ -63,18 +63,7 @@ export class HomeComponent {
 `home.component.html` binds each section's own `sectionId` / `navNumber` / `headingText` / `list` straight from config — no string matching, no lookup table, no conditional:
 
 ```html
-<app-workhistory
-  [experienceList]="experiences.work.list"
-  [sectionId]="experiences.work.sectionId"
-  [navNumber]="experiences.work.navNumber"
-  [headingText]="experiences.work.headingText">
-</app-workhistory>
-<app-workhistory
-  [experienceList]="experiences.volunteering.list"
-  [sectionId]="experiences.volunteering.sectionId"
-  [navNumber]="experiences.volunteering.navNumber"
-  [headingText]="experiences.volunteering.headingText">
-</app-workhistory>
+<app-workhistory [experienceList]="experiences.work.list" [sectionId]="experiences.work.sectionId" [navNumber]="experiences.work.navNumber" [headingText]="experiences.work.headingText"> </app-workhistory> <app-workhistory [experienceList]="experiences.volunteering.list" [sectionId]="experiences.volunteering.sectionId" [navNumber]="experiences.volunteering.navNumber" [headingText]="experiences.volunteering.headingText"> </app-workhistory>
 ```
 
 Adding a future third instance (say, another `work`-shaped section) is now just another config.json object plus another `<app-workhistory>` binding — no code change to the component or a lookup table to extend.
