@@ -34,6 +34,7 @@ Locally Playwright starts (or reuses) `ng serve`. In CI it serves the `build` jo
 | `home-sections` | Each home section renders the content from `config.json` |
 | `navigation` | Scroll-to-section and route clicks, hard loads, the `**` redirect, back/forward |
 | `theme` | The `default → light → dark` cycle, persistence, `prefers-color-scheme` |
+| `accessibility` | axe scan of `/`, `/projects` and `/aardeyamz` in light and dark; fails on serious and critical findings, colour contrast excluded (#488) |
 | `projects`, `resume`, `footer-and-links`, `responsive`, `assets` | Project pages, résumé download, footer and external links (`@external`, weekly only), mobile layout, asset loading |
 
 When adding a spec, never `waitForTimeout()` past the loading screen: use `gotoAndSettle()` from `e2e/fixtures.ts`, which waits for the header nav, blocks analytics requests, stubs off-site images and isolates the service worker.
