@@ -26,8 +26,8 @@ than editing the shared `.nav-shadow` rule directly:
 ```scss
 // header.component.scss
 .main-navbar.nav-shadow {
-    background: color-mix(in srgb, $Surface 85%, transparent);
-    @extend %blur-backdrop; // backdrop-filter: blur(10px) + -webkit- prefix
+  background: color-mix(in srgb, $Surface 85%, transparent);
+  @extend %blur-backdrop; // backdrop-filter: blur(10px) + -webkit- prefix
 }
 ```
 
@@ -79,14 +79,14 @@ animations: [
 
 (The third argument, and why it's needed here specifically, is new — see §4.)
 
-At the time this was written the stagger walked *every* descendant in
+At the time this was written the stagger walked _every_ descendant in
 document order — logo, then each menu item left-to-right, then the theme
 toggle, then the mobile menu button/drawer markup — and each one slid in
 from the left instead of from above, reading as the nav content sweeping in
 left-to-right rather than dropping down. `translateX(-20px)` was chosen over
 matching the banner's `translateX(-50px)` because the header's elements
 (nav text, small icons) are more compact than the banner's large heading
-text, so a smaller offset keeps the motion proportional. §4 changed *what*
+text, so a smaller offset keeps the motion proportional. §4 changed _what_
 gets staggered, not this offset or easing.
 
 ## 3. Deferring the entrance until the loading screen is done
@@ -107,7 +107,7 @@ new EventEmitter<void>()`, emitted once its outro timeline's overlay
 fade-out completes (`loading-screen.component.ts`'s `playOutro()`) — nothing
 was listening to it. Rather than adding a delay/timer to the header itself
 (which would need to duplicate the loading screen's own timing and could
-drift out of sync with it), the header's *mount* is now deferred until that
+drift out of sync with it), the header's _mount_ is now deferred until that
 event fires, so its `:enter` animation naturally starts right as the
 overlay clears:
 
@@ -115,7 +115,7 @@ overlay clears:
 <!-- app.component.html -->
 <app-loading-screen (finished)="onLoadingScreenFinished()"></app-loading-screen>
 @if (headerReady) {
-  <app-header></app-header>
+<app-header></app-header>
 }
 ```
 
@@ -137,13 +137,13 @@ screen's fade-out finishes — instead of at bootstrap.
 ## 4. The stagger query was quietly making the hamburger invisible for ~1.5s
 
 Follow-up bug, found after the MD3 restructure raised how many descendants
-the header actually has. §2's `query('*')` matches *every* descendant of
+the header actually has. §2's `query('*')` matches _every_ descendant of
 `<nav>`, at any depth, regardless of whether it's currently visible — and
 this component's markup duplicates every nav item twice: once in the
 desktop `<ul class="menu-ul">` (hidden via CSS below 1050px, but still in
 the DOM), and again inside the mobile drawer `<aside>` (always off-screen
 until opened). Between them that's ~40 extra elements, each claiming a 50ms
-stagger slot, sitting in DOM order *ahead of* the theme toggle and hamburger
+stagger slot, sitting in DOM order _ahead of_ the theme toggle and hamburger
 button.
 
 Net effect on mobile: the hamburger sat at `opacity: 0` — present, but
@@ -161,7 +161,7 @@ duplicated-subtree problem — are unaffected) and passing the header a
 narrower one:
 
 ```ts
-fadeStaggerAnimation('animateMenu', 'translateX(-20px)', '.container > *')
+fadeStaggerAnimation("animateMenu", "translateX(-20px)", ".container > *");
 ```
 
 `<nav>`'s only direct child is `.container`, so `.container > *` matches
@@ -181,16 +181,14 @@ the very center"). The click handler lived on `.hamburger-menu` itself:
 ```html
 <!-- before -->
 <div class="menu-wrapper">
-  <div [class.animate]='responsiveMenuVisible'
-       (click)='responsiveMenuVisible = !responsiveMenuVisible'
-       class="hamburger-menu"></div>
+  <div [class.animate]="responsiveMenuVisible" (click)="responsiveMenuVisible = !responsiveMenuVisible" class="hamburger-menu"></div>
 </div>
 ```
 
 but per CSS, `.hamburger-menu` is only `36px × 1.5px` — the icon's middle
 bar. The top and bottom bars are `::before`/`::after` pseudo-elements, which
 aren't separate clickable DOM nodes; they just paint extra pixels that
-don't extend the parent's own hit-box. So the *visible* icon reads as a
+don't extend the parent's own hit-box. So the _visible_ icon reads as a
 reasonably sized ~36×20px hamburger, but the actual clickable area was a
 razor-thin horizontal line through its exact center — anywhere else inside
 the visual icon (which is most of it) did nothing, exactly matching the
@@ -201,18 +199,18 @@ the icon sits inside:
 
 ```html
 <!-- after -->
-<div class="menu-wrapper" (click)='responsiveMenuVisible = !responsiveMenuVisible'>
-  <div [class.animate]='responsiveMenuVisible' class="hamburger-menu"></div>
+<div class="menu-wrapper" (click)="responsiveMenuVisible = !responsiveMenuVisible">
+  <div [class.animate]="responsiveMenuVisible" class="hamburger-menu"></div>
 </div>
 ```
 
-Verified with a synthetic click 5px from the *top* of `.menu-wrapper`'s
+Verified with a synthetic click 5px from the _top_ of `.menu-wrapper`'s
 bounding box (nowhere near the old 1.5px-tall target) correctly toggling
 the drawer open.
 
 **Superseded in §8**: this fix was correct as far as it went, but a later
 report ("still has to be clicked dead center") turned out to be a second,
-different bug in the *button's own* corners — see §9 — that this change
+different bug in the _button's own_ corners — see §9 — that this change
 didn't touch. §8 replaces the whole hand-rolled icon (and `.menu-wrapper`
 along with it) rather than patching it further.
 
@@ -272,8 +270,8 @@ pseudo-elements, each independently transitioned/rotated into an X via a
 `.animate` class:
 
 ```html
-<div class="menu-wrapper" (click)='responsiveMenuVisible = !responsiveMenuVisible'>
-  <div [class.animate]='responsiveMenuVisible' class="hamburger-menu"></div>
+<div class="menu-wrapper" (click)="responsiveMenuVisible = !responsiveMenuVisible">
+  <div [class.animate]="responsiveMenuVisible" class="hamburger-menu"></div>
 </div>
 ```
 
@@ -283,9 +281,7 @@ dependency — no new icon font needed) swapped via the same
 `[class.x]="expr"` pattern `.theme-toggle` already uses for its own icon:
 
 ```html
-<button type="button" class="menu-toggle" (click)="responsiveMenuVisible = !responsiveMenuVisible"
-  [attr.aria-label]="responsiveMenuVisible ? 'Close menu' : 'Open menu'"
-  [attr.aria-expanded]="responsiveMenuVisible">
+<button type="button" class="menu-toggle" (click)="responsiveMenuVisible = !responsiveMenuVisible" [attr.aria-label]="responsiveMenuVisible ? 'Close menu' : 'Open menu'" [attr.aria-expanded]="responsiveMenuVisible">
   <i class="fa-solid" [class.fa-bars]="!responsiveMenuVisible" [class.fa-xmark]="responsiveMenuVisible"></i>
 </button>
 ```
@@ -309,8 +305,8 @@ the edge of that budget since §6.
 
 While verifying §8's icon button was actually clickable everywhere (not
 just visually — see §5 for why that specific question gets asked twice
-here), the *exact* same "has to be clicked at the center" symptom reappeared
-on the *new* button, despite it now being a single 46×46px element with the
+here), the _exact_ same "has to be clicked at the center" symptom reappeared
+on the _new_ button, despite it now being a single 46×46px element with the
 click handler on the right place. `elementFromPoint` at each of its four
 corners (1px in from each edge — well inside its own `getBoundingClientRect()`)
 resolved to `.container`, its own parent, instead of the button:
@@ -324,19 +320,19 @@ The button has `border-radius: 999px` (from `$ShapeFull`, making it
 circular) and, at the time, `overflow: hidden` (needed to clip the
 state-layer pseudo-element to that same circle — see the `md-state-layer`
 mixin, `variables.scss`). The instinct was that `overflow: hidden` plus a
-rounded `border-radius` on the same element was clipping *hit-testing* to
+rounded `border-radius` on the same element was clipping _hit-testing_ to
 the visual circle, the same way it clips paint — so the first attempt
 removed `overflow: hidden` and re-tested. No change: the corners still
 resolved to `.container`. Root cause was `border-radius` itself, regardless
 of `overflow`: a clickable element with a large `border-radius` has the
-parts of its own rectangular layout box that fall *outside* the rounded
+parts of its own rectangular layout box that fall _outside_ the rounded
 shape excluded from hit-testing in this engine — confirmed by then removing
 `border-radius` from the button entirely (moving it to `0`) and re-running
 the same four-corner check: all four resolved to the button immediately.
 
 Fix, generalized into the `md-state-layer` mixin itself rather than patched
 per-component: the mixin gained a `$corner` parameter that rounds the
-*pseudo-element's* own corners (it's `pointer-events: none`, so its
+_pseudo-element's_ own corners (it's `pointer-events: none`, so its
 roundness has zero effect on hit-testing) instead of relying on the host's
 `border-radius` + `overflow: hidden` to clip it. The host keeps a plain
 rectangular (`border-radius: 0`, effectively) hit area no matter how round
@@ -364,7 +360,7 @@ Third bug found while re-verifying §8/§9 end-to-end: after fixing hit-testing
 on the button's corners, a full open → close → reopen cycle (via corner
 clicks, to make sure §9's fix held) got stuck after the first open — the
 "close" click did nothing. `elementFromPoint` at the button's own center,
-*while the drawer was open*, resolved to `<aside>`, not the button.
+_while the drawer was open_, resolved to `<aside>`, not the button.
 
 `.menu-responsive` (the drawer's full-screen fixed wrapper) has `z-index: 10`;
 `.main-navbar` (and `<aside>`, which shares its `.on-top` class) has
@@ -398,7 +394,7 @@ risks new overlap bugs of its own.
 - `src/app/components/general/header/header.component.html` — hamburger
   click handler moved from `.hamburger-menu` to `.menu-wrapper` (§5), then
   the whole hand-rolled icon replaced with a single `<button class=
-  "menu-toggle">` using Font Awesome's `fa-bars`/`fa-xmark` (§8).
+"menu-toggle">` using Font Awesome's `fa-bars`/`fa-xmark` (§8).
 - `src/app/components/general/header/header.component.ts` — `fromTransform`
   changed from `translateY(-50%)` to `translateX(-20px)` (§2); added the
   `'.container > *'` selector argument to `fadeStaggerAnimation` (§4).
@@ -425,8 +421,8 @@ risks new overlap bugs of its own.
   — compiles cleanly, confirms `color-mix()` and the new selector are valid
   SCSS (no dart-sass errors).
 - `npm run build` (production) — succeeds; `header.component.scss` sits at
-  5.91 kB against the 5 kB *warning* threshold (non-blocking) and comfortably
-  under the 6 kB *error* threshold after the §6 trims.
+  5.91 kB against the 5 kB _warning_ threshold (non-blocking) and comfortably
+  under the 6 kB _error_ threshold after the §6 trims.
 - `tsc --noEmit -p tsconfig.app.json` — no type errors after wiring
   `AppComponent.headerReady` / `onLoadingScreenFinished()` (§3). `ng build`
   itself could not be run in this environment (Angular CLI's Node version
@@ -450,12 +446,12 @@ risks new overlap bugs of its own.
   the drawer; screenshotted to visually confirm the underlying page blurs
   through.
 - §7 (nav-bar scaling): confirmed computed sizes for `.on-top`, `.navbar-
-  brand img`, `.nav-link`, `.nav-number`, `.theme-toggle`, and `.nav-right`'s
+brand img`, `.nav-link`, `.nav-number`, `.theme-toggle`, and `.nav-right`'s
   `gap` at a 2200px viewport match the `!important` overrides, and
   screenshotted to confirm the nav bar reads proportionally larger alongside
   the already-scaled banner text.
 - §9 (hit-testing): `elementFromPoint` at all four corners (1px inset from
-  each edge, computed from the *actual* `getBoundingClientRect()`, not an
+  each edge, computed from the _actual_ `getBoundingClientRect()`, not an
   assumed size) of both `.theme-toggle` and `.menu-toggle` — all four
   resolved to the button itself after the fix, versus resolving to
   `.container` (the button's own parent) at 3 of the 4 tested inset
@@ -466,7 +462,7 @@ risks new overlap bugs of its own.
   the sharp-cornered square it was silently painting as before (invisible
   in practice at `opacity: 0`, but real once you trigger `:hover`).
 - §10 (overlay z-index): `elementFromPoint` at `.menu-toggle`'s own center
-  *while `responsiveMenuVisible` was true* resolved to `<aside>` before the
+  _while `responsiveMenuVisible` was true_ resolved to `<aside>` before the
   fix, to `<i class="fa-xmark">` (the button's own icon child) after. Full
   open → close → reopen cycle using clicks placed at alternating corners of
   the button (not its center) on each step, to exercise §9 and §10

@@ -37,6 +37,7 @@ it's being retired rather than reconstructed — deleted along with the other
 old PNGs, not carried forward as an SVG.
 
 Resulting files in `src/assets/images/logos/`:
+
 - `clearcolor.svg` — renamed from `logo.svg`, full-color, default-theme logo.
 - `black.svg` — new, solid-black silhouette, used as the light-theme logo.
 - `white.svg` — new, solid-white silhouette, used as the dark-theme logo.
@@ -46,6 +47,7 @@ Resulting files in `src/assets/images/logos/`:
   `clearcolorfull.png`.
 
 Code references to update:
+
 - `src/app/components/general/header/header.component.html:4` — swap
   `assets/images/logos/clearcolor.png` for a theme-driven SVG src (see
   below).
@@ -69,6 +71,7 @@ files keep using `$Navy`, `$Orange`, etc. unchanged — only
 `src/variables.scss` and a new root stylesheet change.
 
 `src/variables.scss` becomes:
+
 ```scss
 $Navy: var(--color-navy);
 $LightNavy: var(--color-light-navy);
@@ -87,17 +90,17 @@ unchanged; `[data-theme="light"]` and `[data-theme="dark"]` override them.
 Orange and white stay anchored as accent/emphasis colors in every mode, per
 the request, just re-tuned for contrast:
 
-| token | Default (current) | Light | Dark (darker than current) |
-|---|---|---|---|
-| `--color-navy` (bg) | `#131f31` | `#f4f1ea` | `#05070c` |
-| `--color-light-navy` | `#112240` | `#ffffff` | `#0a0e18` |
-| `--color-lightest-navy` | `#303c55` | `#e4ded2` | `#1c2740` |
-| `--color-slate` | `#8892b0` | `#6b6255` | `#6b7590` |
-| `--color-light-slate` | `#a8b2d1` | `#4a4238` | `#93a0bd` |
-| `--color-lightest-slate` | `#ccd6f6` | `#1f1a12` | `#d7e0f5` |
-| `--color-white` (emphasis text) | `#e6f1ff` | `#131108` | `#f7f9fc` |
-| `--color-orange` (accent) | `#ffa500` | `#d9720c` | `#ffb020` |
-| `--color-orange-opacity` | `rgba(255,165,0,.07)` | `rgba(217,114,12,.08)` | `rgba(255,176,32,.09)` |
+| token                                  | Default (current)                                          | Light                                                          | Dark (darker than current)                                  |
+| -------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- |
+| `--color-navy` (bg)                    | `#131f31`                                                  | `#f4f1ea`                                                      | `#05070c`                                                   |
+| `--color-light-navy`                   | `#112240`                                                  | `#ffffff`                                                      | `#0a0e18`                                                   |
+| `--color-lightest-navy`                | `#303c55`                                                  | `#e4ded2`                                                      | `#1c2740`                                                   |
+| `--color-slate`                        | `#8892b0`                                                  | `#6b6255`                                                      | `#6b7590`                                                   |
+| `--color-light-slate`                  | `#a8b2d1`                                                  | `#4a4238`                                                      | `#93a0bd`                                                   |
+| `--color-lightest-slate`               | `#ccd6f6`                                                  | `#1f1a12`                                                      | `#d7e0f5`                                                   |
+| `--color-white` (emphasis text)        | `#e6f1ff`                                                  | `#131108`                                                      | `#f7f9fc`                                                   |
+| `--color-orange` (accent)              | `#ffa500`                                                  | `#d9720c`                                                      | `#ffb020`                                                   |
+| `--color-orange-opacity`               | `rgba(255,165,0,.07)`                                      | `rgba(217,114,12,.08)`                                         | `rgba(255,176,32,.09)`                                      |
 | `--name-gradient` (banner `<h2>` text) | `linear-gradient(90deg, #fff200, #ffc90e, #ff7f27)` (gold) | `linear-gradient(90deg, #5c5c5c, #9c1f0f, #5c1010)` (gray/red) | `linear-gradient(90deg, #ff7f27, #ff3d1a, #ed1c24)` (flame) |
 
 (Also fixes `$OrangeOpacity`, which was a leftover `rgba(100,255,218,.07)` —
@@ -118,7 +121,7 @@ colors rather than arbitrary hex:
   — an unavoidable side effect of darkening that specific hue, not a
   one-off tuning miss. Revised to drop yellow from this variant entirely
   and stay in the logo's orange/red range instead — `#e35d00 → #cc3300 →
-  #9c1f0f`, from the foot-orange (`#ff7f27`) and diamond-red (`#ed1c24`)
+#9c1f0f`, from the foot-orange (`#ff7f27`) and diamond-red (`#ed1c24`)
   pieces, darkened but kept fully saturated. That fixed the mud problem,
   but once dark mode was also moved into the orange/red family (below),
   light and dark ended up reading as near-identical too. Tried green next
@@ -132,7 +135,7 @@ colors rather than arbitrary hex:
   which read as "the name's color didn't change" even though the rest of
   the page retheme'd — every mode needs its own explicit value for the
   toggle to visibly register here too. A first pass used `#fff200 →
-  #ff7f27 → #ed1c24` (yellow spike through to red diamond), but on short
+#ff7f27 → #ed1c24` (yellow spike through to red diamond), but on short
   text like "Yannis Lam;" the shared `#fff200` start with the default
   gradient made the two read as barely different at a glance. Revised to
   drop yellow from this variant too and run a fiery orange→red instead —
@@ -141,6 +144,7 @@ colors rather than arbitrary hex:
 
 `ThemeService` (`src/app/services/theme/theme.service.ts`, new,
 `providedIn: 'root'`):
+
 - Holds current mode as a signal, `'default' | 'light' | 'dark'`.
 - `cycle()` advances default → light → dark → default, and is the only
   place that writes to `localStorage` (`yl-theme-mode`) — persistence only
@@ -185,13 +189,12 @@ An earlier version made the logo itself the click target for
 `cycle()`, dropping its home-navigation behavior. Per user request that's
 reverted: `header.component.html`'s `<a class="navbar-brand"
 [routerLink]="'/'">` stays a home link (`<img [src]="'assets/images/logos/'
-+ themeService.logoVariant() + '.svg'">` inside it), and a separate
-`<button class="theme-toggle" (click)="toggleTheme()">` sits to its right,
-grouped with the nav links inside a new `.nav-right` flex wrapper so it
+
+- themeService.logoVariant() + '.svg'">`inside it), and a separate`<button class="theme-toggle" (click)="toggleTheme()">`sits to its right,
+grouped with the nav links inside a new`.nav-right` flex wrapper so it
 lands at the right edge of the nav on both desktop and mobile (next to the
-hamburger). The logo still visually reflects the theme (`logoVariant()` →
-`clearcolor` / `black` / `white`) and still rotates on scroll — only the
-click behavior moved off of it.
+hamburger). The logo still visually reflects the theme (`logoVariant()`→`clearcolor`/`black`/`white`) and still rotates on scroll — only the
+  click behavior moved off of it.
 
 The toggle button's icon reflects the current mode via Font Awesome (already
 a project dependency): `fa-circle-half-stroke` (default), `fa-sun` (light),

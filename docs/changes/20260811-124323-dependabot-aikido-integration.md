@@ -6,7 +6,7 @@ Before this change the repository had dependency security half-wired: GitHub's
 alerts-driven Dependabot **security** updates were switched on in the
 repository settings (PR #54, "Bump the npm_and_yarn group across 1 directory
 with 11 updates", came from them), but there was no `.github/dependabot.yml`
-at all — so no scheduled *version* updates, no grouping policy, no ecosystem
+at all — so no scheduled _version_ updates, no grouping policy, no ecosystem
 coverage for the workflow files, and nothing scanning whether any of those
 advisories actually reached shipped code.
 
@@ -34,14 +34,14 @@ triage. So: Dependabot opens, Aikido decides whether it's a blocker.
 Weekly, Mondays 06:00 UTC, capped at 5 open PRs.
 
 **Grouping.** Four groups, matched in file order (a dependency lands in the
-first group whose patterns *and* update-types both match):
+first group whose patterns _and_ update-types both match):
 
-| Group | Covers | Why |
-|---|---|---|
-| `angular` | `@angular/*`, `@angular-devkit/*`, `@ng-bootstrap/ng-bootstrap`, `ngx-owl-carousel-o`, `ngx-typed-js` | The Angular packages have to move in lockstep. A PR that bumps `@angular/core` while `@angular/compiler` stays put leaves the workspace with mismatched versions that don't build. |
-| `testing` | Playwright, Karma, Jasmine, `@types/jasmine`, `istanbul-lib-instrument`, `http-server` | Churns constantly, never ships in the bundle. Batching costs nothing. |
-| `minor-and-patch` | `*` | Everything else non-major, in one PR. |
-| `security-updates` | `*`, `applies-to: security-updates` | Pins the current batching of alerts-driven PRs so it survives a change to the platform default. |
+| Group              | Covers                                                                                                | Why                                                                                                                                                                                |
+| ------------------ | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `angular`          | `@angular/*`, `@angular-devkit/*`, `@ng-bootstrap/ng-bootstrap`, `ngx-owl-carousel-o`, `ngx-typed-js` | The Angular packages have to move in lockstep. A PR that bumps `@angular/core` while `@angular/compiler` stays put leaves the workspace with mismatched versions that don't build. |
+| `testing`          | Playwright, Karma, Jasmine, `@types/jasmine`, `istanbul-lib-instrument`, `http-server`                | Churns constantly, never ships in the bundle. Batching costs nothing.                                                                                                              |
+| `minor-and-patch`  | `*`                                                                                                   | Everything else non-major, in one PR.                                                                                                                                              |
+| `security-updates` | `*`, `applies-to: security-updates`                                                                   | Pins the current batching of alerts-driven PRs so it survives a change to the platform default.                                                                                    |
 
 Note the first three carry `update-types: [minor, patch]`. That's deliberate —
 it leaves **majors ungrouped**, so each major arrives as its own PR and can be
@@ -60,7 +60,7 @@ problem.
 - `@ng-bootstrap/ng-bootstrap`, `ngx-owl-carousel-o`, `ngx-typed-js` — their
   majors trail the Angular major they're built against, so they can only move
   as part of that manual upgrade.
-- `typescript` — majors *and* minors. The supported range is dictated by the
+- `typescript` — majors _and_ minors. The supported range is dictated by the
   Angular compiler, not by what's latest on npm; `~6.0.3` in `package.json`
   is intentional, not stale.
 
@@ -95,29 +95,29 @@ Two design decisions worth recording:
 `AIKIDO_SECRET_KEY`, and until someone installs the Aikido GitHub App and adds
 that key, passing an empty credential would fail every PR in the repo. The
 `secrets` context isn't available to a job-level `if:`, so the presence check
-has to run *inside* a job and be handed forward as an output:
+has to run _inside_ a job and be handed forward as an output:
 
 ```yaml
-  credentials:
-    outputs:
-      configured: ${{ steps.probe.outputs.configured }}
-    steps:
-      - id: probe
-        env:
-          AIKIDO_SECRET_KEY: ${{ secrets.AIKIDO_SECRET_KEY }}
-        run: |
-          if [ -n "$AIKIDO_SECRET_KEY" ]; then ...
+credentials:
+  outputs:
+    configured: ${{ steps.probe.outputs.configured }}
+  steps:
+    - id: probe
+      env:
+        AIKIDO_SECRET_KEY: ${{ secrets.AIKIDO_SECRET_KEY }}
+      run: |
+        if [ -n "$AIKIDO_SECRET_KEY" ]; then ...
 
-  aikido:
-    needs: credentials
-    if: needs.credentials.outputs.configured == 'true'
+aikido:
+  needs: credentials
+  if: needs.credentials.outputs.configured == 'true'
 ```
 
 Same guard covers fork PRs, which never get repository secrets.
 
 **The key has to be added twice.** Dependabot PRs don't read from the Actions
-secret store — GitHub gives them a separate one under *Settings → Secrets and
-variables → Dependabot*. Add the key only to Actions and the scan silently
+secret store — GitHub gives them a separate one under _Settings → Secrets and
+variables → Dependabot_. Add the key only to Actions and the scan silently
 skips on every Dependabot PR, which is precisely the population it exists to
 triage. Both locations are documented in the workflow header and the README.
 
@@ -201,9 +201,9 @@ This one is worth internalising, because it makes the bug look like a phantom.
 `npm ci` on the broken lockfile **succeeds** under npm 11 and **fails** under
 npm 10:
 
-| Runtime | npm | `npm ci` on the broken lockfile |
-|---|---|---|
-| Node 24.x | 11.x | passes — tree judged valid |
+| Runtime   | npm    | `npm ci` on the broken lockfile |
+| --------- | ------ | ------------------------------- |
+| Node 24.x | 11.x   | passes — tree judged valid      |
 | Node 22.x | 10.9.8 | `EUSAGE`, four `Missing:` pairs |
 
 CI's `build` job pins Node 22.x, so that is the job that reports it. Anyone
@@ -266,6 +266,6 @@ adds `AIKIDO_SECRET_KEY`.
 
 It is worth being clear that **this means no Aikido scanning is happening yet**.
 The workflow is wiring, not coverage. Every dependency PR so far has been
-triaged by hand. Until the key is added to *both* the Actions and Dependabot
+triaged by hand. Until the key is added to _both_ the Actions and Dependabot
 secret stores, the triage half of "Dependabot opens, Aikido decides" does not
 exist — which is precisely the gap this integration was meant to close.

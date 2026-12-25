@@ -5,15 +5,24 @@ export const routes: Routes = [
   { path: '', component: HomeComponent },
   {
     path: 'projects',
-    loadComponent: () => import('./components/home/projects/projects.component').then(m => m.ProjectsComponent)
+    loadComponent: () =>
+      import('./components/home/projects/projects.component').then(
+        (m) => m.ProjectsComponent,
+      ),
   },
   {
     path: 'projects/highschool',
-    loadComponent: () => import('./components/home/projects-highschool/projects-highschool.component').then(m => m.ProjectsHighschoolComponent)
+    loadComponent: () =>
+      import('./components/home/projects-highschool/projects-highschool.component').then(
+        (m) => m.ProjectsHighschoolComponent,
+      ),
   },
   {
     path: 'aardeyamz',
-    loadComponent: () => import('./components/other/aardeyamz/aardeyamz.component').then(m => m.AardeYamzComponent)
+    loadComponent: () =>
+      import('./components/other/aardeyamz/aardeyamz.component').then(
+        (m) => m.AardeYamzComponent,
+      ),
   },
   { path: '**', pathMatch: 'full', redirectTo: '/' },
 ];

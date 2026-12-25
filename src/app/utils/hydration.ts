@@ -21,6 +21,9 @@
 // point during client bootstrap (including a component's constructor,
 // before its own view exists).
 export function wasServerPrerendered(): boolean {
-  return typeof document !== 'undefined'
-    && document.querySelector('app-root')?.hasAttribute('ng-server-context') === true;
+  return (
+    typeof document !== 'undefined' &&
+    document.querySelector('app-root')?.hasAttribute('ng-server-context') ===
+      true
+  );
 }

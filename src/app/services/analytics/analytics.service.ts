@@ -7,10 +7,9 @@ import { Injectable } from '@angular/core';
 declare function gtag(...args: unknown[]): void;
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AnalyticsService {
-
   sendAnalyticEvent(action: string, category: string, label: string) {
     if (typeof gtag !== 'function') return;
     // GA4 has no built-in event_category/event_label (those were Universal

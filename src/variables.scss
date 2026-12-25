@@ -1,5 +1,23 @@
-$MainFont: Calibre, San Francisco, SF Pro Text, -apple-system, system-ui, BlinkMacSystemFont, Roboto, Helvetica Neue, Segoe UI, Arial, sans-serif;
-$CodeFont: SF Mono, Fira Code, Fira Mono, Roboto Mono, Lucida Console, Monaco, Monospace;
+$MainFont:
+  Calibre,
+  San Francisco,
+  SF Pro Text,
+  -apple-system,
+  system-ui,
+  BlinkMacSystemFont,
+  Roboto,
+  Helvetica Neue,
+  Segoe UI,
+  Arial,
+  sans-serif;
+$CodeFont:
+  SF Mono,
+  Fira Code,
+  Fira Mono,
+  Roboto Mono,
+  Lucida Console,
+  Monaco,
+  Monospace;
 
 // --- Material Design 3 tokens (see the shared yl-tokens.css, fetched per theme.json, for the underlying custom properties) ---
 
@@ -57,29 +75,29 @@ $MotionEasingStandard: var(--md-sys-motion-easing-standard);
 // for its own unrelated reasons (e.g. namecard-box layering against its
 // siblings) the way setting `z-index: 0` here would.
 @mixin md-state-layer($color: currentColor, $corner: 0) {
-    isolation: isolate;
+  isolation: isolate;
 
-    &::before {
-        content: '';
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        border-radius: $corner;
-        background-color: $color;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.15s $MotionEasingStandard;
-    }
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: $corner;
+    background-color: $color;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s $MotionEasingStandard;
+  }
 
-    &:hover::before {
-        opacity: var(--md-sys-state-hover-opacity);
-    }
+  &:hover::before {
+    opacity: var(--md-sys-state-hover-opacity);
+  }
 
-    &:focus-visible::before {
-        opacity: var(--md-sys-state-focus-opacity);
-    }
+  &:focus-visible::before {
+    opacity: var(--md-sys-state-focus-opacity);
+  }
 
-    &:active::before {
-        opacity: var(--md-sys-state-pressed-opacity);
-    }
+  &:active::before {
+    opacity: var(--md-sys-state-pressed-opacity);
+  }
 }
