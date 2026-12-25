@@ -28,7 +28,7 @@ jobs:
       contents: read
       pull-requests: read
       actions: write # lists runs and artifacts; dispatches pr-previews-deploy.yml
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@3715aa79928393cd5f0ed8d60cdd6cb586714f1d # v1.27.4
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-build.yml@74c5d6666b012b607a5c9c8600814b48560ef787 # v1.27.5
     with:
       harden-runner: true # audit mode: records the outbound connections of the PR build
       runs-on: ubuntu-26.04
@@ -46,7 +46,7 @@ jobs:
       contents: read # checks that the deploy workflow is on main
       actions: write # dispatches it, when the broker gives no token
       id-token: write # proves to the broker which repo and workflow this is
-    uses: AardeYamz/infra-workflows/.github/workflows/preview-dispatch-broker.yml@3715aa79928393cd5f0ed8d60cdd6cb586714f1d # v1.27.4
+    uses: AardeYamz/infra-workflows/.github/workflows/preview-dispatch-broker.yml@74c5d6666b012b607a5c9c8600814b48560ef787 # v1.27.5
     with:
       runs-on: ubuntu-26.04
       deploy-workflow: pr-previews-deploy.yml
