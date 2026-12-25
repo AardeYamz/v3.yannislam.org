@@ -97,10 +97,11 @@ module.exports = {
 
         // ---------------------------------------------------- timing-derived
         // Machine-dependent. Total blocking time measured at most 205 ms on the
-        // runner, so it gates with wide headroom. Performance and layout shift
-        // stay warnings: the lazy routes shift by about 1.0 today.
+        // runner, so it gates with wide headroom. Layout shift gates too: it was
+        // about 1.0 on the lazy routes until the router waited for their chunk
+        // before hydrating (see app.config.ts). Performance stays a warning.
         'categories:performance': ['warn', { minScore: isDesktop ? 0.85 : 0.4 }],
-        'cumulative-layout-shift': ['warn', { maxNumericValue: 0.25 }],
+        'cumulative-layout-shift': ['error', { maxNumericValue: 0.25 }],
         'total-blocking-time': ['error', { maxNumericValue: 600 }],
       },
     },
