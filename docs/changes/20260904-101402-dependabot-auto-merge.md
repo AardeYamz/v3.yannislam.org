@@ -29,10 +29,10 @@ the PR head — it only calls the GitHub API (via `fetch-metadata` and
 `gh pr merge`) — so it doesn't have the injection risk `pull_request_target`
 normally carries when combined with a checkout of untrusted code.
 
-## Why this only *enables* auto-merge, not an immediate merge
+## Why this only _enables_ auto-merge, not an immediate merge
 
 `gh pr merge --auto` flags the PR to merge itself once the branch is
-mergeable and GitHub considers all *required* status checks green — it
+mergeable and GitHub considers all _required_ status checks green — it
 does not merge on the spot. That means "once CI + Vercel preview pass" is
 enforced by branch protection, not by this workflow:
 

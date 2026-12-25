@@ -8,8 +8,16 @@ test.describe('home sections', () => {
     await gotoAndSettle(page, '/');
   });
 
-  test('banner, about, education, work and volunteering sections all render', async ({ page }) => {
-    for (const id of ['banner', 'about', 'education', experiences.work.sectionId, experiences.volunteering.sectionId]) {
+  test('banner, about, education, work and volunteering sections all render', async ({
+    page,
+  }) => {
+    for (const id of [
+      'banner',
+      'about',
+      'education',
+      experiences.work.sectionId,
+      experiences.volunteering.sectionId,
+    ]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
   });
@@ -17,7 +25,9 @@ test.describe('home sections', () => {
   test('banner shows the configured greeting and name', async ({ page }) => {
     const banner = page.locator('#banner');
     await expect(banner.locator('h1')).toHaveText(config.banner.greeting);
-    await expect(banner.locator('.banner-title h2')).toHaveText(config.banner.name);
+    await expect(banner.locator('.banner-title h2')).toHaveText(
+      config.banner.name,
+    );
   });
 
   test('about section lists every configured skill', async ({ page }) => {
@@ -28,7 +38,9 @@ test.describe('home sections', () => {
     }
   });
 
-  test('education renders one tab per configured entry and swaps content on click', async ({ page }) => {
+  test('education renders one tab per configured entry and swaps content on click', async ({
+    page,
+  }) => {
     const tabs = page.locator('#education ul.nav-tabs > li');
     await expect(tabs).toHaveCount(experiences.education.length);
 
@@ -42,9 +54,14 @@ test.describe('home sections', () => {
     }
   });
 
-  test('work section renders every configured entry with a title, timeframe, description and image', async ({ page, isMobile }) => {
+  test('work section renders every configured entry with a title, timeframe, description and image', async ({
+    page,
+    isMobile,
+  }) => {
     const section = page.locator(`#${experiences.work.sectionId}`);
-    await expect(section.locator('h3.section-title')).toContainText(experiences.work.headingText);
+    await expect(section.locator('h3.section-title')).toContainText(
+      experiences.work.headingText,
+    );
 
     const entries = section.locator('.workhistory-container');
     await expect(entries).toHaveCount(experiences.work.list.length);
@@ -54,7 +71,8 @@ test.describe('home sections', () => {
       const entry = entries.nth(i);
       await expect(entry).toContainText(exp.title);
       if (exp.timeframe) await expect(entry).toContainText(exp.timeframe);
-      if (exp.description?.length) await expect(entry).toContainText(exp.description[0]);
+      if (exp.description?.length)
+        await expect(entry).toContainText(exp.description[0]);
 
       // Below 768px (workhistory.component.scss) the org image becomes a
       // CSS background-image on the info card via LogoFallbackBgDirective
@@ -64,16 +82,22 @@ test.describe('home sections', () => {
         // The thumbnail is loading="lazy": Firefox only fetches it near the
         // viewport (Chromium starts far earlier), and until then it has no
         // size and reads as hidden, so scroll to it first, as a visitor would.
-        const thumb = entry.locator('.img-feature-workhistory-container img.img-feature-workhistory');
+        const thumb = entry.locator(
+          '.img-feature-workhistory-container img.img-feature-workhistory',
+        );
         await thumb.scrollIntoViewIfNeeded();
         await expect(thumb).toBeVisible();
       }
     }
   });
 
-  test('volunteering section renders every configured entry', async ({ page }) => {
+  test('volunteering section renders every configured entry', async ({
+    page,
+  }) => {
     const section = page.locator(`#${experiences.volunteering.sectionId}`);
-    await expect(section.locator('h3.section-title')).toContainText(experiences.volunteering.headingText);
+    await expect(section.locator('h3.section-title')).toContainText(
+      experiences.volunteering.headingText,
+    );
 
     const entries = section.locator('.workhistory-container');
     await expect(entries).toHaveCount(experiences.volunteering.list.length);

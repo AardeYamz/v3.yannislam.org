@@ -23,11 +23,15 @@ describe('IconComponent', () => {
   it('switches glyph when the name input changes', () => {
     fixture.componentRef.setInput('name', 'fa-sun');
     fixture.detectChanges();
-    const sunViewBox = fixture.nativeElement.querySelector('svg').getAttribute('viewBox');
+    const sunViewBox = fixture.nativeElement
+      .querySelector('svg')
+      .getAttribute('viewBox');
 
     fixture.componentRef.setInput('name', 'fa-github');
     fixture.detectChanges();
-    const githubViewBox = fixture.nativeElement.querySelector('svg').getAttribute('viewBox');
+    const githubViewBox = fixture.nativeElement
+      .querySelector('svg')
+      .getAttribute('viewBox');
 
     expect(githubViewBox).not.toBe(sunViewBox);
   });

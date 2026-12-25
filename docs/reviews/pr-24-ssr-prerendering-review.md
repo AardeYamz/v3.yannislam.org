@@ -17,11 +17,11 @@ current one for the first few seconds of every load.
 Both branches built and loaded in Chromium at 1920×1080, 4× CPU throttle,
 5 Mbps / 40 ms latency, served from a local static file server.
 
-| Metric | `main` | PR #24 | Change |
-| ------ | ------ | ------ | ------ |
-| FCP | 2612 ms | **228 ms** | 11× faster |
-| LCP | 3832 ms | **228 ms** | 17× faster |
-| CLS | 0.0056 | **0.0659** | 12× worse |
+| Metric | `main`  | PR #24     | Change     |
+| ------ | ------- | ---------- | ---------- |
+| FCP    | 2612 ms | **228 ms** | 11× faster |
+| LCP    | 3832 ms | **228 ms** | 17× faster |
+| CLS    | 0.0056  | **0.0659** | 12× worse  |
 
 The `main` figures (2.6 s / 3.8 s) land close to the Vercel field numbers
 (FCP 3.17 s, LCP 3.62 s), which is a reasonable sanity check that this lab
@@ -37,7 +37,7 @@ The lab does **not** reproduce the field CLS of 0.68, in either column:
   `document.body.style.overflow` toggle does not change layout width.
 
 So read CLS as a **relative** signal only: PR #24 introduces roughly 0.06 of
-*new* layout shift on top of whatever the field is already measuring.
+_new_ layout shift on top of whatever the field is already measuring.
 
 ### Layout shifts recorded on PR #24
 
@@ -82,7 +82,7 @@ strategy are all untouched too, as expected — those are separate items.
 
 The server renders the `@else` branch —
 `<h3 class="typing">I am a Full Stack Software Developer</h3>`. On
-hydration, `@if (isBrowser)` flips true and adds ngx-typed-js's *empty* h3,
+hydration, `@if (isBrowser)` flips true and adds ngx-typed-js's _empty_ h3,
 but the server-rendered node stays in the DOM. Probed live:
 
 ```
@@ -183,7 +183,7 @@ Those pages will request
 The PR adds `outputMode: "server"`, `src/server.ts` and `express`, while
 `vercel.json` still only sets `buildCommand` and `outputDirectory` with no
 `framework` or `rewrites`. Whether Vercel serves the per-route files
-correctly, still falls back properly for unlisted paths, and does *not* try
+correctly, still falls back properly for unlisted paths, and does _not_ try
 to deploy `server.mjs` as a function is untested. That needs a real preview
 deploy before merge, as the PR author already flagged.
 

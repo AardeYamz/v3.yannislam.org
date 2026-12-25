@@ -26,7 +26,11 @@ function wrapLines(name: string): string[] {
   let current = '';
   for (const word of words) {
     const candidate = current ? `${current} ${word}` : word;
-    if (current && candidate.length > MAX_CHARS_PER_LINE && lines.length < MAX_LINES - 1) {
+    if (
+      current &&
+      candidate.length > MAX_CHARS_PER_LINE &&
+      lines.length < MAX_LINES - 1
+    ) {
       lines.push(current);
       current = word;
     } else {
@@ -39,11 +43,17 @@ function wrapLines(name: string): string[] {
   return lines;
 }
 
-export function buildFallbackLogoDataUri(organization: string, color = '#ffa500'): string {
+export function buildFallbackLogoDataUri(
+  organization: string,
+  color = '#ffa500',
+): string {
   const name = (organization || '').trim() || '?';
   const lines = wrapLines(name);
-  const longestLine = Math.max(...lines.map(line => line.length));
-  const fontSize = Math.max(13, Math.min(26, Math.floor((WIDTH * 0.86) / (longestLine * 0.56))));
+  const longestLine = Math.max(...lines.map((line) => line.length));
+  const fontSize = Math.max(
+    13,
+    Math.min(26, Math.floor((WIDTH * 0.86) / (longestLine * 0.56))),
+  );
   const lineHeight = fontSize * 1.25;
   const centerY = HEIGHT / 2;
   // Raw colour: the whole document is percent-encoded below, so encoding it
@@ -53,8 +63,10 @@ export function buildFallbackLogoDataUri(organization: string, color = '#ffa500'
   const text = lines
     .map((line, i) => {
       const y = centerY - ((lines.length - 1) / 2 - i) * lineHeight;
-      return `<text x='${WIDTH / 2}' y='${y}' font-size='${fontSize}' font-weight='700' font-family='sans-serif' ` +
-        `text-anchor='middle' dominant-baseline='middle' fill='${fill}'>${escapeXml(line)}</text>`;
+      return (
+        `<text x='${WIDTH / 2}' y='${y}' font-size='${fontSize}' font-weight='700' font-family='sans-serif' ` +
+        `text-anchor='middle' dominant-baseline='middle' fill='${fill}'>${escapeXml(line)}</text>`
+      );
     })
     .join('');
 
