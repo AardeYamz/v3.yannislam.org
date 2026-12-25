@@ -35,7 +35,8 @@ jobs:
       # A table of every live preview at /pulls/ (vercel.json sends the bare host there) (shared preview-index, themed at the version
       # this repo pins in theme.json).
       index-path: pulls
-      index-title: PR previews
+      index-title: Yannis Lam
+      index-main-url: https://yannislam.org/
       # Previews are for review, not for search engines or caches. Each PR's own vercel.json is not used (only this one
       # applies): .github/pr-previews/vercel.json, which also redirects / and the old /pr-<number>/ links.
       stage-command: cp .github/pr-previews/vercel.json site/vercel.json
