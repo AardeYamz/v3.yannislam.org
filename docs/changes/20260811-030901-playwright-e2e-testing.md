@@ -82,7 +82,7 @@ and why:
 
 `navigation.spec.ts`'s "clicking AardeYamz navigates to /aardeyamz" test
 hung for the full 30s timeout waiting on a `.nav-right ul.menu-ul` locator
-that never resolved. The cause: `header.component.html` gated the *entire*
+that never resolved. The cause: `header.component.html` gated the _entire_
 `<a>` element — nav-number badge **and** the link/title text together —
 behind `@if (menuItem?.navNumber)`. The "AardeYamz" entry in
 `config.json`'s `siteMenu` has no `navNumber` (it isn't a numbered in-page
@@ -92,9 +92,9 @@ from the nav on any viewport. Fixed by moving the conditional to wrap only
 the number badge, not the anchor itself, in both templates:
 
 ```html
-<a ngbNavLink (click)='navigate(menuItem)'>
+<a ngbNavLink (click)="navigate(menuItem)">
   @if (menuItem?.navNumber) {
-    <span class='nav-number'>{{menuItem?.navNumber}}</span>
+  <span class="nav-number">{{menuItem?.navNumber}}</span>
   }
   <span class="underline nav-text">{{menuItem?.navTitle}}</span>
 </a>

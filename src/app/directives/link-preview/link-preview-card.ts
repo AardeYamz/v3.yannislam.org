@@ -12,7 +12,9 @@ export interface LinkPreviewData {
 
 // Only ever shown for real web pages - mailto:/tel:/etc. links have no
 // "domain" to preview, so callers use this to skip them.
-export function isPreviewableUrl(url: string | undefined | null): url is string {
+export function isPreviewableUrl(
+  url: string | undefined | null,
+): url is string {
   return !!url && /^https?:\/\//i.test(url);
 }
 
@@ -43,7 +45,7 @@ const DEFAULT_ICON = 'fa-up-right-from-square';
 export function iconForUrl(url: string): string {
   const hostname = domainFromUrl(url);
   const domain = Object.keys(ICON_BY_DOMAIN).find(
-    candidate => hostname === candidate || hostname.endsWith(`.${candidate}`)
+    (candidate) => hostname === candidate || hostname.endsWith(`.${candidate}`),
   );
   return domain ? ICON_BY_DOMAIN[domain] : DEFAULT_ICON;
 }
@@ -56,6 +58,6 @@ export function iconForUrl(url: string): string {
 export function blocksFraming(url: string): boolean {
   const hostname = domainFromUrl(url);
   return Object.keys(ICON_BY_DOMAIN).some(
-    candidate => hostname === candidate || hostname.endsWith(`.${candidate}`)
+    (candidate) => hostname === candidate || hostname.endsWith(`.${candidate}`),
   );
 }

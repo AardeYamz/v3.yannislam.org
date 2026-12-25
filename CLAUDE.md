@@ -153,6 +153,7 @@ name is not picked up for a year. Fonts and images are therefore only ever
 added under a new name. The resume is not served from here: it lives in
 [yl-resume](https://github.com/AardeYamz/yl-resume) at
 `https://resume.yannislam.org/resume.pdf`, which has its own caching.
+
 ## Documentation
 
 Docs live under `docs/`; [`docs/README.md`](docs/README.md) indexes them.
@@ -195,7 +196,7 @@ Date: 2026-08-11 01:39:39
 
 ## Diagrams are linted
 
-Every ```mermaid block in a tracked `*.md` file must parse, and every `.d2` file and ```d2 block must compile. The linters live in the public `AardeYamz/infra-workflows` repo (`mermaid-lint/`, `d2-lint/`), and `.github/workflows/diagram-lint.yml` calls its shared `diagram-lint.yml` workflow on any Markdown or `.d2` change. After editing a diagram, run them from this repo before committing (they expect `workflows` cloned next to this repo):
+Every ``mermaid block in a tracked `*.md` file must parse, and every `.d2` file and ``d2 block must compile. The linters live in the public `AardeYamz/infra-workflows` repo (`mermaid-lint/`, `d2-lint/`), and `.github/workflows/diagram-lint.yml` calls its shared `diagram-lint.yml` workflow on any Markdown or `.d2` change. After editing a diagram, run them from this repo before committing (they expect `workflows` cloned next to this repo):
 
 ```
 npm ci --prefix ../infra-workflows/mermaid-lint && node ../infra-workflows/mermaid-lint/lint.mjs

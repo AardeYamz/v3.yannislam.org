@@ -1,4 +1,10 @@
-import { afterNextRender, Directive, ElementRef, inject, input } from '@angular/core';
+import {
+  afterNextRender,
+  Directive,
+  ElementRef,
+  inject,
+  input,
+} from '@angular/core';
 
 // Entrance animation shared by the header, banner and footer: staggers each
 // matched element in from `appFadeStaggerFrom` while fading in, then settles
@@ -26,16 +32,23 @@ export class FadeStaggerDirective {
     // static HTML stays fully visible.
     afterNextRender(() => {
       const from = this.from();
-      this.host.querySelectorAll<HTMLElement>(this.selector()).forEach((el, i) => {
-        if (typeof el.animate !== 'function') return;
-        el.animate(
-          [
-            { opacity: 0, transform: from },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 250, delay: i * 50, easing: 'cubic-bezier(0.35, 0, 0.25, 1)', fill: 'backwards' },
-        );
-      });
+      this.host
+        .querySelectorAll<HTMLElement>(this.selector())
+        .forEach((el, i) => {
+          if (typeof el.animate !== 'function') return;
+          el.animate(
+            [
+              { opacity: 0, transform: from },
+              { opacity: 1, transform: 'none' },
+            ],
+            {
+              duration: 250,
+              delay: i * 50,
+              easing: 'cubic-bezier(0.35, 0, 0.25, 1)',
+              fill: 'backwards',
+            },
+          );
+        });
     });
   }
 }

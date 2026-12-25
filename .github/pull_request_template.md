@@ -69,6 +69,7 @@
 -->
 
 ---
+
 <!--
   If you are an AI agent (Claude Code or otherwise) opening this PR,
   append your attribution/session footer below this line per your own

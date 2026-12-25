@@ -1,83 +1,83 @@
-@use "../../../../variables.scss"  as *;
+@use "../../../../variables.scss" as *;
 
 .banner {
-    position: relative;
-    min-height: 100vh;
+  position: relative;
+  min-height: 100vh;
 
-    .container {
-        display: table;
-        height: 100vh;
+  .container {
+    display: table;
+    height: 100vh;
 
-        .section-box-banner {
-            display: table-cell;
-            vertical-align: middle;
+    .section-box-banner {
+      display: table-cell;
+      vertical-align: middle;
 
-            .content {
-                margin-top: 98px;
-            }
+      .content {
+        margin-top: 98px;
+      }
 
-            h1 {
-                color: $Primary;
-                margin: 0 0 20px 3px;
-                font-size: 16px;
-                font-weight: normal;
-                font-family: $CodeFont;
-            }
+      h1 {
+        color: $Primary;
+        margin: 0 0 20px 3px;
+        font-size: 16px;
+        font-weight: normal;
+        font-family: $CodeFont;
+      }
 
-            h2{
-                font-weight: 600;
-                font-size: 80px;
-                line-height: 1.1;
-                margin: 0;
-                font-family: $MainFont;
+      h2 {
+        font-weight: 600;
+        font-size: 80px;
+        line-height: 1.1;
+        margin: 0;
+        font-family: $MainFont;
 
-                background: var(--yl-color-name-gradient);
-                color: #fff;
-                background-clip: text;
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-            }
-            h3 {
-                font-weight: 600;
-                font-size: 80px;
-                line-height: 1.1;
-                margin: 0;
-                font-family: $MainFont;
+        background: var(--yl-color-name-gradient);
+        color: #fff;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      h3 {
+        font-weight: 600;
+        font-size: 80px;
+        line-height: 1.1;
+        margin: 0;
+        font-family: $MainFont;
 
-                // ngx-typed-js renders this empty and fills it in after
-                // boot; an empty block box has zero height otherwise, so
-                // the h3 (and everything below it in the vertically
-                // centred banner) jumps the moment the first character
-                // types. em is relative to this element's own font-size,
-                // so it tracks every breakpoint override automatically.
-                &.typing {
-                    min-height: 1.1em;
-                }
-            }
-
-            h2 {
-                color: $OnSurface;
-            }
-
-            h3 {
-                color: $OnSurfaceVariant;
-            }
-
-            .banner-description {
-                margin-bottom: 70px;
-            }
-
-            p {
-                max-width: 500px;
-            }
-
-            .div-btn-banner {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 20px;
-            }
+        // ngx-typed-js renders this empty and fills it in after
+        // boot; an empty block box has zero height otherwise, so
+        // the h3 (and everything below it in the vertically
+        // centred banner) jumps the moment the first character
+        // types. em is relative to this element's own font-size,
+        // so it tracks every breakpoint override automatically.
+        &.typing {
+          min-height: 1.1em;
         }
+      }
+
+      h2 {
+        color: $OnSurface;
+      }
+
+      h3 {
+        color: $OnSurfaceVariant;
+      }
+
+      .banner-description {
+        margin-bottom: 70px;
+      }
+
+      p {
+        max-width: 500px;
+      }
+
+      .div-btn-banner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
     }
+  }
 }
 
 // On desktop the looping YL mark (app-logo-loop) is the banner's artwork and
@@ -85,9 +85,9 @@
 // are fixed to the viewport, and the component shows and runs them only
 // while About is in view. Mobile keeps the banner-only field.
 @media (min-width: 992px) {
-    .banner app-floating-logos {
-        position: fixed;
-    }
+  .banner app-floating-logos {
+    position: fixed;
+  }
 }
 
 // h2/h3's own font-size bump for these breakpoints lives in styles.scss
@@ -95,25 +95,25 @@
 // component: the eyebrow line, and a wider paragraph cap so the larger
 // body copy (also bumped in styles.scss) doesn't wrap unnecessarily narrow.
 @media (min-width: 1600px) {
-    .banner .container .section-box-banner {
-        h1 {
-            font-size: 18px;
-        }
-
-        p {
-            max-width: 600px;
-        }
+  .banner .container .section-box-banner {
+    h1 {
+      font-size: 18px;
     }
+
+    p {
+      max-width: 600px;
+    }
+  }
 }
 
 @media (min-width: 2200px) {
-    .banner .container .section-box-banner {
-        h1 {
-            font-size: 20px;
-        }
-
-        p {
-            max-width: 700px;
-        }
+  .banner .container .section-box-banner {
+    h1 {
+      font-size: 20px;
     }
+
+    p {
+      max-width: 700px;
+    }
+  }
 }

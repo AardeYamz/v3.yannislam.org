@@ -1,27 +1,57 @@
 <footer>
-  <div appFadeStagger="translateY(100%)" class="footer-sides" [class.footer-sides-collapsed]="atBottom()">
+  <div
+    appFadeStagger="translateY(100%)"
+    class="footer-sides"
+    [class.footer-sides-collapsed]="atBottom()"
+  >
     <ul class="footer-left-bar d-none d-md-block">
-      @for (social of socials ; track social; let i = $index) {
+      @for (social of socials; track social; let i = $index) {
         <li>
-          <a href={{social.url}} target='_blank' rel="noopener noreferrer" [attr.aria-label]="social.name"
-            [appLinkPreview]="{ icon: social.icon, title: social.name, url: social.url }">
+          <a
+            href="{{ social.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="social.name"
+            [appLinkPreview]="{
+              icon: social.icon,
+              title: social.name,
+              url: social.url,
+            }"
+          >
             <app-icon [name]="social.icon"></app-icon>
           </a>
         </li>
       }
     </ul>
     <div class="footer-right-bar d-none d-md-block">
-      <a href={{email.url}} target='_blank' rel="noopener noreferrer">{{email.handle}}</a>
+      <a href="{{ email.url }}" target="_blank" rel="noopener noreferrer">{{
+        email.handle
+      }}</a>
     </div>
   </div>
 
   <div class="footer-mobile-contact d-md-none">
-    <a class="footer-mobile-email" href={{email.url}} target='_blank' rel="noopener noreferrer">{{email.handle}}</a>
+    <a
+      class="footer-mobile-email"
+      href="{{ email.url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      >{{ email.handle }}</a
+    >
     <ul class="footer-mobile-socials">
-      @for (social of mobileSocials ; track social; let i = $index) {
+      @for (social of mobileSocials; track social; let i = $index) {
         <li>
-          <a href={{social.url}} target='_blank' rel="noopener noreferrer" [attr.aria-label]="social.name"
-            [appLinkPreview]="{ icon: social.icon, title: social.name, url: social.url }">
+          <a
+            href="{{ social.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="social.name"
+            [appLinkPreview]="{
+              icon: social.icon,
+              title: social.name,
+              url: social.url,
+            }"
+          >
             <app-icon [name]="social.icon"></app-icon>
           </a>
         </li>
@@ -29,19 +59,39 @@
     </ul>
   </div>
 
-  <div class="footer-bottom-contact d-none d-md-flex" [class.footer-bottom-contact-visible]="atBottom()"
-    [attr.inert]="atBottom() ? null : ''">
+  <div
+    class="footer-bottom-contact d-none d-md-flex"
+    [class.footer-bottom-contact-visible]="atBottom()"
+    [attr.inert]="atBottom() ? null : ''"
+  >
     <ul class="footer-bottom-socials">
       <li>
-        <a class="footer-bottom-email" href={{email.url}} target='_blank' rel="noopener noreferrer" [attr.aria-label]="ui.emailAriaLabel.replace('{handle}', email.handle ?? '')">
+        <a
+          class="footer-bottom-email"
+          href="{{ email.url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="
+            ui.emailAriaLabel.replace('{handle}', email.handle ?? '')
+          "
+        >
           <app-icon [name]="email.icon"></app-icon>
-          <span class="footer-bottom-email-text">{{email.handle}}</span>
+          <span class="footer-bottom-email-text">{{ email.handle }}</span>
         </a>
       </li>
-      @for (social of mobileSocials ; track social; let i = $index) {
+      @for (social of mobileSocials; track social; let i = $index) {
         <li>
-          <a href={{social.url}} target='_blank' rel="noopener noreferrer" [attr.aria-label]="social.name"
-            [appLinkPreview]="{ icon: social.icon, title: social.name, url: social.url }">
+          <a
+            href="{{ social.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="social.name"
+            [appLinkPreview]="{
+              icon: social.icon,
+              title: social.name,
+              url: social.url,
+            }"
+          >
             <app-icon [name]="social.icon"></app-icon>
           </a>
         </li>
@@ -50,18 +100,33 @@
   </div>
 
   <div class="footer-credits text-center">
-    <div class="mt-2"><a href={{footer.repo.url}} target="_blank"
-    rel="nofollow noopener noreferrer">{{footer.repo.text}}</a>
-    &copy; {{currentDate |
-  date:'yyyy'}}</div>
-  <div class="mt-2">{{footer.builtWith.text}} <a href={{footer.builtWith.url}} target="_blank"
-  rel="nofollow noopener noreferrer">{{footer.builtWith.linkText}}</a></div>
-  <div class="mt-2">{{ui.designedBy}}
-    @for (credit of footer.designCredits; track credit.url) {
-      <a href={{credit.url}} target="_blank" rel="nofollow noopener noreferrer">{{credit.name}}</a>{{credit.separator}}
-    }
+    <div class="mt-2">
+      <a
+        href="{{ footer.repo.url }}"
+        target="_blank"
+        rel="nofollow noopener noreferrer"
+        >{{ footer.repo.text }}</a
+      >
+      &copy; {{ currentDate | date: "yyyy" }}
+    </div>
+    <div class="mt-2">
+      {{ footer.builtWith.text }}
+      <a
+        href="{{ footer.builtWith.url }}"
+        target="_blank"
+        rel="nofollow noopener noreferrer"
+        >{{ footer.builtWith.linkText }}</a
+      >
+    </div>
+    <div class="mt-2">
+      {{ ui.designedBy }}
+      @for (credit of footer.designCredits; track credit.url) {
+        <a
+          href="{{ credit.url }}"
+          target="_blank"
+          rel="nofollow noopener noreferrer"
+          >{{ credit.name }}</a>{{ credit.separator }}
+      }
+    </div>
   </div>
-
-</div>
-
 </footer>

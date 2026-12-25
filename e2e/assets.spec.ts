@@ -8,7 +8,9 @@ import config from '../src/assets/config.json';
 // Work/volunteering entries carry a `logoKey` instead of their own `imgs`,
 // so the property is genuinely absent on some of these shapes.
 const imagesIn = (list: readonly object[]): string[] =>
-  list.flatMap((entry) => ('imgs' in entry ? (entry as { imgs: string[] }).imgs : []));
+  list.flatMap((entry) =>
+    'imgs' in entry ? (entry as { imgs: string[] }).imgs : [],
+  );
 
 const referencedImages = new Set<string>([
   ...Object.values(config.logos).map((logo) => logo.src),
@@ -23,7 +25,9 @@ const referencedImages = new Set<string>([
 // paths and the check below covers them. `data:` URIs (config.json uses
 // `data:,` to force the LogoFallbackDirective placeholder) never hit the
 // network.
-const localImages = [...referencedImages].filter((src) => !src.startsWith('data:'));
+const localImages = [...referencedImages].filter(
+  (src) => !src.startsWith('data:'),
+);
 
 // The header swaps between these three by theme (ThemeService.logoVariant).
 const logoVariants = ['clearcolor', 'black', 'white'];
@@ -42,7 +46,9 @@ const staticFiles = [
 ];
 
 test.describe('assets', () => {
-  test(`every locally-referenced config image resolves (${localImages.length})`, async ({ request }) => {
+  test(`every locally-referenced config image resolves (${localImages.length})`, async ({
+    request,
+  }) => {
     const missing: string[] = [];
 
     for (const src of localImages) {
@@ -50,7 +56,10 @@ test.describe('assets', () => {
       if (!response.ok()) missing.push(`${src} -> ${response.status()}`);
     }
 
-    expect(missing, 'config.json references images that are not in the build').toEqual([]);
+    expect(
+      missing,
+      'config.json references images that are not in the build',
+    ).toEqual([]);
   });
 
   for (const variant of logoVariants) {
@@ -69,8 +78,9 @@ test.describe('assets', () => {
 
   test('every route in sitemap.xml is reachable', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
-    const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
-      .map((match) => new URL(match[1]).pathname);
+    const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      (match) => new URL(match[1]).pathname,
+    );
 
     expect(paths.length).toBeGreaterThan(0);
 
@@ -80,13 +90,20 @@ test.describe('assets', () => {
     }
   });
 
-  test('sitemap.xml covers every route the router defines', async ({ request }) => {
+  test('sitemap.xml covers every route the router defines', async ({
+    request,
+  }) => {
     // Nothing generates sitemap.xml — docs/changes/…-seo-fixes.md notes it
     // needs a manual update whenever app-routing.module.ts gains a route.
     // This is the check that notices when that didn't happen.
     const sitemap = await (await request.get('/sitemap.xml')).text();
 
-    for (const path of ['/', '/projects', '/projects/highschool', '/aardeyamz']) {
+    for (const path of [
+      '/',
+      '/projects',
+      '/projects/highschool',
+      '/aardeyamz',
+    ]) {
       expect(sitemap).toContain(`<loc>https://yannislam.org${path}</loc>`);
     }
   });

@@ -3,18 +3,32 @@
     <div class="section-box">
       <div data-aos="fade-up" data-aos-duration="1000">
         <h3 class="section-title" [class.subsection-title]="subsection()">
-          <span class='n-section-title'>{{navNumber()}}</span>{{headingText()}}
+          <span class="n-section-title">{{ navNumber() }}</span>{{
+            headingText()
+          }}
         </h3>
       </div>
 
       @for (exp of experienceList(); track $index; let idx = $index) {
-        <div class="d-flex workhistory-container" data-aos="fade-up" data-aos-duration="1000">
+        <div
+          class="d-flex workhistory-container"
+          data-aos="fade-up"
+          data-aos-duration="1000"
+        >
           @if (idx % 2 == 0) {
-            <ng-container *ngTemplateOutlet="visual; context: { exp: exp }"></ng-container>
-            <ng-container *ngTemplateOutlet="info; context: { exp: exp, idx: idx }"></ng-container>
+            <ng-container
+              *ngTemplateOutlet="visual; context: { exp: exp }"
+            ></ng-container>
+            <ng-container
+              *ngTemplateOutlet="info; context: { exp: exp, idx: idx }"
+            ></ng-container>
           } @else {
-            <ng-container *ngTemplateOutlet="info; context: { exp: exp, idx: idx }"></ng-container>
-            <ng-container *ngTemplateOutlet="visual; context: { exp: exp }"></ng-container>
+            <ng-container
+              *ngTemplateOutlet="info; context: { exp: exp, idx: idx }"
+            ></ng-container>
+            <ng-container
+              *ngTemplateOutlet="visual; context: { exp: exp }"
+            ></ng-container>
           }
         </div>
       }
@@ -30,11 +44,21 @@
   project photo), so there is no carousel: only the first image is shown.
 -->
 <ng-template #visual let-exp="exp">
-  <div class="img-feature-workhistory-container" data-aos="fade-up" data-aos-duration="1000">
+  <div
+    class="img-feature-workhistory-container"
+    data-aos="fade-up"
+    data-aos-duration="1000"
+  >
     <div class="img-feature-workhistory-box">
       <div class="img-container">
-        <img class='img-feature-workhistory rounded' [src]="exp.imgs?.[0] || ''" [alt]="exp.image_alt || exp.title"
-          loading="lazy" decoding="async" [appLogoFallback]="exp.organization || ''">
+        <img
+          class="img-feature-workhistory rounded"
+          [src]="exp.imgs?.[0] || ''"
+          [alt]="exp.image_alt || exp.title"
+          loading="lazy"
+          decoding="async"
+          [appLogoFallback]="exp.organization || ''"
+        />
       </div>
     </div>
   </div>
@@ -42,48 +66,78 @@
 
 <ng-template #info let-exp="exp" let-idx="idx">
   @let even = idx % 2 == 0;
-  <div [class]="even ? 'workhistory-info-right' : 'workhistory-info-left'"
-    [appLogoFallbackBg]="exp.imgs?.[0] || ''" [appLogoFallbackBgOrg]="exp.organization || ''">
+  <div
+    [class]="even ? 'workhistory-info-right' : 'workhistory-info-left'"
+    [appLogoFallbackBg]="exp.imgs?.[0] || ''"
+    [appLogoFallbackBgOrg]="exp.organization || ''"
+  >
     <div class="workhistory-box">
-      <h4 [class.text-right]="even" [class.text-left]="!even" class="h5 workhistory-title">
-      {{exp.title}} </h4>
+      <h4
+        [class.text-right]="even"
+        [class.text-left]="!even"
+        class="h5 workhistory-title"
+      >
+        {{ exp.title }}
+      </h4>
       @if (exp?.organization) {
-        <h5 [class.text-right]="even" [class.text-left]="!even"
-          class="h4 workhistory-subtitle">
-        &#64; {{exp.organization}}</h5>
+        <h5
+          [class.text-right]="even"
+          [class.text-left]="!even"
+          class="h4 workhistory-subtitle"
+        >
+          &#64; {{ exp.organization }}
+        </h5>
       }
       <div class="workhistory-description-box">
         @if (exp?.timeframe) {
           <p class="text-right mb-2">
-            <i>{{exp?.timeframe}}</i>
+            <i>{{ exp?.timeframe }}</i>
           </p>
         }
         @if (exp?.subTitle) {
           <p class="text-right mb-2">
-            <u>{{exp?.subTitle}}</u>
+            <u>{{ exp?.subTitle }}</u>
           </p>
         }
         @for (descParagraph of exp?.description; track $index) {
           <p class="mb-1" [innerHTML]="descParagraph | linkify"></p>
         }
-        <div [class.text-right]="even" [class.text-left]="!even"
-          class="workhistory-links">
-          @if (firstLink(exp['link']); as projectUrl) {
-            <a class="mx-3 workhistory-link" [href]="projectUrl" [attr.aria-label]="ui.viewProject.replace('{title}', exp.title)"
-              target="_blank" rel="noopener noreferrer"><app-icon class="ml-3" name="fa-up-right-from-square"></app-icon></a>
+        <div
+          [class.text-right]="even"
+          [class.text-left]="!even"
+          class="workhistory-links"
+        >
+          @if (firstLink(exp["link"]); as projectUrl) {
+            <a
+              class="mx-3 workhistory-link"
+              [href]="projectUrl"
+              [attr.aria-label]="ui.viewProject.replace('{title}', exp.title)"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><app-icon class="ml-3" name="fa-up-right-from-square"></app-icon
+            ></a>
           }
-          @if (exp['demoLink']) {
-            <a class="workhistory-link" [href]="exp['demoLink']" [attr.aria-label]="ui.viewDemo.replace('{title}', exp.title)"
-              target="_blank" rel="noopener noreferrer"><app-icon class="ml-3" name="fa-external-link-alt"></app-icon></a>
+          @if (exp["demoLink"]) {
+            <a
+              class="workhistory-link"
+              [href]="exp['demoLink']"
+              [attr.aria-label]="ui.viewDemo.replace('{title}', exp.title)"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><app-icon class="ml-3" name="fa-external-link-alt"></app-icon
+            ></a>
           }
         </div>
       </div>
       @if (exp?.skills) {
-        <ul [class.justify-content-end]="even" [class.justify-content-start]="!even"
-          class="workhistory-skills">
+        <ul
+          [class.justify-content-end]="even"
+          [class.justify-content-start]="!even"
+          class="workhistory-skills"
+        >
           @for (skill of exp.skills; track $index) {
             <li class="mx-2">
-              <span class="underline skills">{{skill}}</span>
+              <span class="underline skills">{{ skill }}</span>
             </li>
           }
         </ul>
