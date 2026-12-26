@@ -87,7 +87,7 @@ with Cloudflare in front for DNS and email.
   to change a logo or add a color, change it there, never here. The same download includes `logo-geometry.json` (the mark's polygons, as drawn and
   inset for strokes, plus the stroke width), which `src/generated/` also holds and the loading screen and the
   banner mark (`logo-loop`) import and draw from: never copy polygon coordinates into a component. It also includes `favicon.svg`, `favicon.ico` and
-  `apple-touch-icon.png`, plus `favicon-black` and `favicon-white` (`.svg`/`.ico`) for the light and dark modes, written to `src/generated/favicons/` and served from the site root (`index.html` links
+  `apple-touch-icon.png`, plus `favicon-black` and `favicon-white` (`.svg`/`.ico`) for the light and dark modes, and the web app manifest's `icon-192.png`, `icon-512.png` and `icon-maskable-512.png`, written to `src/generated/favicons/` and served from the site root (`index.html` links
   the default ones; `ThemeService` swaps the two `rel="icon"` hrefs when the mode changes): there is no `src/favicon.ico` any more, so never add one. The tokens file
   holds the Material Design 3 `--md-sys-color-*` roles and the theme's own two
   colours (`--yl-color-emphasis`, `--yl-color-name-gradient`), set per mode under `:root[data-theme="light"]` and
