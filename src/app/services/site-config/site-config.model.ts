@@ -182,6 +182,7 @@ export interface ProjectsConfig {
 }
 
 export interface UiStrings {
+  meta: { title: string; description: string };
   header: {
     homeAriaLabel: string;
     logoAlt: string;
@@ -193,6 +194,8 @@ export interface UiStrings {
     themeModes: Record<'default' | 'light' | 'dark', string>;
     openMenu: string;
     closeMenu: string;
+    // Label of the single flag button that opens the language menu.
+    languagePickerLabel: string;
   };
   banner: { emailButton: string; resumeButton: string };
   about: {
@@ -212,7 +215,7 @@ export interface UiStrings {
     paragraph: string;
     button: string;
   };
-  footer: { designedBy: string; emailAriaLabel: string };
+  footer: { designedBy: string; emailAriaLabel: string; disclaimer: string };
 }
 
 export interface SiteConfig {
