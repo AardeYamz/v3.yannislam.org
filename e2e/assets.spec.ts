@@ -62,6 +62,44 @@ test.describe('assets', () => {
     ).toEqual([]);
   });
 
+  // The page reserves each image's space from these numbers, so a replaced
+  // file (or a `fetch-logos.js --bump`) with another shape must update them.
+  test('the image sizes in config.json match the files', async ({ page }) => {
+    const sized = [
+      ...Object.values(config.logos)
+        .filter((logo) => 'width' in logo)
+        .map((logo) => ({
+          src: logo.src,
+          width: logo.width,
+          height: logo.height,
+        })),
+      ...[
+        ...config.projects.college.list,
+        ...config.projects.highschool.list,
+      ].map((entry) => ({
+        src: entry.imgs[0],
+        width: entry.image_width,
+        height: entry.image_height,
+      })),
+    ];
+    await page.goto('/robots.txt');
+
+    const actual = await page.evaluate(
+      (images) =>
+        Promise.all(
+          images.map(async ({ src }) => {
+            const img = new Image();
+            img.src = `/${src}`;
+            await img.decode();
+            return { src, width: img.naturalWidth, height: img.naturalHeight };
+          }),
+        ),
+      sized,
+    );
+
+    expect(actual).toEqual(sized);
+  });
+
   for (const variant of logoVariants) {
     test(`the ${variant} header logo resolves`, async ({ request }) => {
       const response = await request.get(`/assets/images/logos/${variant}.svg`);
