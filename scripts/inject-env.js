@@ -21,6 +21,11 @@
 // ...) plus whatever the server output adds. All of them come from the same
 // src/index.html template and carry the same placeholder, so a direct load of
 // any non-root route needs this walk to have GA actually wired up.
+//
+// The SSR output under SERVER_DIR embeds those same HTML templates as .mjs
+// string literals (assets-chunks/*_html.mjs) for on-demand rendering, so it is
+// patched too: Vercel serves browser/ statically today, but a prerender or
+// SSR host would otherwise ship the inert placeholder.
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -31,6 +36,7 @@ const DIST_DIR = path.join(
   "v3.yannislam.org",
   "browser",
 );
+const SERVER_DIR = path.join(DIST_DIR, "..", "server");
 
 // Vercel sets VERCEL=1 for every build it runs — preview and production
 // alike. Both are real deployments served to the public, so an unresolvable
@@ -107,13 +113,16 @@ function substituteHtml(html, resolved) {
   );
 }
 
-function findHtmlFiles(dir) {
+function findFiles(dir, extensions) {
   const results = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      results.push(...findHtmlFiles(fullPath));
-    } else if (entry.isFile() && entry.name.endsWith(".html")) {
+      results.push(...findFiles(fullPath, extensions));
+    } else if (
+      entry.isFile() &&
+      extensions.some((extension) => entry.name.endsWith(extension))
+    ) {
       results.push(fullPath);
     }
   }
@@ -126,11 +135,18 @@ function main() {
     process.exit(1);
   }
 
-  const htmlFiles = findHtmlFiles(DIST_DIR);
+  const htmlFiles = findFiles(DIST_DIR, [".html"]);
   if (htmlFiles.length === 0) {
     console.error(`[inject-env] No .html files found under ${DIST_DIR}`);
     process.exit(1);
   }
+
+  // Server output is optional (outputMode could be static); only patch it when
+  // the build produced it.
+  const targetFiles = [
+    ...htmlFiles,
+    ...findFiles(SERVER_DIR, [".html", ".mjs"]),
+  ];
 
   // Resolve and validate everything before writing anything, so a build that
   // fails here never leaves a half-substituted dist/ directory behind.
@@ -165,13 +181,13 @@ function main() {
     }
   }
 
-  for (const filePath of htmlFiles) {
+  for (const filePath of targetFiles) {
     const html = fs.readFileSync(filePath, "utf8");
     fs.writeFileSync(filePath, substituteHtml(html, resolved));
   }
 
   console.log(
-    `[inject-env] Injected environment values into ${htmlFiles.length} HTML file(s)`,
+    `[inject-env] Injected environment values into ${targetFiles.length} file(s)`,
   );
 }
 
