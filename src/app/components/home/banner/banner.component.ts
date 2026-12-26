@@ -39,4 +39,15 @@ export class BannerComponent {
     );
     this.resumeService.open();
   }
+
+  scrollToAbout() {
+    this.analyticsService.sendAnalyticEvent(
+      'click_scroll_down',
+      'banner',
+      'about',
+    );
+    // No `behavior` here: Bootstrap's `scroll-behavior` on <html> is smooth
+    // only when the visitor hasn't asked for reduced motion.
+    document.getElementById('about')?.scrollIntoView();
+  }
 }

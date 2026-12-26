@@ -84,6 +84,26 @@ describe('BannerComponent', () => {
     expect(resumeService.open).toHaveBeenCalled();
   });
 
+  it('the down button scrolls to the About section', () => {
+    const about = document.createElement('div');
+    about.id = 'about';
+    about.scrollIntoView = vi.fn();
+    document.body.appendChild(about);
+
+    const button: HTMLButtonElement =
+      fixture.nativeElement.querySelector('button.scroll-down');
+    button.click();
+    about.remove();
+
+    expect(button.getAttribute('aria-label')).toBe('Scroll to About');
+    expect(about.scrollIntoView).toHaveBeenCalled();
+    expect(analyticsService.sendAnalyticEvent).toHaveBeenCalledWith(
+      'click_scroll_down',
+      'banner',
+      'about',
+    );
+  });
+
   it('should have analytics service', () => {
     expect(component.analyticsService).toBeDefined();
   });

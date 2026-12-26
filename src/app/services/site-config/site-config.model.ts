@@ -194,7 +194,11 @@ export interface UiStrings {
     openMenu: string;
     closeMenu: string;
   };
-  banner: { emailButton: string; resumeButton: string };
+  banner: {
+    emailButton: string;
+    resumeButton: string;
+    scrollDownLabel: string;
+  };
   about: {
     title: string;
     // HTML, rendered with [innerHTML] (same as banner.blurb).
