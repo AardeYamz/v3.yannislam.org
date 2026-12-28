@@ -4,7 +4,7 @@
 //   yl-tokens.css       -> src/generated/yl-tokens.css       loaded by angular.json in place of the old src/theme.scss
 //   logo-<variant>.svg  -> src/generated/logos/<variant>.svg  served at assets/images/logos/<variant>.svg (angular.json)
 //   logo-geometry.json  -> src/generated/logo-geometry.json   the mark's polygons, which the loading screens draw from
-//   favicon[-black|-white].svg|ico, apple-touch-icon.png -> src/generated/favicons/   served from the site root (angular.json)
+//   favicon[-black|-white].svg|ico, apple-touch-icon.png, icon[-maskable]-<size>.png -> src/generated/favicons/   served from the site root (angular.json)
 //
 // A changed or corrupted file fails the build instead of shipping.
 //
@@ -24,7 +24,8 @@ const PIN = path.join(ROOT, "theme.json");
 const OUT_DIR = path.join(ROOT, "src", "generated");
 const TOKENS = "yl-tokens.css";
 const GEOMETRY = "logo-geometry.json";
-const FAVICON = /^(favicon(-[\w]+)?\.(svg|ico)|apple-touch-icon\.png)$/; // favicon.* is the default mode's; favicon-black.* and favicon-white.* the light and dark modes
+const FAVICON =
+  /^(favicon(-[\w]+)?\.(svg|ico)|apple-touch-icon\.png|icon(-maskable)?-\d+\.png)$/; // icon-*.png are the web app manifest's; favicon.* is the default mode's; favicon-black.* and favicon-white.* the light and dark modes
 const LOGO = /^logo-([\w-]+)\.svg$/;
 
 const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
