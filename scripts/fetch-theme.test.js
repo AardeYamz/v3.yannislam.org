@@ -128,6 +128,8 @@ test("writes the favicons under favicons/, which angular.json serves from the si
     "favicon-black.ico": Buffer.from("b"),
     "favicon-white.svg": Buffer.from('<svg id="w"/>'),
     "apple-touch-icon.png": Buffer.from("png"),
+    "icon-192.png": Buffer.from("192"),
+    "icon-maskable-512.png": Buffer.from("mask"),
   };
   const outDir = tmpDir();
   await ensureTheme({ pin: pin(bodies), outDir, fetchImpl: okFetch(bodies) });
