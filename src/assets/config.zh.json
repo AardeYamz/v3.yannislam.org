@@ -52,31 +52,45 @@
   "logos": {
     "voya": {
       "src": "assets/images/org-logos/voya.svg",
-      "alt": "Voya Financial 标志"
+      "alt": "Voya Financial 标志",
+      "width": 300,
+      "height": 93
     },
     "umassAmherst": {
       "src": "assets/images/org-logos/umass-amherst.png",
-      "alt": "马萨诸塞大学阿默斯特分校"
+      "alt": "马萨诸塞大学阿默斯特分校",
+      "width": 250,
+      "height": 250
     },
     "umassResLife": {
       "src": "assets/images/org-logos/umass-reslife.png",
-      "alt": "马萨诸塞大学住宿生活部标志"
+      "alt": "马萨诸塞大学住宿生活部标志",
+      "width": 400,
+      "height": 400
     },
     "manningCICS": {
       "src": "assets/images/org-logos/manning-cics.jpg",
-      "alt": "马萨诸塞大学阿默斯特分校曼宁信息与计算机科学学院标志"
+      "alt": "马萨诸塞大学阿默斯特分校曼宁信息与计算机科学学院标志",
+      "width": 400,
+      "height": 400
     },
     "braintreePS": {
       "src": "assets/images/org-logos/braintree-ps.jpg",
-      "alt": "布伦特里公立学校标志"
+      "alt": "布伦特里公立学校标志",
+      "width": 720,
+      "height": 720
     },
     "homeDepot": {
       "src": "assets/images/org-logos/home-depot.jpg",
-      "alt": "家得宝（Home Depot）标志"
+      "alt": "家得宝（Home Depot）标志",
+      "width": 5039,
+      "height": 5039
     },
     "projectRise": {
       "src": "assets/images/org-logos/project-rise.png",
-      "alt": "波士顿 Project RISE 标志"
+      "alt": "波士顿 Project RISE 标志",
+      "width": 256,
+      "height": 104
     },
     "cbcgb": {
       "src": "data:,",
@@ -84,19 +98,27 @@
     },
     "epicMovement": {
       "src": "assets/images/org-logos/epic-movement.png",
-      "alt": "Epic Movement 标志"
+      "alt": "Epic Movement 标志",
+      "width": 821,
+      "height": 575
     },
     "craigsDoors": {
       "src": "assets/images/org-logos/craigs-doors.webp",
-      "alt": "Craig's Doors 标志"
+      "alt": "Craig's Doors 标志",
+      "width": 2500,
+      "height": 725
     },
     "fbcAmherst": {
       "src": "assets/images/org-logos/fbc-amherst.webp",
-      "alt": "阿默斯特第一浸信会标志"
+      "alt": "阿默斯特第一浸信会标志",
+      "width": 452,
+      "height": 572
     },
     "ariseYouth": {
       "src": "assets/images/org-logos/arise-youth.webp",
-      "alt": "ARISE 青少年事工标志"
+      "alt": "ARISE 青少年事工标志",
+      "width": 1500,
+      "height": 1686
     }
   },
   "about": {
@@ -668,6 +690,8 @@
       "list": [
         {
           "imgs": ["assets/images/projects/OLS Regression Plot.png"],
+          "image_width": 384,
+          "image_height": 263,
           "title": "马萨诸塞州薪资影响因素分析",
           "timeframe": "毕业论文 - 2021",
           "description": [
@@ -677,6 +701,8 @@
         },
         {
           "imgs": ["assets/images/projects/DBTBT.png"],
+          "image_width": 1600,
+          "image_height": 900,
           "title": "DBTBT.com",
           "timeframe": "2019年秋季",
           "description": [
@@ -687,6 +713,8 @@
         },
         {
           "imgs": ["assets/images/projects/20191020_053757.jpg"],
+          "image_width": 1200,
+          "image_height": 1600,
           "title": "Raspberry Pi Python 延时摄影控制器",
           "timeframe": "HackUMass VII - 2019年10月",
           "description": [
@@ -696,6 +724,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_6074.JPG"],
+          "image_width": 1600,
+          "image_height": 1067,
           "title": "Arduino 智能窗户",
           "timeframe": "2018年秋季",
           "description": [
@@ -705,6 +735,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_1246.JPG"],
+          "image_width": 1600,
+          "image_height": 1067,
           "title": "ZebRed 电脑组装",
           "timeframe": "2016年6月 - 至今",
           "description": [
@@ -714,6 +746,8 @@
         },
         {
           "imgs": ["assets/images/projects/20181013_141834.jpg"],
+          "image_width": 1600,
+          "image_height": 1029,
           "title": "Arduino 安防系统",
           "timeframe": "HackUMass VI - 2018年10月",
           "description": [
@@ -730,6 +764,8 @@
       "list": [
         {
           "imgs": ["assets/images/projects/IMG_9104.JPG"],
+          "image_width": 1600,
+          "image_height": 1301,
           "title": "沙漠女王：众王之母",
           "timeframe": "国家历史日 - 2017年春季",
           "description": [
@@ -738,6 +774,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_20160311_201710-1200.jpg"],
+          "image_width": 1200,
+          "image_height": 1034,
           "title": "山达基：探索未知",
           "timeframe": "国家历史日 - 2016年春季",
           "description": [
@@ -746,6 +784,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_20150314_120402.jpg"],
+          "image_width": 1600,
+          "image_height": 1135,
           "title": "寻找 MH370：卫星数据分析",
           "timeframe": "科学展览 - 2015年春季",
           "description": [
@@ -754,6 +794,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_1787.JPG"],
+          "image_width": 1600,
+          "image_height": 1067,
           "title": "被妄想蒙蔽：塞勒姆法庭制度",
           "timeframe": "国家历史日 - 2015年春季",
           "description": [
