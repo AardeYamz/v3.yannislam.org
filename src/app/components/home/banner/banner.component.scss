@@ -17,11 +17,8 @@
       }
 
       h1 {
-        color: $Primary;
+        @include mono-eyebrow(16px);
         margin: 0 0 20px 3px;
-        font-size: 16px;
-        font-weight: normal;
-        font-family: $CodeFont;
       }
 
       h2 {
@@ -32,7 +29,7 @@
         font-family: $MainFont;
 
         background: var(--yl-color-name-gradient);
-        color: #fff;
+        color: $OnSurface;
         background-clip: text;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -53,10 +50,6 @@
         &.typing {
           min-height: 1.1em;
         }
-      }
-
-      h2 {
-        color: $OnSurface;
       }
 
       h3 {
@@ -84,7 +77,7 @@
 // the falling logos (app-floating-logos) belong to the About section: they
 // are fixed to the viewport, and the component shows and runs them only
 // while About is in view. Mobile keeps the banner-only field.
-@media (min-width: 992px) {
+@include up(desktop) {
   .banner app-floating-logos {
     position: fixed;
   }
@@ -94,7 +87,7 @@
 // (see the comment there for why) — this only covers what's local to this
 // component: the eyebrow line, and a wider paragraph cap so the larger
 // body copy (also bumped in styles.scss) doesn't wrap unnecessarily narrow.
-@media (min-width: 1600px) {
+@include up(large) {
   .banner .container .section-box-banner {
     h1 {
       font-size: 18px;
@@ -106,7 +99,7 @@
   }
 }
 
-@media (min-width: 2200px) {
+@include up(ultrawide) {
   .banner .container .section-box-banner {
     h1 {
       font-size: 20px;
