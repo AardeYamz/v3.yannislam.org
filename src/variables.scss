@@ -45,6 +45,60 @@ $Elevation2: var(--md-sys-elevation-level2);
 $Elevation3: var(--md-sys-elevation-level3);
 
 $MotionEasingStandard: var(--md-sys-motion-easing-standard);
+// The site's own curves, from before the M3 tokens: most hover and slide
+// transitions, and the name card's growth.
+$EasingSite: cubic-bezier(0.645, 0.045, 0.355, 1);
+$EasingAccelerate: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+
+// Every viewport width a media query may use, through the mixins below. Both
+// mixins include the width itself, so up(tablet) and down(tablet) overlap at
+// exactly 768px.
+$Breakpoints: (
+  phone-small: 376px,
+  phone-medium: 400px,
+  phone: 480px,
+  tablet: 768px,
+  desktop: 992px,
+  nav: 1050px,
+  // the header switches between its links and the menu button
+  desktop-wide: 1300px,
+  large: 1600px,
+  ultrawide: 2200px,
+);
+
+@function breakpoint($name) {
+  @if not map-has-key($Breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`; use one of #{map-keys($Breakpoints)}.";
+  }
+
+  @return map-get($Breakpoints, $name);
+}
+
+@mixin up($from) {
+  @media (min-width: breakpoint($from)) {
+    @content;
+  }
+}
+
+@mixin down($to) {
+  @media (max-width: breakpoint($to)) {
+    @content;
+  }
+}
+
+@mixin between($from, $to) {
+  @media (min-width: breakpoint($from)) and (max-width: breakpoint($to)) {
+    @content;
+  }
+}
+
+// The small accent line in the code font: above a title, or a section's number.
+@mixin mono-eyebrow($size) {
+  color: $Primary;
+  font-family: $CodeFont;
+  font-size: $size;
+  font-weight: normal;
+}
 
 // M3 state layer: a full-bleed pseudo-element whose opacity ramps up on
 // hover/focus/press, layered in the given $color. Requires the host to be

@@ -52,31 +52,45 @@
   "logos": {
     "voya": {
       "src": "assets/images/org-logos/voya.svg",
-      "alt": "Voya Financial Logo"
+      "alt": "Voya Financial Logo",
+      "width": 300,
+      "height": 93
     },
     "umassAmherst": {
       "src": "assets/images/org-logos/umass-amherst.png",
-      "alt": "UMass Amherst"
+      "alt": "UMass Amherst",
+      "width": 250,
+      "height": 250
     },
     "umassResLife": {
       "src": "assets/images/org-logos/umass-reslife.png",
-      "alt": "UMass Residential Life Logo"
+      "alt": "UMass Residential Life Logo",
+      "width": 400,
+      "height": 400
     },
     "manningCICS": {
       "src": "assets/images/org-logos/manning-cics.jpg",
-      "alt": "UMass Amherst Manning College of Computer & Information Sciences Logo"
+      "alt": "UMass Amherst Manning College of Computer & Information Sciences Logo",
+      "width": 400,
+      "height": 400
     },
     "braintreePS": {
       "src": "assets/images/org-logos/braintree-ps.jpg",
-      "alt": "Braintree Public Schools Logo"
+      "alt": "Braintree Public Schools Logo",
+      "width": 720,
+      "height": 720
     },
     "homeDepot": {
       "src": "assets/images/org-logos/home-depot.jpg",
-      "alt": "Home Depot Logo"
+      "alt": "Home Depot Logo",
+      "width": 5039,
+      "height": 5039
     },
     "projectRise": {
       "src": "assets/images/org-logos/project-rise.png",
-      "alt": "Project RISE Boston Logo"
+      "alt": "Project RISE Boston Logo",
+      "width": 256,
+      "height": 104
     },
     "cbcgb": {
       "src": "data:,",
@@ -84,19 +98,27 @@
     },
     "epicMovement": {
       "src": "assets/images/org-logos/epic-movement.png",
-      "alt": "Epic Movement Logo"
+      "alt": "Epic Movement Logo",
+      "width": 821,
+      "height": 575
     },
     "craigsDoors": {
       "src": "assets/images/org-logos/craigs-doors.webp",
-      "alt": "Craig's Doors Logo"
+      "alt": "Craig's Doors Logo",
+      "width": 2500,
+      "height": 725
     },
     "fbcAmherst": {
       "src": "assets/images/org-logos/fbc-amherst.webp",
-      "alt": "First Baptist Church of Amherst Logo"
+      "alt": "First Baptist Church of Amherst Logo",
+      "width": 452,
+      "height": 572
     },
     "ariseYouth": {
       "src": "assets/images/org-logos/arise-youth.webp",
-      "alt": "ARISE Youth Ministries Logo"
+      "alt": "ARISE Youth Ministries Logo",
+      "width": 1500,
+      "height": 1686
     }
   },
   "about": {
@@ -693,6 +715,8 @@
       "list": [
         {
           "imgs": ["assets/images/projects/OLS Regression Plot.png"],
+          "image_width": 384,
+          "image_height": 263,
           "title": "Analysis of Salary Factors in Massachusetts",
           "timeframe": "Senior Thesis - 2021",
           "description": [
@@ -702,6 +726,8 @@
         },
         {
           "imgs": ["assets/images/projects/DBTBT.png"],
+          "image_width": 1600,
+          "image_height": 900,
           "title": "DBTBT.com",
           "timeframe": "Fall 2019",
           "description": [
@@ -712,6 +738,8 @@
         },
         {
           "imgs": ["assets/images/projects/20191020_053757.jpg"],
+          "image_width": 1200,
+          "image_height": 1600,
           "title": "Raspberry Pi Python Timelapse Controller",
           "timeframe": "HackUMass VII - October 2019",
           "description": [
@@ -721,6 +749,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_6074.JPG"],
+          "image_width": 1600,
+          "image_height": 1067,
           "title": "Arduino Smart Window",
           "timeframe": "Fall 2018",
           "description": [
@@ -730,6 +760,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_1246.JPG"],
+          "image_width": 1600,
+          "image_height": 1067,
           "title": "ZebRed PC Build",
           "timeframe": "June 2016 - Present",
           "description": [
@@ -739,6 +771,8 @@
         },
         {
           "imgs": ["assets/images/projects/20181013_141834.jpg"],
+          "image_width": 1600,
+          "image_height": 1029,
           "title": "Arduino Security System",
           "timeframe": "HackUMass VI - October 2018",
           "description": [
@@ -755,6 +789,8 @@
       "list": [
         {
           "imgs": ["assets/images/projects/IMG_9104.JPG"],
+          "image_width": 1600,
+          "image_height": 1301,
           "title": "Queen of the Desert: Mother of Kings",
           "timeframe": "National History Day - Spring 2017",
           "description": [
@@ -763,6 +799,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_20160311_201710-1200.jpg"],
+          "image_width": 1200,
+          "image_height": 1034,
           "title": "Scientology: An Exploration into the Unknown",
           "timeframe": "National History Day - Spring 2016",
           "description": [
@@ -771,6 +809,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_20150314_120402.jpg"],
+          "image_width": 1600,
+          "image_height": 1135,
           "title": "Finding MH370: Satellite Data Analysis",
           "timeframe": "Science Fair - Spring 2015",
           "description": [
@@ -779,6 +819,8 @@
         },
         {
           "imgs": ["assets/images/projects/IMG_1787.JPG"],
+          "image_width": 1600,
+          "image_height": 1067,
           "title": "Clouded by Delusion: The Salem Court System",
           "timeframe": "National History Day - Spring 2015",
           "description": [

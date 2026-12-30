@@ -51,6 +51,9 @@ with Cloudflare in front for DNS and email.
 
 - Never import `config.json` in a component; inject `SiteConfigService`.
   No user-visible text in templates: put it in the `ui` block of `config.json`.
+- An image in `config.json` carries its file's pixel size (`width`/`height` on a
+  logo, `image_width`/`image_height` on a project), which holds its space while
+  it loads. `e2e/assets.spec.ts` checks the numbers against the files.
 - `config.json` has no runtime validation. Keep new entries in the same shape
   as their neighbours and update `site-config.model.ts` with any new field.
 - Components follow the Angular trio (`.ts` / `.html` / `.scss`, plus
@@ -103,6 +106,11 @@ with Cloudflare in front for DNS and email.
   `node scripts/fetch-theme.js --bump`, rebuild, and commit `theme.json`.
   `ThemeService`'s `NAVY_BY_MODE` / `ORANGE_BY_MODE` mirror two tokens as
   literals; a unit test fails if a bump moves them.
+- Width media queries go through the `up`, `down` and `between` mixins in
+  `src/variables.scss`, which take a name from its `$Breakpoints` map. The
+  easing curves (`$EasingSite`, `$EasingAccelerate`) and the small accent line
+  in the code font (`mono-eyebrow`) are there too. Write no vendor prefixes:
+  Autoprefixer adds the ones the supported browsers need.
 - `src/styles.scss` holds global styles, `src/bootstrap-custom.scss` the
   Bootstrap overrides, `src/fonts.scss` the `@font-face` rules. Component
   styles stay in the component's SCSS.
