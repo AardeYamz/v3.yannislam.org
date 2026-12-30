@@ -26,7 +26,7 @@
 
   // .section-title never wraps, and "Previous Versions of This Site" is wider
   // than a small phone: wrap it there and drop the rule beside it.
-  @media (max-width: 400px) {
+  @include down(phone-medium) {
     white-space: normal;
 
     &:after {
@@ -132,9 +132,7 @@
 }
 
 .project-link-domain {
-  font-family: $CodeFont;
-  font-size: 13px;
-  color: $Primary;
+  @include mono-eyebrow(13px);
 }
 
 @media (prefers-reduced-motion: reduce) {

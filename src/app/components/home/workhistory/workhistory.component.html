@@ -55,6 +55,8 @@
           class="img-feature-workhistory rounded"
           [src]="exp.imgs?.[0] || ''"
           [alt]="exp.image_alt || exp.title"
+          [attr.width]="exp.image_width"
+          [attr.height]="exp.image_height"
           loading="lazy"
           decoding="async"
           [appLogoFallback]="exp.organization || ''"
