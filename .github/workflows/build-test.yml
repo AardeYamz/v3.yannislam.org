@@ -333,6 +333,8 @@ jobs:
   # render-blocking resources, accessibility, SEO, layout stability. It is
   # explicitly NOT a proxy for production field data; see the header comment
   # in lighthouserc.js and https://github.com/AardeYamz/v3.yannislam.org/issues/369.
+  # Run both Lighthouse jobs without Harden Runner audit mode while comparing
+  # mobile blocking times and runner speeds in #510.
   lighthouse:
     needs: build
     runs-on: ubuntu-26.04
@@ -354,11 +356,6 @@ jobs:
       LH_PRESET: ${{ matrix.preset }}
 
     steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-        with:
-          egress-policy: audit
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -438,11 +435,6 @@ jobs:
       LH_ORIGIN: https://www.yannislam.org
 
     steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
-        with:
-          egress-policy: audit
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
