@@ -22,12 +22,12 @@ const NAVY_BY_MODE: Record<ThemeMode, string> = {
   light: '#f4f1ea',
   dark: '#05070c',
 };
-// Mirrors --md-sys-color-primary per mode from the shared yl-tokens.css (theme.json) — used by things like the
+// Bumped to #9a4f06 by yl-theme v2027-01-01-0435: the light-mode accent was\n  // darkened (#d9720c → #9a4f06, 5.33:1 on cream) to clear WCAG AA contrast.\n// Mirrors --md-sys-color-primary per mode from the shared yl-tokens.css (theme.json) — used by things like the
 // generated logo-fallback placeholder that can't read CSS custom properties
 // because they're rendered into a static SVG data URI, not the live DOM.
 const ORANGE_BY_MODE: Record<ThemeMode, string> = {
   default: '#ffa500',
-  light: '#d9720c',
+  light: '#9a4f06',
   dark: '#ffb020',
 };
 // The favicon follows the mode the way the logo does (see logoVariant): clearcolor, black on the light page, white on
