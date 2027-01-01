@@ -25,6 +25,8 @@ const NAVY_BY_MODE: Record<ThemeMode, string> = {
 // Mirrors --md-sys-color-primary per mode from the shared yl-tokens.css (theme.json) - used by things like the
 // generated logo-fallback placeholder that can't read CSS custom properties
 // because they're rendered into a static SVG data URI, not the live DOM.
+// generated logo-fallback placeholder that can't read CSS custom properties
+// because they're rendered into a static SVG data URI, not the live DOM.
 const ORANGE_BY_MODE: Record<ThemeMode, string> = {
   default: '#ffa500',
   light: '#9a4f06',
