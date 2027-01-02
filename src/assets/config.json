@@ -617,7 +617,8 @@
     },
     "banner": {
       "emailButton": "email me!",
-      "resumeButton": "resume"
+      "resumeButton": "resume",
+      "scrollDownLabel": "Scroll to About"
     },
     "about": {
       "title": "Who am I?",

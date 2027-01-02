@@ -56,20 +56,37 @@ app-footer {
   width: 100%;
 }
 
-.section-box {
-  padding: 90px 0;
+// --nav-height is the scrolled header's (.nav-shadow); the larger values are
+// set with its heights in the breakpoints below.
+:root {
+  --nav-height: 70px;
+  --section-padding: 90px;
 }
 
 @include down(tablet) {
-  .section-box {
-    padding: 60px 0;
+  :root {
+    --section-padding: 60px;
   }
 }
 
 @include down(phone) {
-  .section-box {
-    padding: 40px 0;
+  :root {
+    --section-padding: 40px;
   }
+}
+
+.section-box {
+  padding: var(--section-padding) 0;
+}
+
+// Scrolling to a section (the banner's down button, the menu links) stops
+// early enough that its heading lands 20px below the fixed header rather
+// than behind it.
+.section {
+  scroll-margin-top: max(
+    0px,
+    calc(var(--nav-height) + 20px - var(--section-padding))
+  );
 }
 
 .section {
@@ -293,6 +310,10 @@ a {
 // per-component style budget, so the nav-bar rules live here rather than
 // there — see docs/changes/20260811-225106-material-design-3-tokens.md.)
 @include up(large) {
+  :root {
+    --nav-height: 88px;
+  }
+
   body {
     font-size: 22px;
   }
@@ -365,6 +386,10 @@ a {
 }
 
 @include up(ultrawide) {
+  :root {
+    --nav-height: 100px;
+  }
+
   body {
     font-size: 24px;
   }
